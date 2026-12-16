@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How I Actually Use AI Tools in My Design Work | Arshia Sandhu</title>
+<meta name="description" content="No hype, no doom. Just the workflow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body style="--cover:#e8db8a">
+<a class="skip" href="#main">Skip to article</a>
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#certs">Certs</a>
+    <a href="../index.html#blog" aria-current="page">Writing</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</nav>
+
+<main id="main">
+  <div class="stage">
+    <div class="crumb">
+      <a class="back-link" href="../index.html#blog">← Back to the shelf</a>
+      <p class="crumb-hint">Drag a page to turn it · ← → keys work too</p>
+      <button type="button" class="mode-btn" id="modeToggle" hidden>Read as one scrolling page</button>
+    </div>
+    <div class="book">
+      <article class="spread">
+
+        <header class="title-block">
+          <div class="meta">
+            <span class="chip">AI</span>
+            <span class="chip plain">7 min read</span>
+          </div>
+          <h1>How I Actually Use AI Tools in My Design Work</h1>
+          <p class="subtitle">No hype, no doom. Just the workflow.</p>
+          <p class="byline">By Arshia Sandhu</p>
+        </header>
+
+        <p>Everyone has a take on AI in design right now. Most of them are either breathless or terrified, and neither is useful when you have work to ship. So here is mine, without the adjectives: what I actually use, where it helps, where it doesn't, and the one rule that holds the whole thing together.</p>
+
+        <h2>The honest stack</h2>
+        <p>I use the free version of Claude to write code, build projects, and debug, and I work with AI tools daily. At Outlier, I train and validate generative AI on front-end code, which means I spend a lot of time reading what these tools produce and deciding whether it is any good. One honest boundary: I have not used Claude Code specifically. If a tool changes, I'll say so. The stack matters less than the habit.</p>
+
+        <figure class="ill">
+          <div class="ill-box il-sort" aria-hidden="true">
+            <div class="il-grid">
+              <div class="il-card keep"><h4>Keep</h4><span class="il-chip">The form structure</span><span class="il-chip">Field order</span></div>
+              <div class="il-card chg"><h4>Change</h4><span class="il-chip">"Invalid input" error copy</span><span class="il-chip">Vague button label</span></div>
+              <div class="il-card toss"><h4>Toss</h4><span class="il-chip">Three equal-weight buttons</span><span class="il-chip">Placeholder used as a label</span></div>
+            </div>
+          </div>
+          <figcaption>How I sort a first draft: keep, change, toss. Illustrative, using the kinds of things I see in review, for a generated sign-up screen.</figcaption>
+        </figure>
+
+        <h2>Where it helps</h2>
+        <p>AI is good at the first draft of things. Boilerplate, a starting layout, a quick exploration of three directions when one would have taken an hour. It is good at debugging, at spotting the thing I have been staring past for twenty minutes. It is good at summarising, at turning a messy pile of notes into something I can react to. In all of these, it is fast, and speed matters when the idea is still forming.</p>
+
+        <h2>Where it doesn't</h2>
+        <p>AI doesn't make the decision. It doesn't know the user, the business, or the constraint that actually matters on this project. It suggests, and I decide, and the deciding is the job. It also doesn't have taste. It can reproduce the average of good design, which is often fine and never distinctive. The moment something needs to be right for a specific person in a specific situation, the tool hands the pen back.</p>
+
+        <h2>The rule</h2>
+        <p>The rule is simple: AI drafts, I judge. Every output gets reviewed against the same bar I use in my Outlier review work. Does it perform? Are the states handled? Is it accessible? Would I ship it? If the answer is no, it gets fixed or thrown away, and the tool doesn't get a vote. That sounds strict, and it is, but it is also what makes the tools useful instead of dangerous. A fast draft I trust myself to judge is a gift. A fast draft I ship blindly is a liability.</p>
+
+        <section class="plate" aria-labelledby="plate-draft">
+          <p class="plate-kicker">Try it</p>
+          <h2 id="plate-draft">The first draft vs. what shipped</h2>
+          <p>An illustrative example: the same error message, before and after judgment. The difference between the two is the work.</p>
+          <div data-tgl>
+            <div class="seg" role="group" aria-label="Choose a version">
+              <button type="button" aria-pressed="true" data-show="draft">AI's first draft</button>
+              <button type="button" aria-pressed="false" data-show="shipped">What I shipped</button>
+            </div>
+            <div data-panel="draft">
+              <div class="demo-card draft">
+                <h3>Sign up</h3>
+                <p>Email address</p>
+                <span class="demo-err">Error: Invalid input</span>
+              </div>
+              <p class="demo-note">Generic, colour-only, and it doesn't say what to fix.</p>
+            </div>
+            <div data-panel="shipped" hidden>
+              <div class="demo-card shipped">
+                <h3>Sign up</h3>
+                <p>Email address</p>
+                <span class="demo-err">That email is missing an @. Check it and try again.</span>
+              </div>
+              <p class="demo-note">Specific, readable without colour, and it says how to fix it.</p>
+            </div>
+          </div>
+        </section>
+
+        <h2>When AI misleads</h2>
+        <p>None of this works without a warning, so here it is. AI misleads, and it does it confidently. It will give you code that looks right and breaks quietly. It will suggest a pattern that is standard everywhere except in your situation. It will answer a question you didn't ask, fluently, and you will only notice if you are actually reading.</p>
+        <p>The failure mode I watch for most is the plausible answer. Not the obviously wrong one, those are easy. The one that looks right, uses the right words, follows the right shape, and is wrong in a way that only shows up later. The defence is boring and it works: verify. Run the code. Check the claim. Compare it against something you know is true. I verify AI output the same way I review implementations at Outlier, against the same bar, every time.</p>
+        <p>The second failure mode is generic output. AI's average is genuinely good now, and that is exactly the trap. Good enough is the enemy of right for this user. If the output feels like it could belong to any product, it probably doesn't belong to yours. That is the moment to push back, to add the specific constraint, to say what makes this case different. The tool gets better the more specific you are, and specificity is a design skill.</p>
+
+        <h2>A typical task, start to finish</h2>
+        <p>Idea first, always. Then an AI draft to get moving, then review, then refine, then ship. The review is where the design happens. The refine is where it becomes mine. The tools will change monthly, probably weekly, and I will keep learning them, because that is part of the job now. But the constant is the judgment. That part doesn't get automated. That part is the work.</p>
+
+        <aside class="ask" aria-labelledby="ask-q">
+          <p class="plate-kicker" id="ask-q">Question for readers</p>
+          <p>What's the one AI task you trust, and the one you never hand over?</p>
+          <a class="btn" href="mailto:arshiasandhu7@outlook.com?subject=Re%3A%20How%20I%20Actually%20Use%20AI%20Tools%20in%20My%20Design%20Work">Reply by email</a>
+        </aside>
+
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="More articles">
+      <a class="prev" href="training-ai.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">What Training AI Taught Me About UX</span></a>
+      <a class="next" href="accessibility.html" rel="next"><span class="dir">Next →</span><span class="ttl">Designing for Accessibility Without Sacrificing Beauty</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">© 2026 Arshia Sandhu · <a href="../index.html#blog">All writing</a></footer>
+<script src="blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Training AI Taught Me About UX | Arshia Sandhu</title>
+<meta name="description" content="Reviewing more than 100 AI-generated UIs a month, and what good actually looks like.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body style="--cover:#f0a98a">
+<a class="skip" href="#main">Skip to article</a>
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#certs">Certs</a>
+    <a href="../index.html#blog" aria-current="page">Writing</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</nav>
+
+<main id="main">
+  <div class="stage">
+    <div class="crumb">
+      <a class="back-link" href="../index.html#blog">← Back to the shelf</a>
+      <p class="crumb-hint">Drag a page to turn it · ← → keys work too</p>
+      <button type="button" class="mode-btn" id="modeToggle" hidden>Read as one scrolling page</button>
+    </div>
+    <div class="book">
+      <article class="spread">
+
+        <header class="title-block">
+          <div class="meta">
+            <span class="chip">AI</span>
+            <span class="chip plain">9 min read</span>
+          </div>
+          <h1>What Training AI Taught Me About UX</h1>
+          <p class="subtitle">Reviewing more than 100 AI-generated UIs a month, and what good actually looks like.</p>
+          <p class="byline">By Arshia Sandhu</p>
+        </header>
+
+        <p>I spend my days judging AI's homework. At Outlier I train and validate generative AI models on front-end code, reviewing more than 100 implementations a month for performance, state logic, accessibility, and cross-browser reliability. Every one of them is a small test: did the model build something a real person can actually use? Most of the time it gets close. Close is where the interesting lessons live.</p>
+
+        <h2>Lesson one: good design is legible to a non-human reader too</h2>
+        <p>An AI model reads a screen the way a new user does: literally. It doesn't know what a component is for unless the structure says so. Clear hierarchy, explicit states, labels that mean something, no hidden assumptions. When an AI can't tell what a piece of UI is for, a user probably can't either, they just can't say why. The screens that score highest in my reviews are the ones where every element explains itself.</p>
+
+        <h2>Lesson two: the failures are always at the edges</h2>
+        <p>Ask an AI to build a screen and it will nail the happy path. Full data, ideal copy, everything in place. Ask it for the empty state, the error state, the loading state, the too-long name, the failed request, and that is where it falls apart. Which is exactly where human designers fall apart too, when they are rushed. The edges are the craft. They always were. Reviewing AI work just made it impossible to pretend otherwise.</p>
+
+        <figure class="ill">
+          <div class="ill-box il-red">
+            <div class="il-screen" aria-hidden="true">
+              <h5>Your cart</h5>
+              <span class="il-line" style="width:80%"></span><span class="il-line" style="width:55%"></span>
+              <span class="il-fakebtn">Checkout</span>
+              <span class="il-pin n1">1</span><span class="il-pin n2">2</span><span class="il-pin n3">3</span><span class="il-pin n4">4</span>
+            </div>
+            <ol class="il-redlist" aria-label="Review notes on the example screen">
+              <li><span class="il-pin" aria-hidden="true">1</span>Empty state missing. What does an empty cart say?</li>
+              <li><span class="il-pin" aria-hidden="true">2</span>Error copy is generic. Say what failed and the fix.</li>
+              <li><span class="il-pin" aria-hidden="true">3</span>Grey-on-grey button, about 2:1. Text needs 4.5:1.</li>
+              <li><span class="il-pin" aria-hidden="true">4</span>Touch target too small. Aim for 44px.</li>
+            </ol>
+          </div>
+          <figcaption>What redlines look like. An invented cart screen, not a client's, with the kind of notes a review turns up.</figcaption>
+        </figure>
+
+        <h2>Lesson three: taste is a checklist you can feel</h2>
+        <p>After a few hundred reviews, you develop a sense for quality that is hard to describe and easy to recognise. Spacing with a rhythm instead of random gaps. Contrast that holds. One clear action per screen instead of five competing ones. Consistency, not as a rulebook, but as a feeling that this screen belongs to the same product as the last one. None of this is magic. It is a checklist that has sunk so deep it feels like instinct. AI doesn't have it yet. It can copy the pattern. It can't tell when the pattern is wrong for this user.</p>
+
+        <h2>Lesson four: AI is fast at the average and blind at the specific</h2>
+        <p>A model is, by construction, an average of everything it has seen. That makes it fast, fluent, and often right. It also makes it blind to the specific: this user, this context, this business, this moment. The judgment call, knowing when the standard pattern is the wrong answer for this particular problem, is still a human job. I don't think that changes soon. The pattern is the starting point, not the answer.</p>
+
+        <section class="plate" aria-labelledby="plate-quiz">
+          <p class="plate-kicker">Try it</p>
+          <h2 id="plate-quiz">Which one is the AI draft?</h2>
+          <p>Two versions of the same small screen. One came straight from a model. The other has been through review. Pick the AI draft.</p>
+          <div data-choice>
+            <div class="choices">
+              <button type="button" class="choice-opt" aria-pressed="false" data-feedback="Correct. Layout A is the AI draft.">
+                <span class="opt-label">Layout A</span>
+                <span class="mini messy">
+                  <span class="row"><span class="mb">Save</span><span class="mb alt">Save as draft</span><span class="mb alt2">Share</span></span>
+                  <span class="row">Order summary</span>
+                  <span class="row">Items: 3</span>
+                </span>
+              </button>
+              <button type="button" class="choice-opt" aria-pressed="false" data-feedback="Not this one. Layout B is the reviewed version.">
+                <span class="opt-label">Layout B</span>
+                <span class="mini tidy">
+                  <span class="row">Order summary</span>
+                  <span class="row">Items: 3</span>
+                  <span class="row"><span class="mb">Save order</span></span>
+                </span>
+              </button>
+            </div>
+            <p class="feedback" role="status"></p>
+            <div class="after" hidden>
+              <p><strong>The tells in Layout A:</strong> uneven gaps between rows, three competing actions of equal weight, and no empty or error state.</p>
+              <p style="margin-bottom:0"><strong>What review fixed in Layout B:</strong> one rhythm for spacing, one clear primary action, and the edge states handled. The tells are the lesson.</p>
+            </div>
+          </div>
+        </section>
+
+        <h2>Lesson five: reviewing AI made my own work better</h2>
+        <p>This is the lesson I didn't expect. Reviewing AI work made my own work better. When you judge a hundred implementations a month against the same bar, the bar becomes part of how you think. I catch my own missing states earlier now. I notice my own inconsistent spacing before anyone else does. The reviewer's eye doesn't switch off when the review ends. It follows you back to your own Figma file.</p>
+        <p>It also changed what I check first. The first thing I look at in any implementation, AI or human, is the states. Does the empty state exist? The error state? The loading state? If those are handled, the rest is usually in decent shape, because someone was thinking about the whole experience instead of the one perfect screenshot. If they are missing, I already know what the review will say.</p>
+        <p>That is the part of this work I would keep even if the AI disappeared tomorrow. Not the speed, not the scale. The discipline. A clear bar, applied every time, to everything, including my own work.</p>
+
+        <p>Training AI didn't make me trust it more. It made me sharper about what only a designer can do: notice the edge case, defend the user the data forgot, and say no to the average when the average isn't good enough.</p>
+
+        <aside class="ask" aria-labelledby="ask-q">
+          <p class="plate-kicker" id="ask-q">Question for readers</p>
+          <p>What does AI get wrong most often in your field?</p>
+          <a class="btn" href="mailto:arshiasandhu7@outlook.com?subject=Re%3A%20What%20Training%20AI%20Taught%20Me%20About%20UX">Reply by email</a>
+        </aside>
+
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="More articles">
+      <a class="prev" href="designers-write-code.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">When Designers Write Code</span></a>
+      <a class="next" href="ai-tools.html" rel="next"><span class="dir">Next →</span><span class="ttl">How I Actually Use AI Tools in My Design Work</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">© 2026 Arshia Sandhu · <a href="../index.html#blog">All writing</a></footer>
+<script src="blog.js"></script>
+</body>
+</html>

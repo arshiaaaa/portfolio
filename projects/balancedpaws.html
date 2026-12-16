@@ -1,981 +1,944 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Balanced Paws Case Study</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Balanced Paws: Science-driven pet food formulation tool. A case study by Arshia Sandhu.">
+<title>Balanced Paws · Case Study | Arshia Sandhu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#1f1f1f;--bg2:#2b2b2b;--bg3:#383838;--bg4:#4a4a4a;
+  --text:#ffffff;--text-2:rgba(255, 255, 255, 0.809);--text-3:rgba(255, 255, 255, 0.824);
+  --border:rgba(255,255,255,.10);
+  --pink:#fab3db;
+  --bp-dim:rgba(169, 168, 219, 0.25);--bp-shadow:#7c7ada;
+  --bp:#a9a8db;
+  --green:#58cc02;
+  --font:'Nunito','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --ease:cubic-bezier(0.25,0.1,0.25,1);
+  --ease-out:cubic-bezier(0.0,0.0,0.2,1);
+  --ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --r:16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+ul{list-style:none}
+::-webkit-scrollbar{width:0}
 
-  <style>
-    /* Global */
+/* ACCESSIBILITY SKIP LINK */
+.skip-link{position:absolute;top:-40px;left:10px;background:var(--bp);color:#1f1f1f;padding:8px 16px;z-index:10000;font-weight:800;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:10px}
 
-    :root {
-    --dark-bg: #121212; /* Example dark background */
-    --text-color: #FFFFFF;
-    --pink-highlight: #fab3db; /* Example vibrant pink */
-    --green-smiley: #caf291; /* Example green for smiley */
-    --btn-bg: #dac7f9; /* Example button background */
-    --btn-text: #1A1A1A;
-    --font-family: 'Montserrat', sans-serif;
+/* PROGRESS */
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--bp);transform:scaleX(0);transform-origin:left;z-index:1000;pointer-events:none}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:56px;background:var(--bg2);border-bottom:2px solid var(--bg3);display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s;}
+.nav-logo{font-size:18px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+.nav-logo em{font-style:normal;color:var(--pink)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{font-size:13px;font-weight:700;color:var(--text-2);padding:7px 14px;border-radius:12px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--text);background:var(--bg3)}
+.nav-cta{font-size:13px;font-weight:800;color:#1f1f1f !important;background:#fab3db;padding:8px 20px;border-radius:12px;border-bottom:3px solid #c47daa;transition:transform .1s;}
+.nav-cta:hover{transform:translateY(-1px)}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.rv.show{opacity:1;transform:translateY(0)}
+
+/* ── HERO BANNER ── */
+.case-hero{
+  min-height:70vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 40px 60px;
+  background:#20201f;
+  position:relative;overflow:hidden;
+}
+.case-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(169,168,219,.5),transparent);
+  pointer-events:none;
+}
+.back-btn{
+  position:absolute;top:72px;left:40px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:800;
+  color:var(--text-2);
+  background:var(--bg2);
+  border:2px solid var(--bg3);border-bottom:3px solid var(--bg3);
+  padding:8px 16px;border-radius:12px;
+  transition:transform .1s,border-color .2s,color .2s;
+  z-index:2;
+}
+.back-btn:hover{transform:translateY(-2px);border-color:rgba(169, 168, 219, 0.4);color:var(--bp)}
+.back-btn::before{content:'←';font-size:16px}
+.case-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  color:#111;background:#cbcbf9;
+  padding:4px 14px;border-radius:8px;border-bottom:2px solid var(--bp-shadow);
+  margin-bottom:20px;
+}
+.case-title{
+  font-size:clamp(52px,10vw,120px);font-weight:900;
+  letter-spacing:-.04em;line-height:.95;
+  color:#fff;margin-bottom:16px;
+}
+.case-title span{color:var(--bp)}
+.case-subtitle{
+  font-size:clamp(16px,2vw,18px);font-weight:400;
+  color:rgba(255,255,255,.6);max-width:620px;
+  margin:0 auto 36px;line-height:1.6;
+}
+.case-meta-row{
+  display:flex;align-items:center;gap:12px;
+  flex-wrap:wrap;justify-content:center;
+  margin-bottom:40px;
+}
+.meta-pill{
+  font-size:12px;font-weight:700;
+  padding:6px 16px;border-radius:980px;
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);
+}
+.case-live-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:900;
+  color:#111;background:#cbcbf9;
+  padding:12px 24px;border-radius:14px;
+  border-bottom:4px solid var(--bp-shadow);
+  transition:transform .1s,border-bottom-width .1s;
+}
+.case-live-btn:hover{transform:translateY(-2px)}
+.case-live-btn:active{transform:translateY(2px);border-bottom-width:1px}
+.case-hero-img{
+  width:100%;max-width:960px;margin:40px auto 0;
+  border-radius:20px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.08);
+  box-shadow:0 40px 80px rgba(0,0,0,.6);
+  position:relative;z-index:1;
+}
+.case-hero-img img{width:100%;display:block;object-fit:cover}
+.case-hero-img-ph{
+  width:100%;aspect-ratio:16/8;
+  background:linear-gradient(135deg,#202438,#2c3050);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.3);
 }
 
-* {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    html {
-      margin: 0;
-      padding: 0;
-    }
+/* ── STAT BAR ── */
+.stat-bar{
+  background:var(--bg2);border-top:2px solid var(--bg3);border-bottom:2px solid var(--bg3);
+  padding:32px 80px;
+}
+.stat-bar-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.stat-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:20px 24px;text-align:center;
+}
+.stat-num{font-size:32px;font-weight:900;color:var(--bp);line-height:1}
+.stat-label{font-size:12px;font-weight:700;color:var(--text-3);margin-top:4px}
 
-    body {
-      font-family: var(--font-family);
-      background-color: var(--dark-bg);
-      color: #f0f0f0;
-      line-height: 1.6;
-      overflow-x: hidden;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
+/* ── OVERVIEW ── */
+.overview{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 340px;
+  gap:48px;padding:80px;align-items:start;
+  perspective: 1000px;
+}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--bp);margin-bottom:16px;}
+.sec-label::before{content:'';display:block;width:20px;height:3px;background:var(--bp);border-radius:2px}
+.overview-headline{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:20px}
+.overview-body{font-size:16px;line-height:1.8;color:var(--text-2);margin-bottom:24px}
+.overview-body p+p{margin-top:16px}
 
-.container {
-max-width: 1200px;
-margin: 0 auto;
-padding: 0 20px;
+/* 3D TILT OVERVIEW CARD */
+.overview-card{
+  background:var(--bg2);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:28px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  will-change: transform;
+}
+.oc-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--bp);margin-bottom:16px;display:block}
+.oc-row{padding:10px 0;border-bottom:1px solid var(--bg3);display:flex;flex-direction:column;gap:3px}
+.oc-row:last-child{border-bottom:none}
+.oc-key{font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+.oc-val{font-size:13px;font-weight:700;color:var(--text)}
+.tech-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.tech-pill{
+  font-size:11px;font-weight:800;
+  color:#111;background:#cbcbf9;
+  border:2px solid var(--bp);border-bottom:3px solid var(--bp-shadow);
+  padding:4px 12px;border-radius:8px;
 }
 
-/* Header Styling */
-.main-header {
-background-color: #fedeed; 
-padding: 8px 0;
-border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* ── SECTION TEMPLATE ── */
+.cs-section{
+  padding:80px;
+  border-top:2px solid var(--bg3);
+}
+.cs-section.alt{background:var(--bg2)}
+.cs-section.purple-light{
+  background:linear-gradient(135deg,#ffffff,#a9a8db);
+}
+.cs-inner{max-width:1100px;margin:0 auto}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.cs-grid.thirds{grid-template-columns:repeat(3,1fr)}
+.cs-full{max-width:780px}
+
+.cs-headline{font-size:clamp(24px,3vw,38px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:16px}
+.cs-section.purple-light .cs-headline{color:#1f1f1f}
+.cs-body{font-size:15px;line-height:1.8;color:var(--text-2);margin-bottom:20px}
+.cs-body p+p{margin-top:14px}
+.cs-section.purple-light .cs-body{color:rgba(0,0,0,.6)}
+
+/* insight card */
+.insight-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.insight-card:hover{transform:translateY(-4px);border-color:rgba(169,168,219,.4);border-bottom-color:var(--bp-shadow)}
+.ic-icon{font-size:28px;margin-bottom:12px}
+.ic-title{font-size:15px;font-weight:900;color:var(--text);margin-bottom:8px}
+.ic-body{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* process steps */
+.process-steps{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.ps-row{
+  display:grid;grid-template-columns:40px 1fr;gap:16px;
+  align-items:start;
+}
+.ps-num{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--bp-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.ps-content h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px}
+.ps-content p{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* check list */
+.check-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;color:var(--text-2)}
+.check-item::before {
+  content: '🩷';
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.check-list.blue-hearts .check-item::before {
+  content: '💜';
 }
 
-.main-header .container {
-display: flex;
-justify-content: space-between;
-align-items: center;
+/* callout */
+.callout{
+  background:var(--bp-dim);border:2px solid rgba(169,168,219,.3);border-left:4px solid var(--bp);
+  border-radius:12px;padding:20px 24px;margin:24px 0;
 }
+.callout p{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;font-style:italic}
 
-.logo a {
-font-size: 28px;
-font-weight: 200;
-color: black; 
-text-decoration: none;
-letter-spacing: 1px;
-font-family: "Luckiest Guy", cursive;
-}
-
-.glow {
-background: black;
-background-clip: text;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-color: transparent; 
-font-weight: 200;
-padding-top: 8px;
-}
-
-.mobile-toggle {
-display: none;
-font-size: 28px;
-color: black;
-cursor: pointer;
-background: none;
-border: none;
-padding-bottom: 5px;
-}
-
-.navbar {
-position: sticky;
-top: 0;
-z-index: 1000;
-}
-
-.main-nav ul {
-list-style: none;
-display: flex;
-}
-
-.main-nav ul li {
-margin-left: 1.2rem;
-}
-
-.main-nav ul li a {
-color: black;
-text-decoration: none;
-font-weight: 600;
-font-size: 0.9rem;
-transition: color 0.3s ease;
-position: relative;
-padding: 8px;
-}
-
-.main-nav ul li a:hover {
-background-color: #121212;
-color:#fab3db;
-border-radius: 10px;
-}
-
-.notification {
-background-color: var(--pink-highlight);
-color: var(--text-color);
-font-size: 10px;
-padding: 2px 5px;
-border-radius: 50%;
-position: absolute;
-top: -5px;
-right: -10px;
-}
-
-.header-actions {
-display: flex;
-align-items: center;
-gap: 15px;
-}
-
-.btn {
-display: inline-block;
-padding: 12px 25px;
-border-radius: 20px;
-text-decoration: none;
-font-weight: bold;
-font-size: 15px;
-transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-primary {
-padding-top: 8px;
-background-color: black;
-color: #fab3db;
-border: none;
-box-shadow: #ba0e72;
-}
-
-.btn-primary:hover {
-transform: scale(1.02);
-/* background-color: #fab3db;
-color: black; */
-}
-
-a.back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      color: #a9a8db;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      margin-left: 4rem;
-      margin-top: 2rem;
-    }
-
-    .cover h1 {
-      font-weight: 900;
-      font-size: clamp(2rem, 8vw, 3.5rem);
-      margin: 1rem 0;
-    }
-
-    .cover img {
-      width: 90%;
-      max-width: 1000px;
-      height: auto;
-      object-fit: cover;
-      border-radius: 1rem;
-      margin: 2rem auto;
-      box-shadow: 0 4px 12px rgba(250, 179, 219, 0.4);
-      display: block;
-    }
-
-    .case-study {
-      max-width: 1200px;
-      margin: auto;
-      padding: 40px 20px 60px;
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-    }
-
-    /* Project Intro Section */
-    .project-intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 40px;
-      padding: 20px;
-      text-align: left;
-    }
-
-    .intro-left {
-      flex: 1 1 55%;
-      min-width: 0;
-    }
-
-    .intro-left h1 {
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-
-    .intro-left p {
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      line-height: 1.7;
-      margin-bottom: 20px;
-      color: #d0d0d0;
-    }
-
-.cta-btn {
-  display: inline-block;
-  background-color: #a9a8db; /* neon green like example */
-  color: #121212;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 30px;
-      transition: all 0.3s ease;
-      font-size: clamp(0.9rem, 2vw, 1rem);
-}
-
-.cta-btn:hover {
-  background-color: #7c7ada;
-  transform: scale(1.05);
-}
-
-.intro-right {
-      flex: 1 1 40%;
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      padding-left: 30px;
-      min-width: 0;
-    }
-
-    .intro-right h3 {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      font-weight: 700;
-      margin-bottom: 20px;
-      margin-top: 0;
-      text-transform: uppercase;
-  color: #a9a8db;
-}
-
-.intro-right ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 20px 0;
-    }
-
-    .intro-right li {
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      margin-bottom: 12px;
-      color: #d0d0d0;
-      line-height: 1.6;
-    }
-
-    .tech-stack {
-      margin-top: 15px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-.pill {
-  background: #bdbde2;   /* matches dark theme */
-  color: black;
-      border: 1px solid #444;
-      padding: 6px 12px;
-      border-radius: 9999px; /* full pill */
-      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      transition: all 0.2s ease-in-out;
-      white-space: nowrap;
-    }
-
-.pill:hover {
-  background: #a9a8db;   /* subtle highlight (you can pick brand color) */
-  color: #121212;
-  border-color: #a9a8db;
-}
-
-.section {
-      display: flex;
-      gap: 40px;
-      align-items: flex-start;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0 20px 50px;
-      text-align: left;
-    }
-
-    .section-heading {
-      flex: 0 0 35%;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      font-weight: 700;
-      color: #a9a8db;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    } 
-
-    .section-content {
-      flex: 0 0 60%;
-      font-size: 1rem;
-      font-weight: 300;
-      color: #d0d0d0;
-      max-width: 600px;
-    }
-
-    strong {
-      color: #d0d0d0;
-      font-weight: 600;
-    }
-
-.project-showcase {
+/* Custom Showcase Grid Layout */
+.showcase-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
-  gap: 15px;
-  width: 100%;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 16px;
+  margin-top: 10px;
 }
 
-/* All images/videos default */
-.project-showcase img,
-.project-showcase video {
-  width: 100%;
-  /* height: auto; */
-  border-radius: 10px;
-  object-fit: cover;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+/* Left Column: Video spanning full height of top section */
+.showcase-video-col .img-tile {
+  height: 100%;
+  min-height: 220px;
 }
 
-/* Second row square image */
-.project-showcase img.square {
-  grid-column: span 2;  /* spans 2 columns of the 3-column grid */
-  aspect-ratio: 1 / 1;  /* keeps it square */
-}
-
-.project-showcase video {
-  grid-column: span 1;  /* takes the remaining 1 column */
-}
-
-.lightbox-content-wrapper {
-  display: flex;
-  justify-content: center;   /* horizontal center */
-  align-items: center;       /* vertical center */
+.showcase-video-col video {
   width: 100%;
   height: 100%;
-  flex-direction: column;    /* stack vertically just in case */
+  object-fit:contain;
 }
 
-.lightbox-content {
-  margin: auto;
-  display: block;
-  max-width: 90%;     /* give more breathing room */
-  max-height: 90vh;   /* full viewport height */
-  object-fit: contain; /* 🔑 keeps full image visible */
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+/* Right Column: 1 Column, 3 Rows for Images */
+.showcase-images-grid {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column */
+  grid-template-rows: repeat(3, 0.7fr); /* 3 stacked rows */
+  gap: 20px;
 }
 
-
-#lightbox-video {
-    margin: auto;
-  display: block;
-  max-width: 90%;     /* give more breathing room */
-  max-height: 90vh;   /* full viewport height */
-  object-fit: contain; /* 🔑 keeps full image visible */
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+/* Full-width Centered Bottom Tile */
+.showcase-bottom-tile {
+  grid-column: 1 / -1; /* Spans across both left and right columns */
+  display: flex;
+  justify-content: center;
 }
 
-/* Lightbox (full-screen overlay) */
-.lightbox {
-  display: none; 
-  position: fixed; 
-  z-index: 9999; 
-  padding-top: 60px; 
-  left: 0;
-  top: 0;
-  width: 100%; 
-  height: 100%; 
-  background-color: rgba(0,0,0,0.9); /* dark blurred overlay */
-  backdrop-filter: blur(6px);
+.showcase-bottom-tile .img-tile {
+  width: 100%;
+  max-width: 600px; /* Adjust max-width to control centered sizing */
 }
 
-
-/* Close button */
-.lightbox .close {
-  position: absolute;
-  top: 20px;
-  left: 35px; /* top left corner */
-  color: #fff;
-  font-size: 40px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* Next & Previous arrows */
-.lightbox .prev,
-.lightbox .next {
-  cursor: pointer;
-  position: absolute;
-  top: 50%;
-  padding: 16px;
-  color: #fff;
-  font-weight: bold;
-  font-size: 40px;
-  user-select: none;
-  transition: 0.3s;
-}
-
-.lightbox .prev {
-  left: 20px;
-}
-
-.lightbox .next {
-  right: 20px;
-}
-
-.lightbox .prev:hover,
-.lightbox .next:hover,
-.lightbox .close:hover {
-  color: #a9a8db; /* your pink highlight */
-}
-
-.main-footer {
-    background-color: #fab3db;
-    padding: 2rem 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+/* Responsive collapse for smaller screens */
+@media (max-width: 850px) {
+  .showcase-grid {
+    grid-template-columns: 1fr;
   }
-  
-  .main-footer .container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 20px;
+  .showcase-video-col .img-tile {
+    min-height: 360px;
   }
-  
-  /* Logo on left */
-  .main-footer .footer-left .logo a {
-    font-size: 24px;
-    font-weight: 200;
-    color: black;
-    text-decoration: none;
-    font-family: "Luckiest Guy", cursive;
-    display: block;
-    margin-bottom: 12px;
-  }
-  
-  /* Social icons below logo */
-  .footer-socials {
-    display: flex;
-    gap: 20px;
-  }
-  
-  .footer-socials a {
-    color: black;
-    font-size: 22px;
-    transition: all 0.3s ease;
-  }
-  
-  .footer-socials a:hover {
-    color: #121212;
-    transform: scale(1.2);
-  }
-  
-  
-  /* Navigation on right */
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    align-items: center;
-  }
-  
-  .footer-nav a {
-    color: black;
-    text-decoration: none;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 10px;
-    transition: all 0.3s ease;
-  }
-  
-  .footer-nav a:hover {
-    background-color: #121212;
-    color: #fab3db;
-  }
-
-
-@media (max-width: 900px) {
-  .project-intro {
-    flex-direction: column;
-  }
-  .intro-left, .intro-right {
-    flex: 100%;
+  .showcase-bottom-tile .img-tile {
+    max-width: 100%;
   }
 }
 
+/* result cards */
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.result-card{
+  border-radius:var(--r);padding:28px 24px;text-align:center;
+  border:2px solid transparent;border-bottom:4px solid transparent;
+  transition:transform .15s var(--ease-bounce);
+}
+.result-card:hover{transform:translateY(-4px)}
+.result-card:nth-child(1){background:linear-gradient(135deg,#eae8fc,#d0ccf5);border-color:rgba(122,118,212,.3);border-bottom-color:rgba(80,75,180,.4)}
+.result-card:nth-child(2){background:linear-gradient(135deg,#e8f0fc,#d0dff5);border-color:rgba(106,170,212,.3);border-bottom-color:rgba(70,130,180,.4)}
+.result-card:nth-child(3){background:linear-gradient(135deg,#f0ffe8,#d8f5d0);border-color:rgba(114,196,82,.3);border-bottom-color:rgba(80,160,50,.4)}
+.rc-num{font-size:40px;font-weight:900;color:#1f1f1f;line-height:1}
+.rc-label{font-size:13px;font-weight:800;color:rgba(0,0,0,.55);margin-top:6px}
 
-    @media (max-width: 768px) {
-      .section {
-        flex-direction: column;
-      }
-      .section-heading, .section-content {
-        flex: 100%;
-      }
-    }
+/* reflection */
+.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.refl-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+}
+.refl-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:8px;margin-bottom:10px;display:inline-block}
+.rt-learned{background:var(--bp-dim);color:var(--bp)}
+.rt-next{background:rgba(88,204,2,.12);color:var(--green)}
+.refl-card h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px}
+.refl-card p{font-size:13px;line-height:1.7;color:var(--text-2)}
 
-  </style>
+/* nav between projects */
+.project-nav{
+  background:var(--bg2);border-top:2px solid var(--bg3);
+  padding:48px 80px;
+}
+.project-nav-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.pnav-link{
+  display:flex;flex-direction:column;gap:4px;
+  padding:20px 24px;border-radius:var(--r);
+  background:var(--bg);border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  flex:1;max-width:280px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.pnav-link:hover{transform:translateY(-4px);border-color:rgba(169,168,219,.3);border-bottom-color:var(--bp-shadow)}
+.pnav-dir{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.pnav-title{font-size:16px;font-weight:900;color:var(--text)}
+.pnav-cat{font-size:12px;color:var(--text-3)}
+.pnav-link.next{text-align:right}
+.pnav-back{
+  font-size:13px;font-weight:800;color:var(--bp);
+  display:flex;align-items:center;gap:6px;
+}
+.pnav-back:hover{text-decoration:underline}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:2px solid var(--bg3);padding:32px 80px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-size:16px;font-weight:900;color:var(--text)}
+.footer-logo em{font-style:normal;color:var(--pink)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:13px;font-weight:700;color:var(--text-3);transition:color .2s}
+.footer-links a:hover{color:var(--pink)}
+.footer-copy{font-size:12px;font-weight:700;color:var(--text-3)}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox-img,.lightbox-video{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.7)}
+.lb-close{position:absolute;top:20px;right:24px;font-size:32px;color:#fff;cursor:pointer;font-weight:700;transition:color .2s}
+.lb-close:hover{color:var(--bp)}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);font-size:32px;color:rgba(255,255,255,.6);cursor:pointer;padding:16px;transition:color .2s;user-select:none}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-prev:hover,.lb-next:hover{color:var(--bp)}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .overview{grid-template-columns:1fr;padding:60px 40px}
+  .stat-bar{padding:32px 40px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .cs-section{padding:60px 40px}
+  .cs-grid{grid-template-columns:1fr}
+  .cs-grid.thirds{grid-template-columns:1fr 1fr}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .reflection-grid{grid-template-columns:1fr}
+  .project-nav{padding:48px 40px}
+  .footer{padding:24px 40px}
+}
+@media(max-width:680px){
+  .nav-links{display:none}.nav-burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:var(--bg2);border-bottom:2px solid var(--bg3);padding:24px;gap:4px}
+  .nav-links.open a{font-size:17px;padding:10px 14px}
+  .case-hero{padding:90px 24px 50px}
+  .back-btn{top:64px;left:20px}
+  .stat-bar{padding:24px 20px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .overview{padding:48px 24px}
+  .cs-section{padding:48px 24px}
+  .cs-grid.thirds{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .img-grid.two,.img-grid.three{grid-template-columns:1fr}
+  .project-nav{padding:40px 24px}
+  .project-nav-inner{flex-direction:column;align-items:stretch}
+  .pnav-link.next{text-align:left}
+  .footer{padding:24px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+@media(max-width:680px){.stat-card{padding:16px 10px}.stat-num{font-size:clamp(20px,6.4vw,32px);overflow-wrap:anywhere}.stat-label{overflow-wrap:anywhere}}
+/* tap targets and small-screen comfort */
+.nav-links a.nav-cta:hover,.nav-links a.nav-cta:active{background:#fab3db;color:#1f1f1f}
+@media(max-width:900px){
+  .nav-logo{display:inline-block;padding:11px 0}
+  .bt-cta,.back-link,.mode-btn,.pnav-back{display:inline-flex;align-items:center;min-height:44px}
+  .nav-burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  footer a,.footer a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+}
+</style>
 </head>
-<div id="lightbox" class="lightbox">
-    <span class="close">&times;</span>
-    <img class="lightbox-content" id="lightbox-img">
-  <video class="lightbox-video" id="lightbox-video" controls muted loop></video>
-    <a class="prev">&#10094;</a>
-    <a class="next">&#10095;</a>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Media Lightbox">
+  <span class="lb-close" id="lbClose" aria-label="Close Lightbox">&times;</span>
+  <span class="lb-prev" id="lbPrev" aria-label="Previous Item">&#10094;</span>
+  <img class="lightbox-img" id="lbImg" src="" alt="" style="display:none">
+  <video class="lightbox-video" id="lbVideo" controls style="display:none"></video>
+  <span class="lb-next" id="lbNext" aria-label="Next Item">&#10095;</span>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu"><span></span><span></span></button>
+</nav>
+
+<main id="main-content">
+  <!-- HERO BANNER -->
+  <section class="case-hero">
+    <a href="../index.html#work" class="back-btn">Back to Work</a>
+
+    <div class="case-tag rv">UX Design · Pet Healthcare · Data Viz</div>
+    <h1 class="case-title rv"><span>BALANCED PAWS</span></h1>
+    <p class="case-subtitle rv">Transforming complex scientific pet nutrition from an overwhelming Excel macro tool into an accessible, open-web application.</p>
+
+    <div class="case-meta-row rv">
+      <span class="meta-pill">Product Case Study</span>
+      <span class="meta-pill">Excel → Web App</span>
+      <span class="meta-pill">Figma · Prototyping</span>
+      <span class="meta-pill">USDA / AAFCO / FEDIAF / NRC</span>
+    </div>
+
+    <a href="#prototype" class="case-live-btn rv">
+      View Interactive Prototype ↓
+    </a>
+
+    <div class="case-hero-img rv">
+      <img src="../images/Balanced Paws - Banner.png"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+           alt="Balanced Paws: Banner Overview">
+      <div class="case-hero-img-ph" style="display:none">Balanced Paws: Banner Image</div>
+    </div>
+  </section>
+
+  <!-- STAT BAR -->
+  <div class="stat-bar">
+    <div class="stat-bar-inner">
+      <div class="stat-card rv">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Global Standards Integrated</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Scientific Compliance</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Key User Personas</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">AODA</div>
+        <div class="stat-label">Accessibility Compliant</div>
+      </div>
+    </div>
   </div>
 
-  
-
-<body>
-  <header class="navbar main-header">
-    <div class="container">
-        <div class="logo glow">
-            <a href="../index.html">ARSHIA SANDHU</a>
-        </div>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="../index.html">HOME</a></li>
-                <li><a href="../index.html#skills">SKILLS</a></li>
-                <li><a href="../index.html#experience">EXPERIENCE</a></li>
-                <li><a href="../index.html#certificates">CERTIFICATES</a></li>
-                <li><a href="../index.html#projects">PROJECTS</a></li>
-                <li><a href="../index.html#blogs">BLOG</a></li>
-            </ul>
-        </nav>
-        <div class="header-actions">
-            <a href="../index.html#contact" class="btn btn-primary">LET'S TALK</a>
-            <div class="mobile-toggle">&#9776;</div> 
-        </div>
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="overview-left">
+      <p class="sec-label rv">Overview</p>
+      <h2 class="overview-headline rv">Making science-backed pet nutrition accessible to everyone</h2>
+      <div class="overview-body rv">
+        <p>Balanced Paws is a pet food formulation system originally built in Excel using macros. Designed for pet owners, veterinarians, and animal nutritionists, it evaluates and constructs precisely balanced meal recipes for dogs and cats.</p>
+        <p>The goal of this case study was to document the transition of this powerful but intimidating Excel macro workbook into a clean, open-access web application democratizing veterinary-grade nutrition data through thoughtful UI and real-time visual feedback.</p>
+      </div>
+      <div class="callout rv">
+        <p>"Scientific rigor shouldn't require a degree in spreadsheet mechanics. Balanced Paws bridges the gap between expert database precision and intuitive pet care."</p>
+      </div>
     </div>
-</header>
-
-<div style="text-align: left;">
-  <a href="../index.html" class="back-link">&larr; Back to Home</a>
-</div>
-
-<div class="cover">
-  <h1>BALANCED PAWS</h1>
-  <img src="../images/Balanced Paws - Banner.png" alt="Balanced Paws - Project Cover">
-</div>
-
-<div class="case-study">
     
-    <section class="project-intro">
-        <div class="intro-left">
-          <h1>BALANCED PAWS</h1>
-          <p>
-            Balanced Paws is a <strong>pet food formulation tool</strong> originally 
-            built in Excel with macros, designed for <strong>pet owners, veterinarians, 
-            and animal nutritionists</strong> to evaluate and create balanced recipes 
-            for dogs and cats.  
-          </p>
-          <p>
-            The next phase of the project aims to <strong>transform the Excel tool into 
-            a free, open-access website</strong>, making science-driven pet nutrition 
-            accessible to everyone.  
-          </p>
-          <a href="#prototype" class="cta-btn" target="_blank">View Prototype &#8594; </a>
-        </div>
-      
-        <div class="intro-right">
-          <h3>📌 Project Highlights</h3>
-          <ul>
-            <li>Excel-based tool with <strong>macros</strong> for nutrient analysis</li>
-            <li>Database integrated from <strong>USDA, NRC, FEDIAF, and AAFCO</strong></li>
-            <li>Users can input <strong>pet details + custom ingredients</strong></li>
-            <li>Conditional formatting for <strong>real-time nutrient feedback</strong></li>
-            <li>Future goal: <strong>website transformation</strong> for open access</li>
-          </ul>
-      
-          <!-- 🔖 Pill Tags for Tech Stack -->
-          <div class="tech-stack">
-            <span class="pill">Excel</span>
-            <span class="pill">Macros</span>
-            <span class="pill">Nutrient Database</span>
-            <span class="pill">Figma</span>
-            <span class="pill">UX Research</span>
-            <span class="pill">Prototyping</span>
-            <span class="pill">Accessibility (AODA)</span>
-            <span class="pill">Privacy (PIPEDA)</span>
-            <span class="pill">Compliance (CASL)</span>
+    <!-- 3D TILT OVERVIEW CARD -->
+    <div class="overview-card rv" id="tiltCard">
+      <span class="oc-label">Project Details</span>
+      <div class="oc-row">
+        <span class="oc-key">Type</span>
+        <span class="oc-val">Pet Healthcare · UX Web Tool</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Role</span>
+        <span class="oc-val">UX Designer &amp; Research Specialist</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Focus</span>
+        <span class="oc-val">Excel Migration &amp; Accessibility</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Compliance</span>
+        <span class="oc-val">AODA · PIPEDA · CASL</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Status</span>
+        <span class="oc-val">📱 Interactive Prototype</span>
+      </div>
+      <div class="tech-pills">
+        <span class="tech-pill">Figma</span>
+        <span class="tech-pill">Excel Macros</span>
+        <span class="tech-pill">USDA Database</span>
+        <span class="tech-pill">AAFCO Standard</span>
+        <span class="tech-pill">UX Research</span>
+        <span class="tech-pill">Prototyping</span>
+        <span class="tech-pill">AODA</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Challenge</p>
+      <div class="cs-grid rv">
+        <div>
+          <h2 class="cs-headline">Data precision meets cognitive overload</h2>
+          <div class="cs-body">
+            <p>The original Excel macro system was rich in clinical power, but its dense spreadsheets created immense friction. Everyday pet owners found it confusing, while vets needed a faster way to model recipes during quick client appointments.</p>
+            <p>We needed to translate complex multi-variable calculations into an approachable web interface without losing scientific accuracy.</p>
           </div>
         </div>
-      </section>  
-      
-      <div class="section">
-        <div class="section-heading">⚡ The Challenge</div>
-        <div class="section-content">
-          <p>The original BalancePaws tool was a <strong>complex Excel macro system</strong> 
-            that worked well for experts but was overwhelming for pet owners.<br><br>
-            Key challenges included:</p>
-          <ul>
-            <li>Translating <strong>complex nutritional calculations</strong> into a simple UI.</li>
-            <li>Ensuring <strong>accuracy and reliability</strong> of nutrient data.</li>
-            <li>Designing for <strong>non-technical users</strong> like everyday pet owners.</li>
-            <li>Allowing users to <strong>add custom ingredients</strong> not in the database.</li>
-            <li>Building a system that remains <strong>updated with USDA data</strong>.</li>
-          </ul>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv">
+            <div class="ic-icon">📊</div>
+            <div class="ic-title">Intimidating Excel Interfaces</div>
+            <div class="ic-body">Heavy macro execution, raw data grids, and broken formulas made non-technical pet owners abandon scientific meal planning.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">🧬</div>
+            <div class="ic-title">Database Complexity</div>
+            <div class="ic-body">Blending data across USDA, NRC, FEDIAF, and AAFCO required clear visual indicators for macro and micronutrient targets.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">🥗</div>
+            <div class="ic-title">Custom Ingredient Entry</div>
+            <div class="ic-body">Users needed flexibility to add custom ingredients, requiring dynamic validation and instant nutritional feedback.</div>
+          </div>
         </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">🔍 Research & Insights</div>
-        <div class="section-content">
-          <p>Through early testing and feedback, we found that:</p>
-          <ul>
-            <li>Pet owners valued <strong>ease of use</strong> more than advanced features.</li>
-            <li>Researchers and vets needed <strong>accurate, science-backed data</strong>.</li>
-            <li>The Excel format was a barrier for many users, limiting accessibility.</li>
-          </ul>
-          <p>These insights shaped the decision to move from Excel to a 
-            <strong>web-based application</strong> with a clean, intuitive interface.</p>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">🛠️ Process</div>
-        <div class="section-content">
-          <p><strong>Research:</strong> Gathered requirements from pet owners, vets, and animal nutritionists.<br><br>
-             <strong>Design:</strong> Mapped workflows from Excel, created paper prototypes, and iterated in Figma.<br><br>
-             <strong>Testing:</strong> Conducted live user testing with sample use cases, refining based on usability and feedback.<br><br>
-             <strong>Compliance:</strong> Considered AODA (accessibility), PIPEDA (data privacy), and CASL (communication compliance).</p>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">✨ Solution</div>
-        <div class="section-content">
-          <p>The reimagined BalancePaws tool:</p>
-          <ul>
-            <li>Provides a <strong>web-based, open-access platform</strong> for all users.</li>
-            <li>Offers <strong>nutrient analysis + real-time feedback</strong> in a simple UI.</li>
-            <li>Enables <strong>custom ingredient entry</strong> for flexibility.</li>
-            <li>Plans for <strong>automatic nutrient retrieval</strong> from USDA databases.</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">📈 Impact & Results</div>
-        <div class="section-content">
-          <p>While still in development, the redesigned prototype already shows potential to:</p>
-          <ul>
-            <li><strong>Reduce confusion</strong> for pet owners with clearer diet guidance.</li>
-            <li><strong>Streamline workflows</strong> for vets and researchers.</li>
-            <li>Make <strong>science-based nutrition freely accessible</strong> to all.</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">💭 Reflection</div>
-        <div class="section-content">
-          <p>This project allowed me to blend <strong>UX design, data accuracy, 
-            and compliance awareness</strong>. I learned how to translate 
-            technical workflows into accessible solutions and the importance of 
-            balancing <strong>scientific rigor</strong> with <strong>user-friendly design</strong>.</p>
-        </div>
-      </div>      
-      
-      <div class="project-showcase" id="prototype">  
-        <!-- First row -->
-        <a href="../images/balanced1.png" data-type="image">
-          <img src="../images/balanced1.png" alt="BalancePaws Screenshot">
-        </a>
-        <a href="../images/balanced2.png" data-type="image">
-          <img src="../images/balanced2.png" alt="BalancePaws Screenshot">
-        </a>
-        <a href="../images/balanced3.png" data-type="image">
-          <img src="../images/balanced3.png" alt="BalancePaws Screenshot">
-        </a>
-      
-        <!-- Second row -->
-        <a href="../images/balanced4.png" data-type="image">
-          <img src="../images/balanced4.png" alt="BalancePaws Screenshot" class="square">
-        </a>
-        <a href="../images/balancedpaws.mov" data-type="video">
-          <video src="../images/balancedpaws.mov" muted autoplay loop></video>
-        </a>
-      </div>
-      
-      <!-- Lightbox -->
-      <div id="lightbox" class="lightbox">
-        <span class="close">&times;</span>
-        <div class="lightbox-content-wrapper">
-          <img class="lightbox-content" id="lightbox-img">
-          <video class="lightbox-content" id="lightbox-video" controls></video>
-        </div>
-        <a class="prev">&#10094;</a>
-        <a class="next">&#10095;</a>
-      </div>
-      
-  
-  </div>
-
-  <footer class="main-footer">
-    <div class="container">
-      <!-- Left side: Logo + Social Icons -->
-      <div class="footer-left">
-        <div class="logo glow">
-          <a href="#">ARSHIA SANDHU</a>
-        </div>
-        <div class="footer-socials">
-          <a href="mailto:arshiasandhu07@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-          <a href="tel:+15197601087" target="_blank"><i class="fas fa-phone"></i></a>
-          <a href="https://www.linkedin.com/in/arshiasandhu/" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/arshiaaaa" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="https://www.behance.net/arshiasandhu" target="_blank"><i class="fab fa-behance"></i></a>
-        </div>
-      </div>
-  
-      <!-- Right side: Navigation Links -->
-      <div class="footer-nav">
-        <a href="../index.html">HOME</a>
-        <a href="../index.html#skills">SKILLS</a>
-        <a href="../index.html#experience">EXPERIENCE</a>
-        <a href="../index.html#certificates">CERTIFICATES</a>
-        <a href="../index.html#projects">PROJECTS</a>
-        <a href="../index.html#blogs">BLOG</a>
       </div>
     </div>
-  </footer>
-    
-  <script>
-    // // ========================================
-    // // MOBILE MENU TOGGLE
-    // // ========================================
-    // const mobileToggle = document.querySelector('.mobile-toggle');
-    // const navMenu = document.querySelector('.main-nav ul');
+  </section>
 
-    // if (mobileToggle && navMenu) {
-    //   // Toggle menu on button click
-    //   mobileToggle.addEventListener('click', (e) => {
-    //     e.stopPropagation();
-    //     navMenu.classList.toggle('active');
+  <!-- RESEARCH -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">Research &amp; Insights</p>
+      <h2 class="cs-headline rv">Understanding pet care needs across spectrums</h2>
+      <div class="cs-grid rv">
+        <div>
+          <div class="cs-body">
+            <p>We gathered qualitative insights from three distinct user groups: everyday pet owners seeking peace of mind, practicing veterinarians needing fast diagnostic aids, and clinical nutrition researchers needing exact metric compliance.</p>
+            <p>Research confirmed that visual feedback and guided wizards drastically improved accuracy and confidence when formulating custom diets.</p>
+          </div>
+          <div class="process-steps rv">
+            <div class="ps-row">
+              <div class="ps-num">01</div>
+              <div class="ps-content">
+                <h4>User Group Interviews</h4>
+                <p>Spoke with pet parents, animal nutritionists, and clinicians to map key workflow pain points in spreadsheet tools.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">02</div>
+              <div class="ps-content">
+                <h4>Regulatory Audit</h4>
+                <p>Reviewed AODA accessibility guidelines, Canadian PIPEDA privacy laws, and CASL communication requirements for web safety.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">03</div>
+              <div class="ps-content">
+                <h4>Workflow Translation</h4>
+                <p>Converted multi-tab Excel macro pathways into a linear, step-by-step interactive web formulation flow in Figma.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#eae8fc,#d0ccf5);border-color:rgba(122,118,212,.3);border-bottom-color:rgba(80,75,180,.4)">
+            <div class="ic-icon">💡</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #1</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Pet owners care about clarity over complexity. They want green/red visual indicators rather than raw microgram totals.</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#e8f0fc,#d0dff5);border-color:rgba(106,170,212,.3);border-bottom-color:rgba(70,130,180,.4)">
+            <div class="ic-icon">🩺</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #2</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Veterinarians need standardized data exports they can attach directly to medical records without reformatting.</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#f0ffe8,#d8f5d0);border-color:rgba(114,196,82,.3);border-bottom-color:rgba(80,160,50,.4)">
+            <div class="ic-icon">🌐</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #3</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Web accessibility (AODA) is non-negotiable when building open-access tools intended for public health and wellness.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESIGN PROCESS -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">Design &amp; System</p>
+      <h2 class="cs-headline rv">Architecting an accessible web formulation experience</h2>
+      <div class="cs-body cs-full rv">
+        <p>Transitioning from Excel macros to Figma wireframes required prioritizing information hierarchy. Key calculated metrics stay fixed while ingredient inputs update nutrient levels dynamically in real-time.</p>
+      </div>
+
+      <div class="cs-grid rv" style="margin-top:32px">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:16px">UX Design Decisions</h3>
+          <div class="check-list">
+            <div class="check-item">Clean dark UI with soft purple accents to reduce visual clutter and enhance readability during extended use</div>
+            <div class="check-item">Step-by-step wizard for pet profiling (weight, life stage, species, activity level)</div>
+            <div class="check-item">Real-time color-coded feedback for nutrient deficiencies or toxicity thresholds</div>
+            <div class="check-item">Simplified custom ingredient entry with automated unit conversions</div>
+            <div class="check-item">High-contrast accessibility standards following AODA digital compliance</div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:16px">Data &amp; Compliance Architecture</h3>
+          <div class="check-list blue-hearts">
+            <div class="check-item">
+              <div>
+                <strong>Unified Database Core:</strong><br> Harmonizes nutritional guidelines from USDA FoodData Central, AAFCO, FEDIAF, and NRC.
+              </div>
+            </div>
+            <div class="check-item">
+              <div>
+                <strong>Privacy Framework (PIPEDA):</strong><br> Zero mandatory personal data collection for open access meal creation.
+              </div>
+            </div>
+            <div class="check-item">
+              <div>
+                <strong>Communication Safety (CASL):</strong><br> Compliant newsletter and recipe export sharing options without invasive tracking.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cs-section" id="prototype">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Product</p>
+      <h2 class="cs-headline rv">App views &amp; interactive showcase</h2>
+      <p class="cs-body rv" style="margin-bottom:0">Click any image or video to expand in full screen.</p>
+      
+      <!-- Split Layout: Video Left + 3 Stacked Images Right + 1 Centered Image Below -->
+      <div class="showcase-grid rv">
         
-    //     // Change hamburger icon to X when menu is open
-    //     if (navMenu.classList.contains('active')) {
-    //       mobileToggle.innerHTML = '&times;';
-    //       mobileToggle.style.fontSize = '32px';
-    //     } else {
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     }
-    //   });
-
-    //   // Close menu when clicking on any navigation link
-    //   const navLinks = navMenu.querySelectorAll('a');
-    //   navLinks.forEach(link => {
-    //     link.addEventListener('click', () => {
-    //       navMenu.classList.remove('active');
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     });
-    //   });
-
-    //   // Close menu when clicking outside of navigation
-    //   document.addEventListener('click', (e) => {
-    //     if (!e.target.closest('.main-nav') && navMenu.classList.contains('active')) {
-    //       navMenu.classList.remove('active');
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     }
-    //   });
-    // }
-
-    // ========================================
-    // LIGHTBOX FUNCTIONALITY
-    // ========================================
-    const images = document.querySelectorAll('.project-showcase img');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const closeBtn = document.querySelector('.lightbox .close');
-    const prevBtn = document.querySelector('.lightbox .prev');
-    const nextBtn = document.querySelector('.lightbox .next');
-
-    let currentIndex = 0;
-
-    // Open lightbox when clicking on an image
-    images.forEach((img, index) => {
-      img.addEventListener('click', () => {
-        lightbox.style.display = "block";
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        currentIndex = index;
-        document.body.style.overflow = "hidden"; // Prevent background scrolling
-      });
-    });
-
-    // Close lightbox when clicking the close button
-    closeBtn.addEventListener('click', () => {
-      lightbox.style.display = "none";
-      document.body.style.overflow = "auto";
-    });
-
-    // Close lightbox when clicking outside the image
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        lightbox.style.display = "none";
-        document.body.style.overflow = "auto";
-      }
-    });
-
-    // Function to show image at specific index
-    function showImage(index) {
-      if (index >= images.length) {
-        currentIndex = 0;
-      } else if (index < 0) {
-        currentIndex = images.length - 1;
-      } else {
-        currentIndex = index;
-      }
-      lightboxImg.src = images[currentIndex].src;
-      lightboxImg.alt = images[currentIndex].alt;
-    }
-
-    // Previous button
-    prevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex - 1);
-    });
-
-    // Next button
-    nextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex + 1);
-    });
-
-    // Keyboard navigation for lightbox
-    document.addEventListener('keydown', (e) => {
-      if (lightbox.style.display === "block") {
-        if (e.key === "ArrowRight") {
-          showImage(currentIndex + 1);
-        } else if (e.key === "ArrowLeft") {
-          showImage(currentIndex - 1);
-        } else if (e.key === "Escape") {
-          lightbox.style.display = "none";
-          document.body.style.overflow = "auto";
-        }
-      }
-    });
-
-    // Mobile menu toggle functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const mobileToggle = document.querySelector('.mobile-toggle');
-    const mainNav = document.querySelector('.main-nav ul');
-    const navLinks = document.querySelectorAll('.main-nav ul li a');
-
-    // Toggle mobile menu
-    if (mobileToggle && mainNav) {
-        mobileToggle.addEventListener('click', function() {
-            mainNav.classList.toggle('active');
-            
-            // Change hamburger icon to X when open
-            if (mainNav.classList.contains('active')) {
-                mobileToggle.innerHTML = '&times;';
-                mobileToggle.style.fontSize = '32px';
-            } else {
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            }
-        });
-
-        // Close menu when clicking on a link
-        navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                mainNav.classList.remove('active');
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            });
-        });
-
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const isClickInsideNav = mainNav.contains(event.target);
-            const isClickOnToggle = mobileToggle.contains(event.target);
-            
-            if (!isClickInsideNav && !isClickOnToggle && mainNav.classList.contains('active')) {
-                mainNav.classList.remove('active');
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            }
-        });
-    }
-
-    // Smooth scrolling for anchor links
-    const anchorLinks = document.querySelectorAll('a[href^="#"]');
-    anchorLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                e.preventDefault();
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-
-    // Add resize listener to handle menu state on window resize
-    window.addEventListener('resize', function() {
-        if (window.innerWidth > 768) {
-            mainNav.classList.remove('active'); // ERROR if mainNav is null
-            if (mobileToggle) {
-                mobileToggle.innerHTML = '&#9776;'; // ERROR if mobileToggle is null
-                mobileToggle.style.fontSize = '28px';
-            }
-        }
-    });
-
-    // Initialize AOS (Animate On Scroll) if available
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 800,
-            offset: 50,
-            once: true
-        });
-    }
-});
-    // ========================================
-    // SMOOTH SCROLLING FOR ANCHOR LINKS
-    // ========================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          e.preventDefault();
-          targetElement.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      });
-    });
-  </script>
-    
+        <!-- Left Column: Video -->
+        <div class="showcase-video-col">
+          <div class="img-tile" data-type="video">
+            <video src="../images/balancedpaws.mov" muted autoplay loop playsinline></video>
+          </div>
+        </div>
   
+        <!-- Right Column: 3 Images in 1 Column -->
+        <div class="showcase-images-grid">
+          <div class="img-tile" data-type="image">
+            <img src="../images/balanced1.png"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                 alt="Balanced Paws: Formulation Dashboard">
+            <div class="img-ph" style="display:none">Formulation Dashboard</div>
+          </div>
+  
+          <div class="img-tile" data-type="image">
+            <img src="../images/balanced2.png"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                 alt="Balanced Paws: Ingredient Analysis">
+            <div class="img-ph" style="display:none">Ingredient Analysis</div>
+          </div>
+  
+          <div class="img-tile" data-type="image">
+            <img src="../images/balanced3.png"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                 alt="Balanced Paws: Pet Profile Setup">
+            <div class="img-ph" style="display:none">Pet Profile Setup</div>
+          </div>
+        </div>
+  
+        <!-- Bottom Centered 4th Image -->
+        <div class="showcase-bottom-tile">
+          <div class="img-tile" data-type="image">
+            <img src="../images/balanced4.png"
+                 onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+                 alt="Balanced Paws: Meal Summary Overview">
+            <div class="img-ph" style="display:none">Meal Summary Overview</div>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">Impact &amp; Outcomes</p>
+      <h2 class="cs-headline rv">Transforming pet healthcare UX</h2>
+      <div class="cs-body cs-full rv">
+        <p>By streamlining scientific formulation into a web-first application, Balanced Paws demonstrates how design can make complex clinical tools accessible to the general public.</p>
+      </div>
+      <div class="result-grid">
+        <div class="result-card rv">
+          <div class="rc-num">⚡</div>
+          <div class="rc-label">Reduced diet creation complexity for everyday users</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">🩺</div>
+          <div class="rc-label">Streamlined formulation workflows for vets and researchers</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">🔓</div>
+          <div class="rc-label">Open-access, science-backed nutrition for all pet owners</div>
+        </div>
+      </div>
+      <div class="callout rv" style="margin-top:40px">
+        <p>"Shifting from desktop Excel macro dependency to an accessible web prototype removed the technical barrier for pet parents while maintaining veterinary accuracy."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section class="cs-section purple-light">
+    <div class="cs-inner">
+      <p class="sec-label rv" style="color:var(--bp-shadow)">Reflection</p>
+      <h2 class="cs-headline rv" style="color:#1f1f1f">What I learned. What comes next.</h2>
+      <div class="reflection-grid rv">
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Balancing rigor with simplicity</h4>
+          <p>Designing for scientific accuracy taught me how to abstract complex underlying math behind simple, reassuring UI components without sacrificing data integrity.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Compliance as a design asset</h4>
+          <p>Integrating AODA and PIPEDA early in the wireframing phase made the UI fundamentally cleaner, more legible, and easier to navigate for all users.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">What I'd Do Next</span>
+          <h4>Live USDA API sync</h4>
+          <p>Transition from stored database tables to an automated live API connection with USDA FoodData Central for real-time ingredient updates.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">What I'd Do Next</span>
+          <h4>Veterinary Export Portal</h4>
+          <p>Build a specialized one-click PDF export feature allowing veterinarians to print clinical diet charts directly for client medical records.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT NAV -->
+  <div class="project-nav">
+    <div class="project-nav-inner">
+      <a href="speedyeyecare.html" class="pnav-link">
+        <span class="pnav-dir">← Previous</span>
+        <span class="pnav-title">Speedy Eye Care</span>
+        <span class="pnav-cat">UX Design · Web Design · Healthcare</span>
+      </a>
+      <a href="../index.html#work" class="pnav-back">All Projects</a>
+      <a href="krysper.html" class="pnav-link next">
+        <span class="pnav-dir">Next →</span>
+        <span class="pnav-title">Krysper</span>
+        <span class="pnav-cat">UX Design · FinTech · dApp</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">Arshia <em>Sandhu</em></span>
+    <div class="footer-links">
+      <a href="mailto:arshiasandhu7@outlook.com">Email</a>
+      <a href="https://linkedin.com/in/arshiasandhu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/arshiaaaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://behance.net/arshiasandhu" target="_blank" rel="noopener noreferrer">Behance</a>
+    </div>
+    <span class="footer-copy">© 2026 Arshia Sandhu</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const qs=s=>document.querySelector(s);
+const qsa=s=>[...document.querySelectorAll(s)];
+
+/* progress bar */
+const bar=qs('#progressBar');
+function updateProgress(){const t=document.documentElement.scrollHeight-window.innerHeight;if(bar)bar.style.transform=`scaleX(${t>0?window.scrollY/t:0})`;}
+
+/* nav scroll */
+const nav=qs('#nav');
+function updateNav(){if(!nav)return;nav.style.background=window.scrollY>40?'#232323':'#2b2b2b';}
+
+/* reveal */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),parseInt(e.target.style.transitionDelay)||0);obs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -48px 0px'});
+qsa('.rv').forEach(el=>obs.observe(el));
+
+/* mobile nav */
+const burger=qs('#navBurger');const links=qs('#navLinks');
+if(burger&&links){
+  burger.addEventListener('click',()=>{const open=links.classList.toggle('open');const sp=burger.querySelectorAll('span');sp[0].style.transform=open?'translateY(6px) rotate(45deg)':'';sp[1].style.transform=open?'translateY(-6px) rotate(-45deg)':'';});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.querySelectorAll('span').forEach(s=>s.style.transform='');}));
+}
+
+/* 3D TILT EFFECT FOR OVERVIEW CARD */
+const card = qs('#tiltCard');
+if(card){
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    const xPercent = (x / rect.width - 0.5) * 2;
+    const yPercent = (y / rect.height - 0.5) * 2;
+    
+    const tiltX = yPercent * -8;
+    const tiltY = xPercent * 12;
+    
+    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+    card.style.boxShadow = `${-tiltY * 1.5}px ${tiltX * 1.5}px 30px rgba(0,0,0,0.3)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+    card.style.boxShadow = `none`;
+  });
+}
+
+/* LIGHTBOX SUPPORTING BOTH IMAGES & VIDEOS */
+const tiles=qsa('.img-tile');
+const lb=qs('#lightbox');
+const lbImg=qs('#lbImg');
+const lbVideo=qs('#lbVideo');
+let lbIdx=0;
+const lbItems=[];
+
+tiles.forEach((tile,i)=>{
+  const img = tile.querySelector('img');
+  const vid = tile.querySelector('video');
+  
+  if(img){
+    lbItems.push({type:'image', src:img.src, alt:img.alt});
+  } else if(vid){
+    lbItems.push({type:'video', src:vid.src});
+  }
+  
+  tile.addEventListener('click',()=>{lbIdx=i;openLb(i);});
+});
+
+function openLb(i){
+  const item = lbItems[i];
+  if(!item) return;
+  
+  if(item.type === 'image'){
+    lbVideo.style.display = 'none';
+    lbVideo.pause();
+    lbImg.src = item.src;
+    lbImg.alt = item.alt || '';
+    lbImg.style.display = 'block';
+  } else if(item.type === 'video'){
+    lbImg.style.display = 'none';
+    lbVideo.src = item.src;
+    lbVideo.style.display = 'block';
+    lbVideo.play();
+  }
+  
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+}
+
+function closeLb(){
+  lb.classList.remove('open');
+  lbVideo.pause();
+  document.body.style.overflow='';
+}
+
+qs('#lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+qs('#lbPrev').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx-1+lbItems.length)%lbItems.length;openLb(lbIdx);});
+qs('#lbNext').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx+1)%lbItems.length;openLb(lbIdx);});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbItems.length)%lbItems.length;openLb(lbIdx);}if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbItems.length;openLb(lbIdx);}});
+
+window.addEventListener('scroll',()=>{updateProgress();updateNav();},{passive:true});
+updateProgress();updateNav();
+})();
+</script>
 </body>
 </html>

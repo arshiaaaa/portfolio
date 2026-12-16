@@ -1,0 +1,104 @@
+/* ═══════════════════════════════════════════════════════════
+   WORK — projects as DVD cases on a shelf (workdvd.js).
+   Without JS the polaroid wall (work.css) is shown instead.
+═══════════════════════════════════════════════════════════ */
+.dv{box-sizing:border-box;max-width:1156px;margin:var(--s6,48px) auto 0;padding:0 18px}
+.dv-hint{margin:0 0 30px;font-size:16px;font-weight:700;color:var(--text-2,rgba(255,255,255,.65))}
+.dv-shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:76px 48px}
+.dv-slot{position:relative;padding:0 0 4px;perspective:900px}
+.dv-slot:hover,.dv-slot:focus-within{z-index:5}
+/* the shelf board under each row */
+.dv-slot::after{content:'';position:absolute;z-index:-1;left:-17px;right:-17px;bottom:-16px;height:14px;border-radius:3px;
+  background:linear-gradient(#8a5a36,#5a3a20);box-shadow:0 10px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,220,170,.25)}
+
+/* the project colour (--pc) drives every shade on a case, its disc and its dialog */
+.dv-case,.dv-card{--a:color-mix(in srgb,var(--pc,#d4a9fe) 72%,#fff);--b:color-mix(in srgb,var(--a) 55%,#fff);--c:color-mix(in srgb,var(--a) 90%,#4a3a5a)}
+
+/* the case */
+.dv-case{--t:0deg;position:relative;display:block;width:100%;aspect-ratio:1/1.12;padding:0;border:0;background:none;color:#1f1f1f;font:inherit;text-align:left;cursor:pointer;
+  transform:rotate(var(--t));transform-origin:50% 100%;transition:transform .3s var(--ease-bounce,cubic-bezier(.34,1.56,.64,1))}
+.dv-case:hover,.dv-case:focus-visible{transform:translateY(-8px) rotateY(-9deg) rotate(0deg)}
+.dv-case:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:10px}
+.dv-box{position:absolute;inset:0;z-index:1;display:flex;border-radius:6px 9px 9px 6px;overflow:hidden;
+  background:linear-gradient(135deg,var(--a),var(--b));
+  box-shadow:0 14px 24px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.2)}
+.dv-spine{flex:none;width:11%;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(90deg,rgba(0,0,0,.3),rgba(0,0,0,.05) 60%,rgba(255,255,255,.2)),var(--a);border-right:2px solid rgba(0,0,0,.25)}
+.dv-spine b{writing-mode:vertical-rl;transform:rotate(180deg);max-height:92%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#1f1f1f}
+.dv-front{flex:1;min-width:0;margin:7px 7px 7px 6px;border-radius:4px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.2)}
+.dv-strip{padding:4px 9px;background:#1f1f1f;color:var(--a);font-size:10px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.dv-art{position:relative;min-height:0;background:linear-gradient(145deg,var(--a),var(--c))}
+.dv-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dv-ph{position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:clamp(16px,2vw,24px);font-weight:900;line-height:1.15;color:#1f1f1f;text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.dv-cap{padding:7px 10px 8px;background:#fff;font-size:14px;font-weight:800;line-height:1.25;color:#1f1f1f;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dv-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.4),rgba(255,255,255,0) 32%,rgba(255,255,255,0) 62%,rgba(255,255,255,.2))}
+
+/* the disc tucked behind the case; it slides out on hover */
+.dv-disc{position:absolute;z-index:0;top:7%;left:4%;height:86%;aspect-ratio:1;transition:transform .4s cubic-bezier(.3,1.2,.4,1)}
+.dv-case:hover .dv-disc,.dv-case:focus-visible .dv-disc{transform:translateX(24%)}
+@media(max-width:1000px){.dv-case:hover .dv-disc,.dv-case:focus-visible .dv-disc{transform:translateX(18%)}}
+@media(max-width:700px){.dv-case:hover .dv-disc,.dv-case:focus-visible .dv-disc{transform:translateX(9%)}}
+.dv-spin{position:absolute;inset:0;border-radius:50%;
+  background:
+    conic-gradient(from 30deg,rgba(255,255,255,0) 0 8%,rgba(255,255,255,.65) 13%,rgba(255,255,255,0) 20% 50%,rgba(255,255,255,.55) 63%,rgba(255,255,255,0) 70%),
+    conic-gradient(var(--a),rgba(255,255,255,.75) 11%,var(--b) 25%,var(--c) 50%,rgba(255,255,255,.7) 61%,var(--a) 75%,var(--b) 88%,var(--a));
+  -webkit-mask:radial-gradient(circle,transparent 0 8%,#000 8.6%);mask:radial-gradient(circle,transparent 0 8%,#000 8.6%);
+  filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.dv-label{position:absolute;inset:26%;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,var(--a),var(--c));box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 0 4px rgba(0,0,0,.15)}
+.dv-label img{width:100%;height:100%;object-fit:cover;display:block}
+.dv-lph{display:block;height:100%;font-size:0}
+.dv-case:hover .dv-spin{animation:dvSpin 3s linear infinite}
+@keyframes dvSpin{to{transform:rotate(360deg)}}
+
+/* dialog */
+.dv-dlg{position:fixed;inset:0;margin:auto;height:fit-content;width:min(900px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;background:transparent;color:#1f1f1f;overflow:visible}
+.dv-dlg::backdrop{background:rgba(12,10,16,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.dv-card{position:relative;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:30px;padding:38px 34px 30px;border-radius:20px;background:#f7f4ef;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.6);max-height:calc(100dvh - 24px);overflow-y:auto}
+.dv-card::before{content:'';position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
+.dv-dlg[open] .dv-card{animation:dvIn .38s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes dvIn{from{opacity:0;transform:translateY(24px) scale(.94)}to{opacity:1;transform:none}}
+.dv-close{position:absolute;z-index:3;top:20px;right:18px;min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#1f1f1f;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.dv-close:hover{background:#3a2430}
+.dv-close:focus-visible,.dv-step:focus-visible,.dv-cta:focus-visible{outline:3px solid #eb31a2;outline-offset:3px}
+.dv-stage{display:grid;place-items:center;padding:10px 0}
+.dv-big{position:relative;width:min(100%,300px);aspect-ratio:1/1.12;margin-right:22%}
+.dv-big .dv-box{box-shadow:0 18px 30px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.35),inset 0 -4px 0 rgba(0,0,0,.2)}
+.dv-big .dv-disc{transform:translateX(52%);animation:dvOut .7s cubic-bezier(.3,1.1,.4,1) both}
+.dv-big .dv-spin{animation:dvSpin 7s linear infinite}
+@keyframes dvOut{from{transform:translateX(0)}to{transform:translateX(52%)}}
+.dv-info{display:flex;flex-direction:column;gap:12px;min-width:0;padding-top:34px}
+.dv-card.swap .dv-info{animation:dvFade .35s both}
+@keyframes dvFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dv-tags{display:flex;flex-wrap:wrap;gap:6px}
+.dv-tag{font-size:12px;font-weight:800;padding:3px 11px;border-radius:99px;background:var(--a);color:#1f1f1f}
+.dv-title{margin:0;font-size:clamp(26px,3.4vw,34px);font-weight:900;line-height:1.1;letter-spacing:-.01em}
+.dv-desc{margin:0;font-size:16.5px;line-height:1.65;color:#2a2622}
+.dv-facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14.5px}
+.dv-facts dt{padding-top:2px;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#6a5f52}
+.dv-facts dd{margin:0;font-weight:600}
+.dv-cta{align-self:flex-start;margin-top:4px;padding:12px 22px;border-radius:99px;background:#1f1f1f;color:#fff;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.dv-cta:hover{background:#3a2430}
+.dv-nav{display:flex;gap:10px;margin-top:auto;padding-top:14px;flex-wrap:wrap}
+.dv-step{min-height:44px;padding:0 16px;border:2px solid rgba(0,0,0,.2);border-radius:99px;background:none;color:#1f1f1f;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.dv-step:hover{border-color:#1f1f1f}
+
+@media(max-width:1000px){.dv-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px 36px}}
+@media(max-width:700px){
+  .dv-shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:54px 22px}
+  .dv{padding:0 11px}
+  .dv-slot::after{left:-11px;right:-11px}
+  .dv-card{grid-template-columns:1fr;gap:6px;padding:34px 20px 22px}
+  .dv-stage{padding:8px 0 0}
+  .dv-big{width:min(66%,240px);margin-right:26%}
+  .dv-info{padding-top:12px}
+  .dv-close{top:14px;right:14px}
+}
+@media(max-width:520px){.dv-shelf{grid-template-columns:minmax(0,1fr);gap:60px 0;max-width:340px;margin:0 auto}}
+@media(min-width:1001px){.dv-cap{font-size:17px}.dv-strip{font-size:11px}.dv-spine b{font-size:14px}}
+@media(prefers-reduced-motion:reduce){
+  .dv-case,.dv-disc{transition:none}
+  .dv-case:hover .dv-spin,.dv-big .dv-spin,.dv-big .dv-disc,.dv-dlg[open] .dv-card,.dv-card.swap .dv-info{animation:none}
+}
+@media(forced-colors:active){.dv-box,.dv-card,.dv-close,.dv-step,.dv-cta{border:2px solid CanvasText}}
+@media print{.dv,.dv-dlg{display:none!important}.wall[hidden]{display:grid!important}}

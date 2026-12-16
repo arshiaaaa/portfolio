@@ -1,1221 +1,938 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>S&OP Academy Case Study</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="S&OP Academy | LMS Migration & UX Architecture. A case study by Arshia Sandhu.">
+<title>S&OP Academy · Case Study | Arshia Sandhu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#1f1f1f;--bg2:#2b2b2b;--bg3:#383838;--bg4:#4a4a4a;
+  --text:#ffffff;--text-2:rgba(255, 255, 255, 0.809);--text-3:rgba(255, 255, 255, 0.824);
+  --border:rgba(255,255,255,.10);
+  --pink:#fab3db;
+  --green:#05a76c;
+  --green-light:#62f2bb;
+  --green-dim:rgba(5, 167, 108, 0.25);
+  --green-shadow:#036e47;
+  --font:'Nunito','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --ease:cubic-bezier(0.25,0.1,0.25,1);
+  --ease-out:cubic-bezier(0.0,0.0,0.2,1);
+  --ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --r:16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+ul{list-style:none}
+::-webkit-scrollbar{width:0}
 
-  <style>
-    /* Global */
+/* ACCESSIBILITY SKIP LINK */
+.skip-link{position:absolute;top:-40px;left:10px;background:var(--pink);color:#1f1f1f;padding:8px 16px;z-index:10000;font-weight:800;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:10px}
 
-    :root {
-    --dark-bg: #121212; /* Example dark background */
-    --text-color: #FFFFFF;
-    --pink-highlight: #fab3db; /* Example vibrant pink */
-    --green-smiley: #caf291; /* Example green for smiley */
-    --btn-bg: #dac7f9; /* Example button background */
-    --btn-text: #1A1A1A;
-    --font-family: 'Montserrat', sans-serif;
+/* PROGRESS */
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--green);transform:scaleX(0);transform-origin:left;z-index:1000;pointer-events:none}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:56px;background:var(--bg2);border-bottom:2px solid var(--bg3);display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s;}
+.nav-logo{font-size:18px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+.nav-logo em{font-style:normal;color:var(--pink)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{font-size:13px;font-weight:700;color:var(--text-2);padding:7px 14px;border-radius:12px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--text);background:var(--bg3)}
+.nav-cta{font-size:13px;font-weight:800;color:#1f1f1f !important;background:var(--pink);padding:8px 20px;border-radius:12px;border-bottom:3px solid #c47daa;transition:transform .1s;}
+.nav-cta:hover{transform:translateY(-1px)}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.rv.show{opacity:1;transform:translateY(0)}
+
+/* ── HERO BANNER ── */
+.case-hero{
+  min-height:70vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 40px 60px;
+  background:#20201f;
+  position:relative;overflow:hidden;
+}
+.case-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(5,167,108,.15),transparent);
+  pointer-events:none;
+}
+.back-btn{
+  position:absolute;top:72px;left:40px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:800;
+  color:var(--text-2);
+  background:var(--bg2);
+  border:2px solid var(--bg3);border-bottom:3px solid var(--bg3);
+  padding:8px 16px;border-radius:12px;
+  transition:transform .1s,border-color .2s,color .2s;
+  z-index:2;
+}
+.back-btn:hover{transform:translateY(-2px);border-color:rgba(5,167,108,0.4);color:var(--green)}
+.back-btn::before{content:'←';font-size:16px}
+.case-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  color:#111;background:var(--green-light);
+  padding:4px 14px;border-radius:8px;border-bottom:2px solid var(--green-shadow);
+  margin-bottom:20px;
+}
+.case-title{
+  font-size:clamp(40px,8vw,100px);font-weight:900;
+  letter-spacing:-.04em;line-height:.95;
+  color:var(--green);margin-bottom:16px;
+}
+.case-title span{color:var(--green)}
+.case-subtitle{
+  font-size:clamp(15px,1.8vw,18px);font-weight:400;
+  color:rgba(255,255,255,.6);max-width:580px;
+  margin:0 auto 36px;line-height:1.6;
+}
+.case-meta-row{
+  display:flex;align-items:center;gap:12px;
+  flex-wrap:wrap;justify-content:center;
+  margin-bottom:40px;
+}
+.meta-pill{
+  font-size:12px;font-weight:700;
+  padding:6px 16px;border-radius:980px;
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.15);
+  color:rgba(255,255,255,.7);
+}
+.case-live-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:900;
+  color:#111;background:var(--green-light);
+  padding:12px 24px;border-radius:14px;
+  border-bottom:4px solid var(--green-shadow);
+  transition:transform .1s,border-bottom-width .1s;
+}
+.case-live-btn:hover{transform:translateY(-2px)}
+.case-live-btn:active{transform:translateY(2px);border-bottom-width:1px}
+.case-hero-img{
+  width:100%;max-width:960px;margin:40px auto 0;
+  border-radius:20px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.08);
+  box-shadow:0 40px 80px rgba(0,0,0,.6);
+  position:relative;z-index:1;
+}
+.case-hero-img img{width:100%;display:block;object-fit:cover}
+.case-hero-img-ph{
+  width:100%;aspect-ratio:16/8;
+  background:linear-gradient(135deg,#03281c,#05422f);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.3);
 }
 
-* {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    html {
-      margin: 0;
-      padding: 0;
-    }
+/* ── STAT BAR ── */
+.stat-bar{
+  background:var(--bg2);border-top:2px solid var(--bg3);border-bottom:2px solid var(--bg3);
+  padding:32px 80px;
+}
+.stat-bar-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.stat-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:20px 24px;text-align:center;
+}
+.stat-num{font-size:32px;font-weight:900;color:var(--green);line-height:1}
+.stat-label{font-size:12px;font-weight:700;color:var(--text-3);margin-top:4px}
 
-    body {
-      font-family: var(--font-family);
-      background-color: var(--dark-bg);
-      color: #f0f0f0;
-      line-height: 1.6;
-      overflow-x: hidden;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
+/* ── OVERVIEW ── */
+.overview{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 340px;
+  gap:48px;padding:80px;align-items:start;
+  perspective: 1000px;
+}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:16px;}
+.sec-label::before{content:'';display:block;width:20px;height:3px;background:var(--green);border-radius:2px}
+.overview-headline{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:20px}
+.overview-body{font-size:16px;line-height:1.8;color:var(--text-2);margin-bottom:24px}
+.overview-body p+p{margin-top:16px}
 
-.container {
-max-width: 1200px;
-margin: 0 auto;
-padding: 0 20px;
+/* 3D TILT OVERVIEW CARD */
+.overview-card{
+  background:var(--bg2);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:28px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  will-change: transform;
+}
+.oc-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin-bottom:16px;display:block}
+.oc-row{padding:10px 0;border-bottom:1px solid var(--bg3);display:flex;flex-direction:column;gap:3px}
+.oc-row:last-child{border-bottom:none}
+.oc-key{font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+.oc-val{font-size:13px;font-weight:700;color:var(--text)}
+.tech-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.tech-pill{
+  font-size:11px;font-weight:800;
+  color:#111;background:var(--green-light);
+  border:2px solid var(--green-light);border-bottom:3px solid var(--green-shadow);
+  padding:4px 12px;border-radius:8px;
 }
 
-/* Header Styling */
-.main-header {
-background-color: #fedeed; 
-padding: 8px 0;
-border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+/* ── SECTION TEMPLATE ── */
+.cs-section{
+  padding:80px;
+  border-top:2px solid var(--bg3);
 }
-
-.main-header .container {
-display: flex;
-justify-content: space-between;
-align-items: center;
+.cs-section.alt{background:var(--bg2)}
+.cs-section.green-light{
+  background:linear-gradient(135deg,#ffffff,#62f2bb);
 }
+.cs-inner{max-width:1100px;margin:0 auto}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.cs-grid.thirds{grid-template-columns:repeat(3,1fr)}
+.cs-full{max-width:780px}
 
-.logo a {
-font-size: 28px;
-font-weight: 200;
-color: black; 
-text-decoration: none;
-letter-spacing: 1px;
-font-family: "Luckiest Guy", cursive;
+.cs-headline{font-size:clamp(24px,3vw,38px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:16px}
+.cs-section.green-light .cs-headline{color:#1f1f1f}
+.cs-body{font-size:15px;line-height:1.8;color:var(--text-2);margin-bottom:20px}
+.cs-body p+p{margin-top:14px}
+.cs-section.green-light .cs-body{color:rgba(0,0,0,.6)}
+
+/* insight card */
+.insight-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
 }
+.insight-card:hover{transform:translateY(-4px);border-color:rgba(98,242,187,.3);border-bottom-color:var(--green-shadow)}
+.ic-icon{font-size:28px;margin-bottom:12px}
+.ic-title{font-size:15px;font-weight:900;color:var(--text);margin-bottom:8px}
+.ic-body{font-size:13px;line-height:1.7;color:var(--text-2)}
 
-.glow {
-background: black;
-background-clip: text;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-color: transparent; 
-font-weight: 200;
-padding-top: 8px;
+/* feature cards */
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+.feature-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:28px 24px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
 }
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(98,242,187,.3);border-bottom-color:var(--green-shadow)}
+.fc-icon{font-size:32px;margin-bottom:12px}
+.fc-title{font-size:16px;font-weight:900;color:var(--green);margin-bottom:8px}
+.fc-body{font-size:13px;line-height:1.7;color:var(--text-2)}
 
-.mobile-toggle {
-display: none;
-font-size: 28px;
-color: black;
-cursor: pointer;
-background: none;
-border: none;
-padding-bottom: 5px;
+/* process steps */
+.process-steps{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.ps-row{
+  display:grid;grid-template-columns:40px 1fr;gap:16px;
+  align-items:start;
 }
-
-.navbar {
-position: sticky;
-top: 0;
-z-index: 1000;
+.ps-num{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--green-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
 }
-
-.main-nav ul {
-list-style: none;
-display: flex;
-}
-
-.main-nav ul li {
-margin-left: 1.2rem;
-}
-
-.main-nav ul li a {
-color: black;
-text-decoration: none;
-font-weight: 600;
-font-size: 0.9rem;
-transition: color 0.3s ease;
-position: relative;
-padding: 8px;
-}
-
-.main-nav ul li a:hover {
-background-color: #121212;
-color:#fab3db;
-border-radius: 10px;
-}
-
-.notification {
-background-color: var(--pink-highlight);
-color: var(--text-color);
-font-size: 10px;
-padding: 2px 5px;
-border-radius: 50%;
-position: absolute;
-top: -5px;
-right: -10px;
-}
-
-.header-actions {
-display: flex;
-align-items: center;
-gap: 15px;
-}
-
-.btn {
-display: inline-block;
-padding: 12px 25px;
-border-radius: 20px;
-text-decoration: none;
-font-weight: bold;
-font-size: 15px;
-transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-primary {
-padding-top: 8px;
-background-color: black;
-color: #fab3db;
-border: none;
-box-shadow: #ba0e72;
-}
-
-.btn-primary:hover {
-transform: scale(1.02);
-/* background-color: #fab3db;
-color: black; */
-}
-
-a.back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      color: #52cc85;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      margin-left: 4rem;
-      margin-top: 2rem;
-    }
-
-    .cover h1 {
-      font-weight: 900;
-      font-size: clamp(2rem, 8vw, 3.5rem);
-      margin: 1rem 0;
-    }
-
-    .cover img {
-      width: 90%;
-      max-width: 1000px;
-      height: auto;
-      object-fit: cover;
-      border-radius: 1rem;
-      margin: 2rem auto;
-      box-shadow: 0 4px 12px rgba(250, 179, 219, 0.4);
-      display: block;
-    }
-
-    .case-study {
-      max-width: 1200px;
-      margin: auto;
-      padding: 40px 20px 60px;
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-    }
-
-    /* Project Intro Section */
-    .project-intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 40px;
-      padding: 20px;
-      text-align: left;
-    }
-
-    .intro-left {
-      flex: 1 1 55%;
-      min-width: 0;
-    }
-
-    .intro-left h1 {
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-
-    .intro-left p {
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      line-height: 1.7;
-      margin-bottom: 20px;
-      color: #d0d0d0;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      background-color: #52cc85; /* neon green like example */
-      color: #121212;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 30px;
-      transition: all 0.3s ease;
-      font-size: clamp(0.9rem, 2vw, 1rem);
-    }      
-
-    .cta-btn:hover {
-      background-color: #2dbd69;
-      transform: scale(1.05);
-    }
-
-    .intro-right {
-      flex: 1 1 40%;
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      padding-left: 30px;
-      min-width: 0;
-    }
-
-    .intro-right h3 {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      font-weight: 700;
-      margin-bottom: 20px;
-      margin-top: 0;
-      text-transform: uppercase;
-      color: #52cc85;
-    }
-
-    .intro-right ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 20px 0;
-    }
-
-    .intro-right li {
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      margin-bottom: 12px;
-      color: #d0d0d0;
-      line-height: 1.6;
-    }
-
-    .tech-stack {
-      margin-top: 15px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      background: #90deb1;   /* matches dark theme */
-      color: black;
-      border: 1px solid #444;
-      padding: 6px 12px;
-      border-radius: 9999px; /* full pill */
-      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      transition: all 0.2s ease-in-out;
-      white-space: nowrap;
-    }
-
-    .pill:hover {
-      background: #52cc85;   /* subtle highlight (you can pick brand color) */
-      color: #121212;
-      border-color: #52cc85;
-    }
-
-    .section {
-      display: flex;
-      gap: 40px;
-      align-items: flex-start;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0 20px 50px;
-      text-align: left;
-    }
-
-    .section-heading {
-      flex: 0 0 35%;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      font-weight: 700;
-      color: #52cc85;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .section-content {
-      flex: 1 1 65%;
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      font-weight: 300;
-      color: #d0d0d0;
-      line-height: 1.7;
-    }
-
-    .section-content ul {
-      margin-top: 15px;
-      padding-left: 20px;
-    }
-
-    .section-content li {
-      margin-bottom: 10px;
-    }
-
-    strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .project-showcase {
-      display: grid !important;
-      grid-template-columns: 1fr 1fr !important; /* 2 columns */
-      gap: 15px !important;
-      width: 100%;
-    }
-
-    .project-showcase img {
-      width: 100%;
-      height: 100%;         /* keep natural aspect ratio */
-      object-fit: cover;
-      border-radius: 12px;
-    }
-
-/* Lightbox (full-screen overlay) */
-.lightbox {
-  display: none; 
-  position: fixed; 
-  z-index: 9999; 
-  padding-top: 60px; 
-  left: 0;
-  top: 0;
-  width: 100%; 
-  height: 100%; 
-  background-color: rgba(0,0,0,0.9); /* dark blurred overlay */
-  backdrop-filter: blur(6px);
-}
-
-/* Lightbox image */
-.lightbox-content {
-  margin: auto;
-  display: block;
-  max-width: 90%;     /* give more breathing room */
-  max-height: 90vh;   /* full viewport height */
-  object-fit: contain; /* 🔑 keeps full image visible */
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-}
-
-
-/* Close button */
-.lightbox .close {
-  position: absolute;
-  top: 20px;
-  left: 35px; /* top left corner */
-  color: #fff;
-  font-size: 40px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-/* Next & Previous arrows */
-.lightbox .prev,
-.lightbox .next {
-  cursor: pointer;
-  position: absolute;
-  top: 50%;
-  padding: 16px;
-  color: #fff;
-  font-weight: bold;
-  font-size: 40px;
-  user-select: none;
-  transition: 0.3s;
-}
-
-.lightbox .prev {
-  left: 20px;
-}
-
-.lightbox .next {
-  right: 20px;
-}
-
-.lightbox .prev:hover,
-.lightbox .next:hover,
-.lightbox .close:hover {
-  color: #52cc85; /* your pink highlight */
-}
-
-/* Footer */
-.main-footer {
-      background-color: #fedeed;
-      padding: 2rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      width: 100%;
-    }
-
-    .main-footer .container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 30px;
-    }
-
-    .main-footer .footer-left .logo a {
-      font-size: 24px;
-      font-weight: 200;
-      color: black;
-      text-decoration: none;
-      font-family: "Luckiest Guy", cursive;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .footer-socials {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-socials a {
-      color: black;
-      font-size: 22px;
-      transition: all 0.3s ease;
-    }
-
-    .footer-socials a:hover {
-      color: #fab3db;
-      transform: scale(1.2);
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      align-items: center;
-    }
-
-    .footer-nav a {
-      color: black;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 10px;
-      transition: all 0.3s ease;
-      font-size: 0.9rem;
-    }
-
-    .footer-nav a:hover {
-      background-color: #121212;
-      color: #fab3db;
-    }
-
-
-  @media (max-width: 1100px) {
-
-.logo a {
-  font-size: 24px;
-}
-
-.header-actions .btn {
-  padding: 8px 16px;
-  font-size: 14px;
-}
-}
-
-/* Tablet Styles */
-@media (max-width: 1024px) {
-.main-header .container {
-  padding: 0 15px;
-}
-
-.project-intro {
-  gap: 30px;
-}
-
-.intro-right {
-  padding-left: 20px;
-}
-
-.section {
-  gap: 30px;
-  padding: 0 15px 40px;
-}
-
-.section-heading {
-  flex: 0 0 40%;
-}
-}
-
-/* Mobile Navigation */
-@media (max-width: 1036px) {
-.mobile-toggle {
-  display: block;
-  /* position: absolute; */
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1002;
-}
-
-.main-nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 1001;
-}
-
-.main-nav ul {
-display: none;
-position: absolute;
-top: 100%;
-left: 0;
-right: 0;
-background-color: #fab3db;
-flex-direction: column;
-padding: 20px;
-box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.main-nav ul.active {
-  display: flex;
-}
-
-.main-nav ul li {
-  margin: 0 0 10px 0;
-  width: 100%;
-}
-
-.main-nav ul li a {
-  display: block;
-  padding: 12px 16px;
-  font-size: 1rem;
-  color: black;
-}
-
-.main-nav ul li a:hover {
-  background-color: #121212;
-  color: #fab3db;
-}
-
-.header-actions .btn {
-  padding: 8px 16px;
+.ps-content h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px}
+.ps-content p{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* check list */
+.check-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;color:var(--text-2)}
+.check-item::before {
+  content: '💚';
   font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.check-list.blue-hearts .check-item::before {
+  content: '💙';
 }
 
-/* Project Intro becomes stacked */
-.project-intro {
-  flex-direction: column;
-  padding: 20px 15px;
+/* callout */
+.callout{
+  background:var(--green-dim);border:2px solid rgba(5,167,108,.25);border-left:4px solid var(--green);
+  border-radius:12px;padding:20px 24px;margin:24px 0;
 }
+.callout p{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;font-style:italic}
 
-.intro-left,
-.intro-right {
-  flex: 1 1 100%;
+/* IMAGE GRID & FIXES */
+.img-grid{
+  display:grid;gap:16px;margin-top:28px;
 }
+.img-grid.one{grid-template-columns:1fr}
+.img-grid.two{grid-template-columns:1fr 1fr}
 
-.intro-right {
-  border-left: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  padding-left: 0;
-  padding-top: 30px;
-  margin-top: 20px;
-}
-
-.intro-right h3 {
-  margin-top: 0;
-}
-
-/* Sections stack vertically */
-.section {
-  flex-direction: column;
-  gap: 20px;
-  padding: 0 15px 40px;
-}
-
-.section-heading {
-  flex: 1 1 100%;
-}
-
-.section-content {
-  flex: 1 1 100%;
-}
-
-/* Project showcase adjusts */
-.project-showcase {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-  padding: 0 15px;
-}
-
-.project-showcase img:nth-child(1),
-.project-showcase img:nth-child(2) {
-  grid-column: span 2;
-}
-
-.project-showcase img:nth-child(3),
-.project-showcase img:nth-child(4),
-.project-showcase img:nth-child(5) {
-  grid-column: span 1;
-}
-
-/* Lightbox adjustments */
-.lightbox .close {
-  top: 10px;
-  left: 15px;
-  font-size: 35px;
-}
-
-.lightbox .prev,
-.lightbox .next {
-  font-size: 30px;
-  padding: 10px;
-}
-
-.lightbox .prev {
-  left: 10px;
-}
-
-.lightbox .next {
-  right: 10px;
-}
-}
-
-@media (max-width: 992px) {
-.mobile-toggle {
-  display: block;
-}
-
-.main-nav ul {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background-color: #fab3db;
-  flex-direction: column;
-  padding: 20px;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
-
-.main-nav ul.active {
+.img-tile{
+  border-radius:var(--r);overflow:hidden;
+  border:2px solid var(--bg3);
+  background:var(--bg2);
+  cursor:pointer;
+  transition:transform .2s var(--ease-bounce), border-color .2s;
+  height: 100%;
   display: flex;
-}
-
-.main-nav ul li {
-  margin: 10px 0;
-  margin-left: 0;
-}
-
-.main-nav ul li a {
-  display: block;
-  padding: 12px 16px;
-  font-size: 1rem;
-} 
-}
-
-
-/* Small Mobile Styles */
-@media (max-width: 600px) {
-.logo a {
-  font-size: 20px;
-}
-
-.header-actions .btn {
-  padding: 8px 14px;
-  font-size: 12px;
-}
-
-a.back-link {
-  margin-left: 1rem;
-  font-size: 0.9rem;
-}
-
-.cover h1 {
-  margin: 0.5rem 0;
-}
-
-.cover img {
-  width: 95%;
-  margin: 1.5rem auto;
-}
-
-.case-study {
-  padding: 30px 10px 50px;
-  gap: 40px;
-}
-
-.project-intro {
-  padding: 15px 10px;
-}
-
-.cta-btn {
-  padding: 12px 24px;
-  width: 100%;
-  text-align: center;
-}
-
-.section {
-  padding: 0 10px 30px;
-}
-
-.tech-stack {
-  gap: 6px;
-}
-
-.pill {
-  padding: 5px 10px;
-}
-
-.project-showcase {
-  grid-template-columns: 1fr;
-  gap: 10px;
-  padding: 0 10px;
-}
-
-.project-showcase img:nth-child(1),
-.project-showcase img:nth-child(2),
-.project-showcase img:nth-child(3),
-.project-showcase img:nth-child(4),
-.project-showcase img:nth-child(5) {
-  grid-column: span 1;
-}
-
-/* Footer */
-.main-footer .container {
-  flex-direction: column;
-  text-align: center;
   align-items: center;
-  gap: 20px;
-}
-
-.footer-left {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.footer-socials {
   justify-content: center;
 }
-
-.footer-nav {
-  justify-content: center;
-  gap: 10px;
+.img-tile:hover{transform:scale(1.015); border-color:var(--green)}
+.img-tile img, .img-tile video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.img-ph{
+  aspect-ratio:16/9;
+  width:100%;
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--text-3);
 }
 
-.footer-nav a {
-  font-size: 0.85rem;
-  padding: 6px 10px;
+/* result cards */
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.result-card{
+  border-radius:var(--r);padding:28px 24px;text-align:center;
+  border:2px solid transparent;border-bottom:4px solid transparent;
+  transition:transform .15s var(--ease-bounce);
 }
+.result-card:hover{transform:translateY(-4px)}
+.result-card:nth-child(1){background:linear-gradient(135deg,#e3fbf2,#c3f6e2);border-color:rgba(5,167,108,.3);border-bottom-color:rgba(3,110,71,.4)}
+.result-card:nth-child(2){background:linear-gradient(135deg,#e8f0fc,#d0dff5);border-color:rgba(106,170,212,.3);border-bottom-color:rgba(70,130,180,.4)}
+.result-card:nth-child(3){background:linear-gradient(135deg,#fce8f3,#f5d0e8);border-color:rgba(212,119,168,.3);border-bottom-color:rgba(180,80,130,.4)}
+.rc-num{font-size:40px;font-weight:900;color:#1f1f1f;line-height:1}
+.rc-label{font-size:13px;font-weight:800;color:rgba(0,0,0,.55);margin-top:6px}
+
+/* reflection */
+.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.refl-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+}
+.refl-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:8px;margin-bottom:10px;display:inline-block}
+.rt-learned{background:var(--green-dim);color:var(--green)}
+.rt-next{background:rgba(5,167,108,.12);color:var(--green)}
+.refl-card h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px}
+.refl-card p{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* nav between projects */
+.project-nav{
+  background:var(--bg2);border-top:2px solid var(--bg3);
+  padding:48px 80px;
+}
+.project-nav-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.pnav-link{
+  display:flex;flex-direction:column;gap:4px;
+  padding:20px 24px;border-radius:var(--r);
+  background:var(--bg);border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  flex:1;max-width:280px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.pnav-link:hover{transform:translateY(-4px);border-color:rgba(98,242,187,.3);border-bottom-color:var(--green-shadow)}
+.pnav-dir{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.pnav-title{font-size:16px;font-weight:900;color:var(--text)}
+.pnav-cat{font-size:12px;color:var(--text-3)}
+.pnav-link.next{text-align:right}
+.pnav-back{
+  font-size:13px;font-weight:800;color:var(--green);
+  display:flex;align-items:center;gap:6px;
+}
+.pnav-back:hover{text-decoration:underline}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:2px solid var(--bg3);padding:32px 80px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-size:16px;font-weight:900;color:var(--text)}
+.footer-logo em{font-style:normal;color:var(--pink)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:13px;font-weight:700;color:var(--text-3);transition:color .2s}
+.footer-links a:hover{color:var(--pink)}
+.footer-copy{font-size:12px;font-weight:700;color:var(--text-3)}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox-img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.7)}
+.lb-close{position:absolute;top:20px;right:24px;font-size:32px;color:#fff;cursor:pointer;font-weight:700;transition:color .2s}
+.lb-close:hover{color:var(--green)}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);font-size:32px;color:rgba(255,255,255,.6);cursor:pointer;padding:16px;transition:color .2s;user-select:none}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-prev:hover,.lb-next:hover{color:var(--green)}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .overview{grid-template-columns:1fr;padding:60px 40px}
+  .stat-bar{padding:32px 40px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .cs-section{padding:60px 40px}
+  .cs-grid{grid-template-columns:1fr}
+  .cs-grid.thirds{grid-template-columns:1fr 1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .reflection-grid{grid-template-columns:1fr}
+  .project-nav{padding:48px 40px}
+  .footer{padding:24px 40px}
+}
+@media(max-width:680px){
+  .nav-links{display:none}.nav-burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:var(--bg2);border-bottom:2px solid var(--bg3);padding:24px;gap:4px}
+  .nav-links.open a{font-size:17px;padding:10px 14px}
+  .case-hero{padding:90px 24px 50px}
+  .back-btn{top:64px;left:20px}
+  .stat-bar{padding:24px 20px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .overview{padding:48px 24px}
+  .cs-section{padding:48px 24px}
+  .cs-grid.thirds{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .img-grid.two{grid-template-columns:1fr}
+  .project-nav{padding:40px 24px}
+  .project-nav-inner{flex-direction:column;align-items:stretch}
+  .pnav-link.next{text-align:left}
+  .footer{padding:24px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:12px}
 }
 
-@media (max-width: 400px) {
-.lightbox .close {
-  font-size: 30px;
-  top: 5px;
-  left: 10px;
+@media(max-width:680px){.stat-card{padding:16px 10px}.stat-num{font-size:clamp(20px,6.4vw,32px);overflow-wrap:anywhere}.stat-label{overflow-wrap:anywhere}}
+/* tap targets and small-screen comfort */
+.nav-links a.nav-cta:hover,.nav-links a.nav-cta:active{background:#fab3db;color:#1f1f1f}
+@media(max-width:900px){
+  .nav-logo{display:inline-block;padding:11px 0}
+  .bt-cta,.back-link,.mode-btn,.pnav-back,.ft-top-btn,.cl{display:inline-flex;align-items:center;min-height:44px}
+  .ft-heart{min-width:44px;min-height:44px}
+  .nav-burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  footer a,.footer a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
 }
-
-.lightbox .prev,
-.lightbox .next {
-  font-size: 25px;
-  padding: 8px;
-}
-}
-
-  </style>
+</style>
 </head>
-<!-- Lightbox -->
-<div id="lightbox" class="lightbox">
-  <span class="close">&times;</span>
-  <img class="lightbox-content" id="lightbox-img">
-  <a class="prev">&#10094;</a>
-  <a class="next">&#10095;</a>
-</div>
-
 <body>
-  <header class="navbar main-header">
-    <div class="container">
-        <div class="logo glow">
-            <a href="../index.html">ARSHIA SANDHU</a>
-        </div>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="../index.html">HOME</a></li>
-                <li><a href="../index.html#skills">SKILLS</a></li>
-                <li><a href="../index.html#experience">EXPERIENCE</a></li>
-                <li><a href="../index.html#certificates">CERTIFICATES</a></li>
-                <li><a href="../index.html#projects">PROJECTS</a></li>
-                <li><a href="../index.html#blogs">BLOG</a></li>
-            </ul>
-        </nav>
-        <div class="header-actions">
-            <a href="../index.html#contact" class="btn btn-primary">LET'S TALK</a>
-            <div class="mobile-toggle">&#9776;</div> 
-        </div>
-    </div>
-</header>
 
-<div style="text-align: left;">
-  <a href="../index.html" class="back-link">&larr; Back to Home</a>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+  <span class="lb-close" id="lbClose" aria-label="Close Lightbox">&times;</span>
+  <span class="lb-prev" id="lbPrev" aria-label="Previous Image">&#10094;</span>
+  <img class="lightbox-img" id="lbImg" src="" alt="">
+  <span class="lb-next" id="lbNext" aria-label="Next Image">&#10095;</span>
 </div>
 
-<div class="cover">
-  <h1>S&OP ACADEMY</h1>
-  <img src="../images/DBM LMS - Banner.png" alt="DBM - Project Cover">
-</div>
+<div class="progress-bar" id="progressBar"></div>
 
-<div class="case-study">
-    <section class="project-intro">
-        <div class="intro-left">
-          <h1>S&OP ACADEMY</h1>
-          <p>
-            At DBM Systems, I was responsible for building and managing a 
-            <strong>Learning Management System (LMS)</strong> to streamline 
-            <strong>onboarding, training, product tutorials, and documentation</strong> 
-            for clients. 
-          </p>
-          <p>
-            The project involved migrating from <strong>SharePoint</strong> to 
-            <strong>Thinkific</strong>, creating a more structured, scalable, and 
-            user-friendly training hub. I set up course modules, access controls, 
-            video content, and interactive quizzes to provide an engaging learning 
-            experience.
-          </p>
-          <a href="https://sandop-academy.thinkific.com" class="cta-btn" target="_blank">Visit Website &#8594; </a>
-        </div>
-      
-        <div class="intro-right">
-          <h3>📌 Project Highlights</h3>
-          <ul>
-            <li>Migrated LMS from <strong>SharePoint → Thinkific</strong></li>
-            <li>Created structured <strong>modules & video tutorials</strong></li>
-            <li>Integrated <strong>quizzes</strong> to enhance learning</li>
-            <li>Configured <strong>user access & permissions</strong></li>
-            <li>Reduced client <strong>onboarding time by 15%</strong></li>
-          </ul>
-      
-          <!-- 🔖 Pill Tags for Tech Stack -->
-          <div class="tech-stack">
-            <span class="pill">Thinkific</span>
-            <span class="pill">SharePoint</span>
-            <span class="pill">LMS</span>
-            <span class="pill">Quizzes</span>
-            <span class="pill">Video Integration</span>
-            <span class="pill">Content Strategy</span>
-          </div>
-        </div>
-      </section>  
-      
-      <div class="section">
-        <div class="section-heading">⚡ The Challenge</div>
-        <div class="section-content">
-          <p>DBM Systems needed a professional training solution that could serve 
-            multiple purposes: onboarding, tutorials, documentation, and client training. 
-            <br><br> Key challenges included:</p>
-          <ul>
-            <li>Existing setup on <strong>SharePoint was limited</strong> and not scalable.</li>
-            <li>Need for <strong>structured courses & interactive learning</strong>.</li>
-            <li>Required <strong>role-based access control</strong> for different client groups.</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">🔍 Research & Insights</div>
-        <div class="section-content">
-          <p>We identified that clients were spending extra time navigating 
-            scattered training resources. <br><br> The solution required:</p>
-          <ul>
-            <li>A modern LMS platform to replace SharePoint.</li>
-            <li>Clear course structures for easy navigation.</li>
-            <li>Engagement through <strong>quizzes and videos</strong>.</li>
-            <li>Scalable setup to onboard multiple clients efficiently.</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">🛠️ Process</div>
-        <div class="section-content">
-          <p><strong>Migration:</strong> Transitioned training content from SharePoint to Thinkific.<br><br>
-             <strong>Design:</strong> Created structured course modules with tutorials, guides, and quizzes.<br><br>
-             <strong>Configuration:</strong> Set up user roles, permissions, and course access settings.<br><br>
-             <strong>Testing:</strong> Validated course flow and optimized for smooth learner experience.</p>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">✨ Solution</div>
-        <div class="section-content">
-          <p>The final LMS provided DBM Systems with:</p>
-          <ul>
-            <li>Structured training modules with <strong>interactive quizzes</strong>.</li>
-            <li>Video tutorials and supporting documentation.</li>
-            <li><strong>Role-based access</strong> for different client groups.</li>
-            <li>A scalable foundation for ongoing training and onboarding.</li>
-          </ul>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">📈 Impact & Results</div>
-        <div class="section-content">
-          <p>The new LMS <strong>reduced onboarding time by 15%</strong>, improved 
-            training consistency, and helped clients adopt DBM Systems’ solutions 
-            faster. The structured learning experience made tutorials and documentation 
-            far easier to follow.</p>
-        </div>
-      </div>
-      
-      <div class="section">
-        <div class="section-heading">💭 Reflection</div>
-        <div class="section-content">
-          <p>This project helped me strengthen skills in <strong>LMS migration</strong>, 
-            <strong>content structuring</strong>, and <strong>user access management</strong>. 
-            I also gained valuable experience in designing training experiences that 
-            balance <strong>technical detail with user-friendliness</strong>.</p>
-        </div>
-      </div>
-      
-  
-    <div class="project-showcase">
-      <img src="../images/S&OP1.png" alt="S&OP Academy - Project Screenshot">
-      <img src="../images/S&OP2.png" alt="S&OP Academy - Project Screenshot">
-      <img src="../images/S&OP3.png" alt="S&OP Academy - Project Screenshot">
-      <img src="../images/S&OP4.png" alt="S&OP Academy - Project Screenshot">
-      <img src="../images/S&OP5.png" alt="S&OP Academy - Project Screenshot">
-      <img src="../images/S&OP6.png" alt="S&OP Academy - Project Screenshot">
-    
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu"><span></span><span></span></button>
+</nav>
+
+<main id="main-content">
+  <!-- HERO BANNER -->
+  <section class="case-hero">
+    <a href="../index.html#work" class="back-btn">Back to Work</a>
+
+    <div class="case-tag rv">Product Design · Enterprise · LMS</div>
+    <h1 class="case-title rv">S&amp;OP <span>ACADEMY</span></h1>
+    <p class="case-subtitle rv">Migrating a fragmented SharePoint training hub into a structured, engaging enterprise LMS, reducing client onboarding time by 15%.</p>
+
+    <div class="case-meta-row rv">
+      <span class="meta-pill">DBM Systems · Co-op 2022</span>
+      <span class="meta-pill">LMS Architecture</span>
+      <span class="meta-pill">Thinkific · SharePoint</span>
+      <span class="meta-pill">UX Design · Video Production</span>
     </div>
-  
+
+    <a href="https://sandop-academy.thinkific.com" target="_blank" rel="noopener noreferrer" class="case-live-btn rv">
+      Visit Live Platform →
+    </a>
+
+    <div class="case-hero-img rv">
+      <img src="../images/DBM LMS - Banner.png"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+           alt="S&amp;OP Academy: Banner Overview">
+      <div class="case-hero-img-ph" style="display:none">S&amp;OP Academy: Banner Image</div>
+    </div>
+  </section>
+
+  <!-- STAT BAR -->
+  <div class="stat-bar">
+    <div class="stat-bar-inner">
+      <div class="stat-card rv">
+        <div class="stat-num">15%</div>
+        <div class="stat-label">Faster Client Onboarding</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Centralised Content Hub</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Migration Data Loss</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">Live</div>
+        <div class="stat-label">Deployed on Thinkific</div>
+      </div>
+    </div>
   </div>
 
-  <footer class="main-footer">
-    <div class="container">
-      <!-- Left side: Logo + Social Icons -->
-      <div class="footer-left">
-        <div class="logo glow">
-          <a href="#">ARSHIA SANDHU</a>
-        </div>
-        <div class="footer-socials">
-          <a href="mailto:arshiasandhu07@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-          <a href="tel:+15197601087" target="_blank"><i class="fas fa-phone"></i></a>
-          <a href="https://www.linkedin.com/in/arshiasandhu/" target="_blank"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/arshiaaaa" target="_blank"><i class="fab fa-github"></i></a>
-          <a href="https://www.behance.net/arshiasandhu" target="_blank"><i class="fab fa-behance"></i></a>
-        </div>
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="overview-left">
+      <p class="sec-label rv">Overview</p>
+      <h2 class="overview-headline rv">Streamlining enterprise client onboarding &amp; product documentation</h2>
+      <div class="overview-body rv">
+        <p>At DBM Systems, I led the migration and redesign of our client training hub into a dedicated Learning Management System (LMS). The goal was to consolidate onboarding, technical documentation, product walkthroughs, and knowledge assessments into a single, intuitive platform.</p>
+        <p>By transitioning from an unorganised SharePoint library to Thinkific, I restructured learning modules, introduced automated progress checks, and configured granular user permissions that substantially reducing client onboarding time and routine support overhead.</p>
+        <p>This was a real co-op deliverable with a real client base. Every decision was made with Fortune 500 end-users in mind.</p>
       </div>
-  
-      <!-- Right side: Navigation Links -->
-      <div class="footer-nav">
-        <a href="../index.html">HOME</a>
-        <a href="../index.html#skills">SKILLS</a>
-        <a href="../index.html#experience">EXPERIENCE</a>
-        <a href="../index.html#certificates">CERTIFICATES</a>
-        <a href="../index.html#projects">PROJECTS</a>
-        <a href="../index.html#blogs">BLOG</a>
+      <div class="callout rv">
+        <p>"Training content existed, it was just presented in a little boring way and was hard to navigate. The real design work was creating the structure that made it learnable, under a strict deadline."</p>
       </div>
     </div>
-  </footer>
     
-  <script>
-    // // ========================================
-    // // MOBILE MENU TOGGLE
-    // // ========================================
-    // const mobileToggle = document.querySelector('.mobile-toggle');
-    // const navMenu = document.querySelector('.main-nav ul');
+    <!-- 3D TILT OVERVIEW CARD -->
+    <div class="overview-card rv" id="tiltCard">
+      <span class="oc-label">Project Details</span>
+      <div class="oc-row">
+        <span class="oc-key">Client</span>
+        <span class="oc-val">DBM Systems</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Role</span>
+        <span class="oc-val">UX/UI Designer · Digital PM</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Context</span>
+        <span class="oc-val">Co-op: May to Dec 2022</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Core Objective</span>
+        <span class="oc-val">LMS Migration &amp; Architecture</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Primary Metric</span>
+        <span class="oc-val">−15% Onboarding Time</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Status</span>
+        <span class="oc-val">✅ Live on Thinkific</span>
+      </div>
+      <div class="tech-pills">
+        <span class="tech-pill">Thinkific</span>
+        <span class="tech-pill">SharePoint</span>
+        <span class="tech-pill">Figma</span>
+        <span class="tech-pill">LMS Architecture</span>
+        <span class="tech-pill">Quizzes</span>
+        <span class="tech-pill">Video Production</span>
+        <span class="tech-pill">Access Control</span>
+      </div>
+    </div>
+  </div>
 
-    // if (mobileToggle && navMenu) {
-    //   // Toggle menu on button click
-    //   mobileToggle.addEventListener('click', (e) => {
-    //     e.stopPropagation();
-    //     navMenu.classList.toggle('active');
-        
-    //     // Change hamburger icon to X when menu is open
-    //     if (navMenu.classList.contains('active')) {
-    //       mobileToggle.innerHTML = '&times;';
-    //       mobileToggle.style.fontSize = '32px';
-    //     } else {
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     }
-    //   });
+  <!-- PROBLEM -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Problem</p>
+      <div class="cs-grid rv">
+        <div>
+          <h2 class="cs-headline">An old and scattered training ecosystem that was costing clients and DBM time</h2>
+          <div class="cs-body">
+            <p>DBM Systems serves complex enterprise clients who need deep training on their S&amp;OP platform. Before this project, all training materials lived across static SharePoint folders somewhat ungrouped, untracked, and largely unused.</p>
+            <p>Clients were still confused after the training. Support tickets about basic product operation were piling up. And there was no way to tell whether anyone had actually completed onboarding or just skipped it.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv">
+            <div class="ic-icon">📁</div>
+            <div class="ic-title">Fragmented resources</div>
+            <div class="ic-body">Training documentation lived across SharePoint folders with no logical order, no search, and no progress tracking. Clients couldn't find what they needed.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">📊</div>
+            <div class="ic-title">No engagement tracking</div>
+            <div class="ic-body">Passive PDFs provided no mechanism to confirm whether clients actually understood key operational procedures, creating a support ticket backlog.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">🔐</div>
+            <div class="ic-title">Complex access needs</div>
+            <div class="ic-body">Different enterprise client groups required segmented access based on subscription level and role, something SharePoint folders couldn't handle cleanly.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    //   // Close menu when clicking on any navigation link
-    //   const navLinks = navMenu.querySelectorAll('a');
-    //   navLinks.forEach(link => {
-    //     link.addEventListener('click', () => {
-    //       navMenu.classList.remove('active');
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     });
-    //   });
+  <!-- RESEARCH -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">Research &amp; Discovery</p>
+      <h2 class="cs-headline rv">Understanding the content, the clients, and the gaps</h2>
+      <div class="cs-grid rv">
+        <div>
+          <div class="cs-body">
+            <p>Before migrating anything, I audited everything. Every SharePoint folder, every PDF, every recorded walkthrough. I mapped the content against the actual client onboarding journey to find where the gaps were, and where there was simply too much noise.</p>
+            <p>I also reviewed support ticket logs to identify which topics generated the most confusion. This directly shaped the module priority and quiz focus areas.</p>
+          </div>
+          <div class="process-steps rv">
+            <div class="ps-row">
+              <div class="ps-num">01</div>
+              <div class="ps-content">
+                <h4>Full content audit</h4>
+                <p>Catalogued every existing training asset across SharePoint (videos, PDFs, slides, and guides) and mapped each to the client onboarding journey.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">02</div>
+              <div class="ps-content">
+                <h4>Support ticket analysis</h4>
+                <p>Reviewed client support logs to identify the most common points of confusion. These became the priority quiz and explainer module topics.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">03</div>
+              <div class="ps-content">
+                <h4>Platform evaluation</h4>
+                <p>Evaluated Thinkific, Teachable, and LearnDash against DBM's requirements: access control, quiz logic, branding flexibility, and client-facing UX.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#e3fbf2,#c3f6e2);border-color:rgba(5,167,108,.3);border-bottom-color:rgba(3,110,71,.4)">
+            <div class="ic-icon">💡</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #1</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">40% of existing content was outdated or duplicated. The first job wasn't design. It was curation. Building on bad content makes better bad content.</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#fce8f3,#f5d0e8);border-color:rgba(212,119,168,.3);border-bottom-color:rgba(180,80,130,.4)">
+            <div class="ic-icon">🎯</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #2</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">The top 3 support ticket topics all had existing documentation. Clients just couldn't find it. Information architecture, not content creation, was the core problem.</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#e8f0fc,#d0dff5);border-color:rgba(106,170,212,.3);border-bottom-color:rgba(70,130,180,.4)">
+            <div class="ic-icon">🔑</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #3</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Thinkific won the platform evaluation for one reason: its access control system mapped directly onto DBM's client tier structure without custom development.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    //   // Close menu when clicking outside of navigation
-    //   document.addEventListener('click', (e) => {
-    //     if (!e.target.closest('.main-nav') && navMenu.classList.contains('active')) {
-    //       navMenu.classList.remove('active');
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     }
-    //   });
-    // }
+  <!-- SOLUTIONS & ARCHITECTURE -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">Solutions &amp; Architecture</p>
+      <h2 class="cs-headline rv">Four core improvements that changed how clients learned</h2>
+      <div class="cs-body cs-full rv">
+        <p>The migration wasn't just a copy-paste from SharePoint to Thinkific. Every module was restructured, every piece of content was re-evaluated, and the entire learning experience was designed from scratch with enterprise users in mind.</p>
+      </div>
+      <div class="feature-grid rv">
+        <div class="feature-card">
+          <div class="fc-icon">🗂️</div>
+          <div class="fc-title">Structured Learning Paths</div>
+          <div class="fc-body">Organised complex technical workflows into digestible, step-by-step video and text modules with logical prerequisites. Clients can no longer jump to advanced content before completing foundations.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">✅</div>
+          <div class="fc-title">Interactive Quizzes &amp; Checks</div>
+          <div class="fc-body">Integrated knowledge checks at the end of key modules to reinforce retention and verify operational readiness, replacing passive PDFs with active confirmation of understanding.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">🔒</div>
+          <div class="fc-title">Role-Based Access Control</div>
+          <div class="fc-body">Configured granular user permissions to automatically restrict or grant module access based on client tier and role, eliminating manual access management overhead.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">🎬</div>
+          <div class="fc-title">Integrated Media Library</div>
+          <div class="fc-body">Produced and embedded high-definition screen-capture walkthroughs and written guides to support both visual and self-paced learners across time zones.</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // ========================================
-    // LIGHTBOX FUNCTIONALITY
-    // ========================================
-    const images = document.querySelectorAll('.project-showcase img');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const closeBtn = document.querySelector('.lightbox .close');
-    const prevBtn = document.querySelector('.lightbox .prev');
-    const nextBtn = document.querySelector('.lightbox .next');
+  <!-- EXECUTION PROCESS -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">Execution Process</p>
+      <h2 class="cs-headline rv">From content chaos to structured learning, in 4 phases</h2>
+      <div class="cs-grid rv">
+        <div>
+          <div class="process-steps">
+            <div class="ps-row">
+              <div class="ps-num">01</div>
+              <div class="ps-content">
+                <h4>Content Audit &amp; Mapping</h4>
+                <p>Catalogued all existing SharePoint training assets, discarded outdated material, and mapped remaining content into sequential learning tracks aligned with client onboarding milestones.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">02</div>
+              <div class="ps-content">
+                <h4>Platform Migration &amp; Branding</h4>
+                <p>Rebuilt and restructured the full curriculum inside Thinkific, establishing a clean visual hierarchy, DBM brand colours, and a consistent module template across all courses.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">03</div>
+              <div class="ps-content">
+                <h4>Interactive Content Development</h4>
+                <p>Designed self-grading quizzes, produced new walkthrough video tutorials, and created accompanying downloadable reference guides for each major platform feature.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">04</div>
+              <div class="ps-content">
+                <h4>Access Configuration &amp; Pilot Testing</h4>
+                <p>Set up domain-based access controls and client-tier permissions, then ran internal pilot testing with stakeholders before rolling out to the live client base.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:16px">Design Principles Applied</h3>
+          <div class="check-list">
+            <div class="check-item">Progressive disclosure: foundational modules unlock advanced ones, preventing overwhelm</div>
+            <div class="check-item">Consistent module template: same structure for every course reduces cognitive load</div>
+            <div class="check-item">Video-first, text as reference: walkthroughs as primary content, written guides as supplement</div>
+            <div class="check-item">Quiz placement at module end, not midway, so learners complete content before being assessed</div>
+            <div class="check-item">Mobile-friendly module design: enterprise users access training on-the-go between meetings</div>
+            <div class="check-item">Progress visibility throughout: completion bars and module counts keep users oriented</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    let currentIndex = 0;
+  <!-- SCREENSHOTS (1 Big -> 2 Row -> 1 Big Layout) -->
+  <section class="cs-section alt" id="prototype">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Product</p>
+      <h2 class="cs-headline rv">Screens from the live platform</h2>
+      <p class="cs-body rv" style="margin-bottom:0">Click any image to view full size.</p>
 
-    // Open lightbox when clicking on an image
-    images.forEach((img, index) => {
-      img.addEventListener('click', () => {
-        lightbox.style.display = "block";
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        currentIndex = index;
-        document.body.style.overflow = "hidden"; // Prevent background scrolling
-      });
-    });
+      <!-- Row 2: 2 Images Side-by-Side -->
+      <div class="img-grid two rv" style="margin-top:28px">
+        <div class="img-tile">
+          <img src="../images/S&amp;OP1.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="S&amp;OP Academy: Dashboard &amp; Course Catalog">
+          <div class="img-ph" style="display:none">Dashboard &amp; Course Catalog</div>
+        </div>
+        <div class="img-tile">
+          <img src="../images/S&amp;OP2.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="S&amp;OP Academy: Interactive Module Structure">
+          <div class="img-ph" style="display:none">Interactive Module Structure</div>
+        </div>
+      </div>
 
-    // Close lightbox when clicking the close button
-    closeBtn.addEventListener('click', () => {
-      lightbox.style.display = "none";
-      document.body.style.overflow = "auto";
-    });
+      <!-- Row 3: 2 Images Side-by-Side -->
+      <div class="img-grid two rv" style="margin-top:16px">
+        <div class="img-tile">
+          <img src="../images/S&amp;OP3.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="S&amp;OP Academy: Assessment Quizzes">
+          <div class="img-ph" style="display:none">Assessment Quizzes</div>
+        </div>
+        <div class="img-tile">
+          <img src="../images/S&amp;OP4.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="S&amp;OP Academy: Analytics &amp; Learner Tracking">
+          <div class="img-ph" style="display:none">Analytics &amp; Learner Tracking</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Close lightbox when clicking outside the image
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        lightbox.style.display = "none";
-        document.body.style.overflow = "auto";
-      }
-    });
+  <!-- RESULTS -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">Impact &amp; Results</p>
+      <h2 class="cs-headline rv">What the migration delivered</h2>
+      <div class="cs-body cs-full rv">
+        <p>By transforming an outdated file-sharing setup into a modern LMS, DBM Systems saw measurable improvements across onboarding speed, support volume, and content reliability. This project reinforced the impact of structured UX architecture in technical B2B environments.</p>
+      </div>
+      <div class="result-grid">
+        <div class="result-card rv">
+          <div class="rc-num">15%</div>
+          <div class="rc-label">Reduction in client onboarding time across all enterprise accounts</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">↓</div>
+          <div class="rc-label">Fewer basic operation support tickets following structured LMS rollout</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">0</div>
+          <div class="rc-label">Data loss during migration, with all content preserved and restructured successfully</div>
+        </div>
+      </div>
+      <div class="callout rv" style="margin-top:40px">
+        <p>"A 15% reduction in onboarding time sounds small until you multiply it across every new enterprise client. That's hours saved per account, every time."</p>
+      </div>
+    </div>
+  </section>
 
-    // Function to show image at specific index
-    function showImage(index) {
-      if (index >= images.length) {
-        currentIndex = 0;
-      } else if (index < 0) {
-        currentIndex = images.length - 1;
-      } else {
-        currentIndex = index;
-      }
-      lightboxImg.src = images[currentIndex].src;
-      lightboxImg.alt = images[currentIndex].alt;
-    }
+  <!-- REFLECTION -->
+  <section class="cs-section green-light">
+    <div class="cs-inner">
+      <p class="sec-label rv" style="color:var(--green-shadow)">Reflection</p>
+      <h2 class="cs-headline rv" style="color:#1f1f1f">What I learned. What I'd do differently.</h2>
+      <div class="reflection-grid rv">
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Information architecture is design</h4>
+          <p>The biggest UX win on this project wasn't a UI change. It was restructuring the content hierarchy. The right organisation made everything else easier: navigation, search, quiz placement, access control.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Enterprise UX requires stakeholder empathy</h4>
+          <p>Every design decision had to survive a conversation with a DBM account manager who was thinking about their clients' clients. That constraint made me a sharper communicator and a better advocate for the end user.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">What I'd Do Next</span>
+          <h4>Learner analytics dashboard for DBM</h4>
+          <p>Thinkific tracks completion data but doesn't surface it cleanly. I'd build an internal dashboard showing per-client completion rates, quiz scores, and common drop-off points, so DBM's team can intervene proactively.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">What I'd Do Next</span>
+          <h4>Moderated usability sessions with clients</h4>
+          <p>All decisions were made with internal stakeholder input and support ticket data. Running direct moderated sessions with enterprise client users would validate the module structure and surface friction I wasn't close enough to see.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Previous button
-    prevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex - 1);
-    });
+  <!-- PROJECT NAV -->
+  <div class="project-nav">
+    <div class="project-nav-inner">
+      <a href="pendoraaz.html" class="pnav-link">
+        <span class="pnav-dir">← Previous</span>
+        <span class="pnav-title">Pendoraaz</span>
+        <span class="pnav-cat">UI/UX · E-commerce</span>
+      </a>
+      <a href="../index.html#work" class="pnav-back">All Projects</a>
+      <a href="lynshia.html" class="pnav-link next">
+        <span class="pnav-dir">Next →</span>
+        <span class="pnav-title">Lynshia</span>
+        <span class="pnav-cat">Product Design · Women's Health</span>
+      </a>
+    </div>
+  </div>
+</main>
 
-    // Next button
-    nextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex + 1);
-    });
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">Arshia <em>Sandhu</em></span>
+    <div class="footer-links">
+      <a href="mailto:arshiasandhu7@outlook.com">Email</a>
+      <a href="https://linkedin.com/in/arshiasandhu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/arshiaaaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://behance.net/arshiasandhu" target="_blank" rel="noopener noreferrer">Behance</a>
+    </div>
+    <span class="footer-copy">© 2026 Arshia Sandhu</span>
+  </div>
+</footer>
 
-    // Keyboard navigation for lightbox
-    document.addEventListener('keydown', (e) => {
-      if (lightbox.style.display === "block") {
-        if (e.key === "ArrowRight") {
-          showImage(currentIndex + 1);
-        } else if (e.key === "ArrowLeft") {
-          showImage(currentIndex - 1);
-        } else if (e.key === "Escape") {
-          lightbox.style.display = "none";
-          document.body.style.overflow = "auto";
-        }
-      }
-    });
+<script>
+(function(){
+'use strict';
+const qs=s=>document.querySelector(s);
+const qsa=s=>[...document.querySelectorAll(s)];
 
-    // Mobile menu toggle functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const mobileToggle = document.querySelector('.mobile-toggle');
-    const mainNav = document.querySelector('.main-nav ul');
-    const navLinks = document.querySelectorAll('.main-nav ul li a');
+/* progress bar */
+const bar=qs('#progressBar');
+function updateProgress(){const t=document.documentElement.scrollHeight-window.innerHeight;if(bar)bar.style.transform=`scaleX(${t>0?window.scrollY/t:0})`;}
 
-    // Toggle mobile menu
-    if (mobileToggle && mainNav) {
-        mobileToggle.addEventListener('click', function() {
-            mainNav.classList.toggle('active');
-            
-            // Change hamburger icon to X when open
-            if (mainNav.classList.contains('active')) {
-                mobileToggle.innerHTML = '&times;';
-                mobileToggle.style.fontSize = '32px';
-            } else {
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            }
-        });
+/* nav scroll */
+const nav=qs('#nav');
+function updateNav(){if(!nav)return;nav.style.background=window.scrollY>40?'#232323':'#2b2b2b';}
 
-        // Close menu when clicking on a link
-        navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                mainNav.classList.remove('active');
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            });
-        });
+/* reveal */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),parseInt(e.target.style.transitionDelay)||0);obs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -48px 0px'});
+qsa('.rv').forEach(el=>obs.observe(el));
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const isClickInsideNav = mainNav.contains(event.target);
-            const isClickOnToggle = mobileToggle.contains(event.target);
-            
-            if (!isClickInsideNav && !isClickOnToggle && mainNav.classList.contains('active')) {
-                mainNav.classList.remove('active');
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            }
-        });
-    }
+/* mobile nav */
+const burger=qs('#navBurger');const links=qs('#navLinks');
+if(burger&&links){
+  burger.addEventListener('click',()=>{const open=links.classList.toggle('open');const sp=burger.querySelectorAll('span');sp[0].style.transform=open?'translateY(6px) rotate(45deg)':'';sp[1].style.transform=open?'translateY(-6px) rotate(-45deg)':'';});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.querySelectorAll('span').forEach(s=>s.style.transform='');}));
+}
 
-    // Smooth scrolling for anchor links
-    const anchorLinks = document.querySelectorAll('a[href^="#"]');
-    anchorLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                e.preventDefault();
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-
-    // Add resize listener to handle menu state on window resize
-    window.addEventListener('resize', function() {
-        if (window.innerWidth > 768) {
-            mainNav.classList.remove('active'); // ERROR if mainNav is null
-            if (mobileToggle) {
-                mobileToggle.innerHTML = '&#9776;'; // ERROR if mobileToggle is null
-                mobileToggle.style.fontSize = '28px';
-            }
-        }
-    });
-
-    // Initialize AOS (Animate On Scroll) if available
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 800,
-            offset: 50,
-            once: true
-        });
-    }
-});
-    // ========================================
-    // SMOOTH SCROLLING FOR ANCHOR LINKS
-    // ========================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          e.preventDefault();
-          targetElement.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      });
-    });
-  </script>
+/* 3D TILT EFFECT FOR OVERVIEW CARD */
+const card = qs('#tiltCard');
+if(card){
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Convert to -1 to +1 range
+    const xPercent = (x / rect.width - 0.5) * 2;
+    const yPercent = (y / rect.height - 0.5) * 2;
+    
+    // Tilt degree cap
+    const tiltX = yPercent * -8;
+    const tiltY = xPercent * 12;
+    
+    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+    card.style.boxShadow = `${-tiltY * 1.5}px ${tiltX * 1.5}px 30px rgba(0,0,0,0.3)`;
+  });
   
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+    card.style.boxShadow = `none`;
+  });
+}
+
+/* lightbox */
+const tiles=qsa('.img-tile img');
+const lb=qs('#lightbox');
+const lbImg=qs('#lbImg');
+let lbIdx=0;
+const lbSrcs=[];
+tiles.forEach((img,i)=>{
+  if(img.src) lbSrcs.push({src:img.src,alt:img.alt});
+  img.addEventListener('click',()=>{lbIdx=i;openLb(i);});
+});
+function openLb(i){lbImg.src=lbSrcs[i]?.src||'';lbImg.alt=lbSrcs[i]?.alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+qs('#lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+qs('#lbPrev').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx-1+lbSrcs.length)%lbSrcs.length;openLb(lbIdx);});
+qs('#lbNext').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx+1)%lbSrcs.length;openLb(lbIdx);});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbSrcs.length)%lbSrcs.length;openLb(lbIdx);}if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbSrcs.length;openLb(lbIdx);}});
+
+window.addEventListener('scroll',()=>{updateProgress();updateNav();},{passive:true});
+updateProgress();updateNav();
+})();
+</script>
 </body>
 </html>

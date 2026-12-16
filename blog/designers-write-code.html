@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>When Designers Write Code | Arshia Sandhu</title>
+<meta name="description" content="Not as a party trick, as a design tool. How coding changed how I think in Figma.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body style="--cover:#8ae8d4">
+<a class="skip" href="#main">Skip to article</a>
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#certs">Certs</a>
+    <a href="../index.html#blog" aria-current="page">Writing</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</nav>
+
+<main id="main">
+  <div class="stage">
+    <div class="crumb">
+      <a class="back-link" href="../index.html#blog">← Back to the shelf</a>
+      <p class="crumb-hint">Drag a page to turn it · ← → keys work too</p>
+      <button type="button" class="mode-btn" id="modeToggle" hidden>Read as one scrolling page</button>
+    </div>
+    <div class="book">
+      <article class="spread">
+
+        <header class="title-block">
+          <div class="meta">
+            <span class="chip">Frontend</span>
+            <span class="chip plain">7 min read</span>
+          </div>
+          <h1>When Designers Write Code</h1>
+          <p class="subtitle">Not as a party trick, as a design tool. How coding changed how I think in Figma.</p>
+          <p class="byline">By Arshia Sandhu</p>
+        </header>
+
+        <p>There is an old line in this industry: designers design, developers build. I have never lived on one side of it. I have a Computer Science degree from the University of Guelph, and I design products for a living. I write code, I prototype in code, and I think in Figma differently because of it. Not because coding makes me a better designer by itself. Because it changed what I notice.</p>
+
+        <h2>What coding changed in Figma</h2>
+        <p>The first thing that changed was states. In Figma it is easy to design one perfect screen: the happy path, full data, ideal copy. Code doesn't let you get away with that. Code asks what happens when the data hasn't loaded yet, when the list is empty, when the name is forty characters long, when the request fails. So now I design those screens first, or at least early, because I know the engineer is going to ask, and I would rather have the answer than a shrug.</p>
+        <p>The second thing was constraints. A layout that looks effortless in Figma and falls apart at a different viewport is not a layout, it is a picture. Coding taught me to think in systems of spacing and rules instead of one-off positions, which is why my Figma files got simpler as my code got better. Fewer magic numbers. More decisions that hold.</p>
+        <p>The third was edge cases as a habit. Not a phase at the end of a project, but a reflex while designing. What does this look like with one item? With none? With an error? The empty state is a design problem, not an absence of design.</p>
+
+        <figure class="ill">
+          <div class="ill-box il-two">
+            <div class="il-card" aria-hidden="true"><p class="il-lab">In Figma</p>
+              <dl><dt>Space / 4</dt><dd>16</dd><dt>Radius / M</dt><dd>12</dd><dt>Primary</dt><dd><span class="il-sw"></span>#1F1F1F</dd></dl></div>
+            <div class="il-arrow" aria-hidden="true">same decision <span class="a-h">→</span><span class="a-v">↓</span></div>
+            <div class="il-card"><p class="il-lab">In code</p>
+              <pre><code>:root {
+  --space-4: 16px;
+  --radius-m: 12px;
+  --primary: #1f1f1f;
+}</code></pre></div>
+          </div>
+          <figcaption>One decision, two homes. Illustrative tokens: the value is written once in Figma and once in code, and the name is what keeps them honest.</figcaption>
+        </figure>
+
+        <h2>Prototyping in code</h2>
+        <p>I prototype in HTML, CSS, and JavaScript when a Figma prototype would lie to me. A coded prototype tells the truth about timing, about scrolling, about what a real interaction feels like under a real thumb. It also tells me sooner, which is the whole point. A prototype that behaves like the product catches the bad idea while it is still cheap.</p>
+
+        <section class="plate" aria-labelledby="plate-slide">
+          <p class="plate-kicker">Try it</p>
+          <h2 id="plate-slide">The Figma mock vs. the browser</h2>
+          <p>Same profile card, two versions. Drag the slider to compare the tidy mock with what real data does to it.</p>
+          <div data-compare>
+            <div class="compare" aria-hidden="true">
+              <div class="layer bottom">
+                <span class="tag">Browser</span>
+                <div class="avatar empty"></div>
+                <div>
+                  <div class="card-name">Maximilian Alexander Bartholomew-Hargreaves</div>
+                  <div class="card-sub">Avatar failed to load</div>
+                  <div class="card-err">Couldn't load recent orders. Try again.</div>
+                </div>
+              </div>
+              <div class="layer top">
+                <span class="tag">Figma</span>
+                <div class="avatar"></div>
+                <div>
+                  <div class="card-name">Maya Thompson</div>
+                  <div class="card-sub">Member since 2024</div>
+                </div>
+              </div>
+              <div class="divider"></div>
+            </div>
+            <p class="sr-only" id="sl-sr">The Figma mock shows a short name and a loaded avatar. The coded version shows a very long name that wraps, a missing avatar, and an error message.</p>
+            <input class="slider" type="range" min="0" max="100" value="50" aria-label="Compare the Figma mock with the coded version" aria-describedby="sl-sr sl-desc">
+            <p class="slider-out demo-note" id="sl-desc"></p>
+          </div>
+        </section>
+
+        <h2>What code can't teach</h2>
+        <p>For all of that, code has its limits, and I want to be honest about them. Code can't teach taste. It can't tell you which problem is worth solving, or when the standard pattern is the wrong answer for this particular user. It can't sit with someone and notice that they are confused. Those are design skills, and they come from watching people, not from writing functions.</p>
+        <p>Code also can't tell you when to break its own rules. Every system has a moment where the right design is the exception, and knowing when that moment has arrived is judgment, not syntax. The engineers I work with know this too. The best collaborations I have had are the ones where we both know what the other side brings, and neither of us pretends one skill replaces the other.</p>
+        <p>If you are a designer who doesn't code yet, here is the honest starting point: build one small thing. Not a course, not a bootcamp, a thing. A landing page, a tiny tool, a prototype of a screen you designed. Use the inspect tool in your browser, change a value, watch what happens. That loop, change and see, is the whole education. You don't need to become an engineer. You need to know how the medium behaves, the way a print designer once needed to know how ink behaves on paper.</p>
+
+        <h2>The handoff effect</h2>
+        <p>The quiet benefit is the conversation. When I hand off work to engineers, we are speaking the same language, or close enough that the misunderstandings are small and fixable. I know what is hard and what is trivial, so I don't ask for the hard thing by accident, and I don't apologise for the thing that is actually easy. The handoff stops being a throw over a wall and starts being a continuation.</p>
+        <p>What coding didn't change is the important part. It didn't change taste. It didn't change judgment. It didn't change the fact that the user's needs come first and the implementation comes second. Code is a design tool, not a design opinion. The opinion is still mine.</p>
+
+        <aside class="ask" aria-labelledby="ask-q">
+          <p class="plate-kicker" id="ask-q">Question for readers</p>
+          <p>Designers, what's the first thing you coded that changed how you design?</p>
+          <a class="btn" href="mailto:arshiasandhu7@outlook.com?subject=Re%3A%20When%20Designers%20Write%20Code">Reply by email</a>
+        </aside>
+
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="More articles">
+      <a class="prev" href="design-systems.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">Design Systems Are Not Style Guides</span></a>
+      <a class="next" href="training-ai.html" rel="next"><span class="dir">Next →</span><span class="ttl">What Training AI Taught Me About UX</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">© 2026 Arshia Sandhu · <a href="../index.html#blog">All writing</a></footer>
+<script src="blog.js"></script>
+</body>
+</html>

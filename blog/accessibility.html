@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing for Accessibility Without Sacrificing Beauty | Arshia Sandhu</title>
+<meta name="description" content="AODA, WCAG, and the craft of building inclusive products that don't look like they were designed by a compliance team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body style="--cover:#8aaee8">
+<a class="skip" href="#main">Skip to article</a>
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#certs">Certs</a>
+    <a href="../index.html#blog" aria-current="page">Writing</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</nav>
+
+<main id="main">
+  <div class="stage">
+    <div class="crumb">
+      <a class="back-link" href="../index.html#blog">← Back to the shelf</a>
+      <p class="crumb-hint">Drag a page to turn it · ← → keys work too</p>
+      <button type="button" class="mode-btn" id="modeToggle" hidden>Read as one scrolling page</button>
+    </div>
+    <div class="book">
+      <article class="spread">
+
+        <header class="title-block">
+          <div class="meta">
+            <span class="chip">UX</span>
+            <span class="chip plain">8 min read</span>
+          </div>
+          <h1>Designing for Accessibility Without Sacrificing Beauty</h1>
+          <p class="subtitle">AODA, WCAG, and the craft of building inclusive products that don't look like they were designed by a compliance team.</p>
+          <p class="byline">By Arshia Sandhu</p>
+        </header>
+
+        <p>There's a look people expect from an accessible product. Grey. Clunky. A little apologetic, like somebody bolted the accessibility on at the end and hoped nobody would notice. I have seen that look, and I have never understood why we accept it, because accessibility was never the enemy of beauty. It is one of the best design constraints there is.</p>
+        <p>I review more than 100 front-end implementations a month at Outlier, and accessibility is part of every single review. Not a separate pass at the end, not a checkbox. It sits next to performance, state logic, and cross-browser reliability, because it belongs there. A screen that can't be used by keyboard isn't a finished screen. A form error that only shows up as red text isn't a finished form. These aren't edge cases. They are the product.</p>
+
+        <h2>What I actually check</h2>
+        <p>The checks are unglamorous, and that's the point. Contrast that holds up in sunlight, not just in Figma. A focus state you can actually see when you tab through a page. Error messages that say what went wrong and how to fix it, instead of relying on colour alone. Alt text that says something useful instead of "image." Touch targets a real thumb can hit. None of this is exotic. All of it is design.</p>
+
+        <figure class="ill">
+          <div class="ill-box" aria-hidden="true">
+            <div class="il-grid il-2">
+              <div class="il-card">
+                <p class="il-lab">Colour only</p>
+                <div class="il-sample"><span class="il-tiny">In colour</span><div class="il-field bad">name@</div><span class="il-msg">Invalid</span></div>
+                <div class="il-sample grey"><span class="il-tiny">In greyscale</span><div class="il-field bad">name@</div><span class="il-msg">Invalid</span></div>
+              </div>
+              <div class="il-card">
+                <p class="il-lab">Colour, icon and words</p>
+                <div class="il-sample"><span class="il-tiny">In colour</span><div class="il-field bad"><span class="il-ico">!</span>name@</div><span class="il-msg good">Add an @ so we can reach you.</span></div>
+                <div class="il-sample grey"><span class="il-tiny">In greyscale</span><div class="il-field bad"><span class="il-ico">!</span>name@</div><span class="il-msg good">Add an @ so we can reach you.</span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>An illustration, not a client screen: one email field, two ways to say something went wrong, each shown in colour and in greyscale. Only the second one still works when the red disappears.</figcaption>
+        </figure>
+
+        <h2>The Ontario part</h2>
+        <p>I build to WCAG 2.1 AA, and I hold an AODA certificate, so this isn't abstract for me. AODA is Ontario law, and it applies to the products I design here. But the law is the floor, not the ceiling. The goal was never to pass an audit. The goal is a product that works for the person using it, whether they navigate with a mouse, a keyboard, a screen reader, or a phone in bright sun with one hand free.</p>
+
+        <h2>The mistakes I keep seeing</h2>
+        <p>Reviewing as many implementations as I do, the same mistakes show up again and again. Placeholder text used as a label, so the instruction vanishes the moment you start typing. Grey text that looks elegant in Figma and disappears on a real phone in sunlight. Focus outlines removed because someone thought they looked messy, which quietly locks keyboard users out of the whole product. Icons with no labels, so a screen reader announces nothing at all. Carousels that trap you, modals you can't escape without a mouse.</p>
+        <p>None of these come from bad intentions. They come from accessibility being treated as a layer you add at the end, instead of a constraint you design with from the start. And that is exactly where the grey, clunky look comes from. When access is bolted on late, it looks bolted on. When it is part of the design from the first sketch, it disappears into the product, and what is left is just good design.</p>
+
+        <h2>Where to start if your product isn't there yet</h2>
+        <p>You don't fix everything at once. Start with the three things that help the most people: contrast, keyboard navigation, and form errors that explain themselves. Run a keyboard-only pass through your main flow and fix whatever blocks you. Check your text contrast against real backgrounds, not ideal ones. Then make it a habit, one check per review, the way I do. Accessibility compounds. The product that gets a little more inclusive every sprint is, a year later, a product that works for everyone, and nobody had to redesign anything.</p>
+
+        <section class="plate" aria-labelledby="plate-contrast">
+          <p class="plate-kicker">Try it</p>
+          <h2 id="plate-contrast">The contrast flip</h2>
+          <p>Same card, same words. Switch between the two and notice which one you would want to read in bright sun.</p>
+          <div data-tgl>
+            <div class="seg" role="group" aria-label="Choose a contrast level">
+              <button type="button" aria-pressed="true" data-show="low">Low contrast</button>
+              <button type="button" aria-pressed="false" data-show="good">Proper contrast</button>
+            </div>
+            <div data-panel="low">
+              <div class="demo-card low">
+                <h3>Your order ships Thursday</h3>
+                <p>We'll email you a tracking link as soon as it leaves the warehouse.</p>
+                <span class="fake-btn">Track package</span>
+              </div>
+              <p class="demo-note">Contrast ratio is about 1.7:1. WCAG AA asks for at least 4.5:1 for body text.</p>
+            </div>
+            <div data-panel="good" hidden>
+              <div class="demo-card good">
+                <h3>Your order ships Thursday</h3>
+                <p>We'll email you a tracking link as soon as it leaves the warehouse.</p>
+                <span class="fake-btn">Track package</span>
+              </div>
+              <p class="demo-note">Contrast ratio is about 14:1. Same layout, same words, far easier to read.</p>
+            </div>
+          </div>
+        </section>
+
+        <h2>Beauty and access are the same job</h2>
+        <p>Here's what I keep coming back to. Good hierarchy helps everyone. Good spacing helps everyone. Typography with a real rhythm helps everyone. The things that make a product beautiful and the things that make it accessible overlap so much that I have stopped treating them as two lists. When a design is clear, it is usually accessible. When it is confusing, it usually isn't, and no amount of polish on top fixes that.</p>
+        <p>So no, an inclusive product doesn't have to look like it was designed by a compliance team. It looks like it was designed by someone who thought about the person on the other side of the screen. That is the whole job.</p>
+
+        <aside class="ask" aria-labelledby="ask-q">
+          <p class="plate-kicker" id="ask-q">Question for readers</p>
+          <p>What's one accessibility fix you shipped that made the design better, not worse?</p>
+          <a class="btn" href="mailto:arshiasandhu7@outlook.com?subject=Re%3A%20Designing%20for%20Accessibility%20Without%20Sacrificing%20Beauty">Reply by email</a>
+        </aside>
+
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="More articles">
+      <a class="prev" href="ai-tools.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">How I Actually Use AI Tools in My Design Work</span></a>
+      <a class="next" href="contextual-inquiry.html" rel="next"><span class="dir">Next →</span><span class="ttl">The Underrated Power of Contextual Inquiry</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">© 2026 Arshia Sandhu · <a href="../index.html#blog">All writing</a></footer>
+<script src="blog.js"></script>
+</body>
+</html>

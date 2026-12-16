@@ -1,0 +1,36 @@
+/* FOOTER: big invitation, link columns, oversized wordmark, live Ontario time */
+.ft{position:relative;overflow:hidden;background:var(--bg2);border-top:2px solid var(--bg3);padding:96px 80px 28px;color:var(--text)}
+.ft-top{position:relative;display:flex;justify-content:space-between;gap:56px;flex-wrap:wrap;max-width:1200px;margin:0 auto}
+.ft-cta{flex:1 1 440px;max-width:680px}
+.ft-kick{margin:0 0 14px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.ft-big{margin:0;font-size:clamp(32px,5vw,58px);font-weight:900;line-height:1.08;letter-spacing:-.02em}
+.ft-big span{color:var(--pink)}
+.ft-mail{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:14px 26px;border-radius:999px;background:var(--pink);color:#1f1f1f;font-weight:800;font-size:16px;text-decoration:none;border-bottom:4px solid var(--pink-shadow,#c47daa);transition:transform .15s}
+.ft-mail span{transition:transform .2s}
+.ft-mail:hover{transform:translateY(-2px)}.ft-mail:hover span{transform:translateX(4px)}
+.ft-mail:focus-visible,.ft-cols a:focus-visible,.ft-top-btn:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.ft-cols{display:flex;gap:64px}
+.ft-cols h3{margin:0 0 16px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--text-3)}
+.ft-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ft-cols a{color:var(--text-2);font-weight:700;font-size:16px;text-decoration:none;background:linear-gradient(var(--pink),var(--pink)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:color .15s,background-size .25s}
+.ft-cols a:hover{color:var(--text);background-size:100% 2px}
+.ft-word{position:relative;margin:56px auto 8px;max-width:1200px;text-align:center;font-size:clamp(72px,20vw,270px);font-weight:900;letter-spacing:.02em;line-height:1;padding:.04em .08em;color:transparent;-webkit-text-stroke:2px rgba(250,179,219,.28);user-select:none;transition:-webkit-text-stroke-color .3s;cursor:default}
+.ft-word:hover{-webkit-text-stroke-color:rgba(250,179,219,.6);background:radial-gradient(circle at var(--gx,50%) 55%,rgba(250,179,219,.85),rgba(250,179,219,.28) 55%,rgba(250,179,219,.1));-webkit-background-clip:text;background-clip:text}
+.ft-bot{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:1200px;margin:28px auto 0;padding-top:22px;border-top:2px solid var(--bg3);font-size:14px;font-weight:700;color:var(--text-3)}
+.ft-time{display:inline-flex;align-items:center;gap:8px}
+.ft-top-btn{padding:8px 16px;border-radius:999px;border:2px solid var(--bg4);color:var(--text-2);text-decoration:none;transition:color .15s,border-color .15s,transform .15s}
+.ft-top-btn:hover{color:var(--pink);border-color:var(--pink);transform:translateY(-2px)}
+@media(max-width:1100px){.ft{padding:80px 48px 28px}}
+@media(max-width:900px){.ft{padding:72px 32px 24px}.ft-cols{gap:48px}}
+@media(max-width:560px){.ft{padding:56px 20px 22px}.ft-cols{gap:36px;width:100%}.ft-word{-webkit-text-stroke-width:1.5px}.ft-bot{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.ft-mail,.ft-mail span,.ft-top-btn{transition:none}.ft-mail:hover,.ft-top-btn:hover{transform:none}.ft-mail:hover span{transform:none}}
+@media(forced-colors:active){.ft-word{-webkit-text-stroke-color:CanvasText}.ft-cols a{background:none;text-decoration:underline}}
+@media print{.ft-word,.ft-top-btn{display:none}.ft{background:none;color:#000}}
+
+.ft-heart{font:inherit;line-height:1;padding:0 2px;margin:0;background:none;border:0;cursor:pointer;display:inline-block;transition:transform .15s}
+.ft-heart:hover{transform:scale(1.2)}.ft-heart:active{transform:scale(.9)}
+.ft-heart:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+.ft-fly{position:fixed;z-index:1200;pointer-events:none;font-size:var(--s,20px);line-height:1;animation:ftFly var(--t,1.6s) ease-out forwards}
+@keyframes ftFly{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),-180px) scale(1.15) rotate(var(--r,0deg))}}
+@media(prefers-reduced-motion:reduce){.ft-heart,.ft-heart:hover{transition:none;transform:none}@keyframes ftFly{0%{opacity:0}30%{opacity:1}100%{opacity:0}}}
+@media print{.ft-fly{display:none}}

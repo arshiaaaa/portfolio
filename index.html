@@ -1,494 +1,2213 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Arshia Sandhu's Portfolio – Designer, Developer, and Strategist.">
-    <meta property="og:title" content="Arshia Sandhu Portfolio">
-    <meta property="og:description" content="Designing and building digital products that make a difference.">
-    <meta name="theme-color" content="#1A1A1A">
-    <title>Arshia Sandhu</title>
-    <link rel="stylesheet" href="index.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link rel="icon" href="images/ico.png" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Arshia Sandhu: Designer + Developer. Ontario, Canada.">
+<title>Arshia Sandhu | Designer + Developer</title>
+<meta property="og:title" content="Arshia Sandhu | Designer + Developer">
+<meta property="og:description" content="I design + develop products that make complex things feel effortless. Based in Ontario, Canada.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f1f1f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1f1f'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23fab3db' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#1f1f1f;--bg2:#2b2b2b;--bg3:#383838;--bg4:#4a4a4a;
+  --text:#ffffff;--text-2:rgba(255,255,255,.65);--text-3:rgba(255,255,255,.38);
+  --border:rgba(255,255,255,.10);--border-hi:rgba(255,255,255,.20);
+  --pink:#fab3db;--pink-dim:rgba(250,179,219,.14);--pink-glow:rgba(250,179,219,.22);--pink-shadow:#c47daa;
+  --green:#58cc02;--green-shadow:#3d9900;--yellow:#ffc800;--blue-accent:#4a90e2;
+  --font:'Nunito','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:64px;--s7:96px;--s8:128px;
+  --ease:cubic-bezier(0.25,0.1,0.25,1);--ease-out:cubic-bezier(0.0,0.0,0.2,1);--ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --r:16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul{list-style:none}
+::-webkit-scrollbar{width:0}
+
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--pink);transform:scaleX(0);transform-origin:left;z-index:1000;pointer-events:none}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:56px;background:var(--bg2);border-bottom:2px solid var(--bg3);display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s;}
+.nav-logo{font-size:18px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+.nav-logo em{font-style:normal;color:var(--pink)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{font-size:13px;font-weight:700;color:var(--text-2);padding:7px 14px;border-radius:12px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--text);background:var(--bg3)}
+.nav-cta{font-size:13px;font-weight:800;color:#1f1f1f !important;background:var(--pink);padding:8px 20px;border-radius:12px;border-bottom:3px solid var(--pink-shadow);transition:transform .1s,border-bottom-width .1s;}
+.nav-cta:hover{transform:translateY(-1px); color:#1f1f1f !important;background:var(--pink)!important}
+.nav-cta:active{transform:translateY(2px);border-bottom-width:1px; color:#1f1f1f !important;background:var(--pink)!important}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 20px 80px;position:relative;overflow:hidden;background:#0a0a0b;}
+.hero-icons{position:absolute;inset:0;pointer-events:none}
+.hi{position:absolute;width:clamp(60px,9vw,5000px);height:clamp(60px,9vw,5000px);object-fit:contain;will-change:transform;}
+.hi[data-i="1"]{top:10%;left:2%;animation:hf1 7s ease-in-out infinite}
+.hi[data-i="2"]{top:28%;left:2%;animation:hf2 8s ease-in-out .4s infinite}
+.hi[data-i="3"]{top:52%;left:2%;animation:hf3 7.5s ease-in-out .8s infinite}
+.hi[data-i="4"]{top:72%;left:2%;animation:hf1 9s ease-in-out .2s infinite}
+.hi[data-i="5"]{top:14%;left:16%;animation:hf2 8.5s ease-in-out .6s infinite}
+.hi[data-i="6"]{top:38%;left:16%;animation:hf1 7s ease-in-out 1s infinite}
+.hi[data-i="7"]{top:62%;left:16%;animation:hf3 8s ease-in-out .3s infinite}
+.hi[data-i="8"]{top:82%;left:16%;animation:hf2 7.5s ease-in-out .7s infinite}
+.hi[data-i="9"]{top:14%;right:16%;animation:hf3 8s ease-in-out .5s infinite}
+.hi[data-i="10"]{top:38%;right:16%;animation:hf1 7s ease-in-out .9s infinite}
+.hi[data-i="11"]{top:62%;right:16%;animation:hf2 9s ease-in-out .1s infinite}
+.hi[data-i="12"]{top:82%;right:16%;animation:hf3 7.5s ease-in-out .6s infinite}
+.hi[data-i="13"]{top:10%;right:2%;animation:hf1 8s ease-in-out .3s infinite}
+.hi[data-i="14"]{top:28%;right:2%;animation:hf2 7s ease-in-out .7s infinite}
+.hi[data-i="15"]{top:52%;right:2%;animation:hf1 8.5s ease-in-out .2s infinite}
+.hi[data-i="16"]{top:72%;right:2%;animation:hf3 7s ease-in-out 1.1s infinite}
+@keyframes hf1{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-18px) rotate(4deg)}}
+@keyframes hf2{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-14px) rotate(-5deg)}}
+@keyframes hf3{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-20px) rotate(-4deg)}66%{transform:translateY(-7px) rotate(5deg)}}
+
+.hero-photo{width:min(460px,100%);margin:0 auto var(--s2);position:relative;z-index:2;opacity:0;animation:fadeUp .8s .2s var(--ease-out) forwards;}
+.hero-photo::before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:320px;height:320px;border-radius:50%;}
+.hero-video{width:100%;display:block;border-radius:8px;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 88% 92% at 50% 44%,black 60%,transparent 100%);mask-image:radial-gradient(ellipse 88% 92% at 50% 44%,black 60%,transparent 100%);}
+.hero-photo-ph{width:100%;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bg2);border-radius:8px;color:var(--text-3);font-size:12px;}
+.hero-photo-ph span:first-child{font-size:40px}
+.hero-hey{font-size:clamp(20px,4vw,60px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:4px;opacity:0;animation:fadeUp .7s .45s var(--ease-out) forwards;}
+.hero-hey-wave{font-size:.75em;animation:wave 2.5s ease-in-out 1.6s infinite;transform-origin:70% 80%;display:inline-block;}
+@keyframes wave{0%,100%{transform:rotate(0)}15%{transform:rotate(18deg)}30%{transform:rotate(-8deg)}45%{transform:rotate(16deg)}60%{transform:rotate(-4deg)}75%{transform:rotate(10deg)}}
+.hero-iam{font-size:clamp(20px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff;text-transform:uppercase;margin-bottom:4px;opacity:0;animation:fadeUp .7s .58s var(--ease-out) forwards;}
+.hero-name{font-size:clamp(38px,6vw,80px);font-weight:800;letter-spacing:-.02em;line-height:1;color:var(--pink);text-transform:uppercase;margin-bottom:var(--s3);opacity:0;animation:fadeUp .8s .7s var(--ease-out) forwards;}
+.hero-eyebrow{margin:0 0 12px;color:#fff;font-size:clamp(14px,1.4vw,17px);font-weight:700;letter-spacing:.04em;opacity:0;animation:fadeUp .7s .4s var(--ease-out) forwards}
+.hero-headline .hh-key{color:#fff}
+.hero-headline .hh-mark{color:var(--pink);background:linear-gradient(transparent 62%,rgba(250,179,219,.28) 62% 92%,transparent 92%);padding:0 .08em;border-radius:4px}
+.hero-headline{font-size:clamp(30px,4.6vw,60px);font-weight:900;letter-spacing:-.025em;line-height:1.08;color:#fff;max-width:900px;margin:0 auto var(--s3);text-wrap:balance;opacity:0;animation:fadeUp .8s .5s var(--ease-out) forwards;}
+.hero-headline .hh-key{display:block}
+.hero-headline .hh-rest{display:block;font-size:.78em;line-height:1.15;margin-top:.12em}
+.hh-spark{display:inline-block;position:relative;transform-origin:50% 55%;animation:sparkle 2.6s ease-in-out infinite}
+.hh-spark::before,.hh-spark::after{content:'✦';position:absolute;font-size:.38em;color:#fff3a8;opacity:0;pointer-events:none}
+.hh-spark::before{left:-.15em;top:-.1em;animation:twinkle 2.6s ease-in-out .3s infinite}
+.hh-spark::after{right:-.2em;bottom:-.05em;animation:twinkle 2.6s ease-in-out 1.3s infinite}
+@keyframes sparkle{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.2);filter:brightness(1.25) drop-shadow(0 0 7px rgba(255,236,140,.95))}}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.1)}70%{opacity:0;transform:scale(.5)}}
+@media(prefers-reduced-motion:reduce){.hh-spark,.hh-spark::before,.hh-spark::after{animation:none}}
+@media(max-width:600px){.hero-headline{font-size:clamp(24px,6.9vw,38px)}}
+.hero-role{font-size:clamp(14px,1.4vw,18px);font-weight:400;color:var(--text-2);line-height:1.6;margin-bottom:var(--s4);max-width:690px;opacity:0;animation:fadeUp .7s .85s var(--ease-out) forwards;}
+.hero-pills{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:var(--s5);opacity:0;animation:fadeUp .7s 1s var(--ease-out) forwards;}
+.hero-pill{font-size:13px;font-weight:700;padding:7px 18px;border-radius:82px;cursor:default;transition:transform .15s var(--ease-bounce);}
+.hero-pill:hover{transform:translateY(-3px)}
+.hp-cyan{background:#b4ecff;border:2px solid rgba(180,236,255,.5);border-bottom:3px solid rgba(100,200,240,.5);color:var(--bg);}
+.hp-green{background:#caf291;border:2px solid rgba(202,242,145,.5);border-bottom:3px solid rgba(140,210,80,.5);color:var(--bg);}
+.hp-purple{background:#d4a9fe;border:2px solid rgba(213,170,255,.5);border-bottom:3px solid rgba(160,100,240,.5);color:var(--bg);}
+.hp-yellow{background:#fff9a8;border:2px solid rgba(255,249,168,.5);border-bottom:3px solid rgba(220,200,80,.5);color:var(--bg);}
+.hero-actions{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp .8s 1.15s var(--ease-out) forwards;}
+.btn-primary{font-size:15px;font-weight:800;color:#1f1f1f;background:var(--pink);padding:12px 28px;border-radius:14px;border-bottom:4px solid var(--pink-shadow);transition:transform .1s,border-bottom-width .1s;display:inline-block;}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(2px);border-bottom-width:1px}
+.btn-secondary{font-size:15px;font-weight:700;color:var(--pink);display:inline-flex;align-items:center;gap:5px;padding:12px 20px;border-radius:14px;border:2px solid rgba(250,179,219,.3);border-bottom:4px solid rgba(196,125,170,.4);transition:transform .1s,border-color .2s;}
+.btn-secondary:hover{transform:translateY(-2px);border-color:rgba(250,179,219,.6)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* SHARED */
+.section{padding:var(--s8) 80px}
+.section-inner{max-width:980px;margin:0 auto}
+.section-wide{max-width:1200px;margin:0 auto}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:var(--s3);}
+.sec-label::before{content:'';display:block;width:20px;height:3px;background:var(--pink);border-radius:2px}
+.sec-headline{font-size:clamp(30px,4vw,52px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.08;margin-bottom:var(--s3)}
+.sec-sub{font-size:17px;font-weight:400;line-height:1.7;color:var(--text-2);max-width:600px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.rv.show{opacity:1;transform:translateY(0)}
+.rv-scale{opacity:0;transform:scale(0.97);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.rv-scale.show{opacity:1;transform:scale(1)}
+
+/* MARQUEE */
+.marquee-section{background:var(--bg2);border-top:2px solid var(--bg3);border-bottom:2px solid var(--bg3);padding:13px 0;overflow:hidden}
+.marquee-track{display:flex;animation:marqueeScroll 28s linear infinite}
+.mk{flex-shrink:0;font-size:12px;font-weight:700;color:var(--text-3);padding:0 28px;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.mk::before{content:'·';color:var(--bg4);font-size:18px}
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ABOUT */
+.about{background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s7);align-items:center}
+.about-pull{font-size:clamp(20px,2.5vw,32px);font-weight:800;line-height:1.35;color:var(--text);margin-bottom:var(--s5)}
+.about-pull em{color:var(--pink);font-style:normal;font-weight:900}
+.about-body{font-size:16px;line-height:1.75;color:var(--text-2);margin-bottom:var(--s4)}
+.about-body strong{color:var(--text);font-weight:800}
+.about-body p+p{margin-top:var(--s3)}
+.about-img{border-radius:14px;overflow:hidden;background:var(--bg3);aspect-ratio:1/1;position:relative}
+.about-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.about-img:hover img{transform:scale(1.04)}
+.about-img-ph{width:100%;height:100%;min-height:160px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-3);background:linear-gradient(135deg,var(--bg2),var(--bg3))}
+
+/* CAPABILITIES */
+.caps{background:var(--bg2)}
+.caps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:var(--s6)}
+.cap-card{perspective:1000px;height:320px;cursor:pointer}
+.cap-card-inner{position:relative;width:100%;height:100%;transition:transform .6s var(--ease);transform-style:preserve-3d;}
+.cap-card:hover .cap-card-inner{transform:rotateY(180deg)}
+.cap-front,.cap-back{position:absolute;inset:0;border-radius:var(--r);border:0px solid var(--bg3);border-bottom:0px solid var(--bg3);backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:32px 28px;display:flex;flex-direction:column;}
+.cap-front{background:var(--bg3);justify-content:flex-start;}
+.cap-back{background:var(--bg3);transform:rotateY(180deg);justify-content:center}
+.cap-icon{font-size:36px;margin-bottom:var(--s3);display:block}
+.cap-icon img{width:64px;height:64px;object-fit:contain;display:block}
+.cap-tag{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:var(--s2)}
+.cap-front h3{font-size:22px;font-weight:900;color:var(--text);margin-bottom:var(--s2)}
+.cap-front p{font-size:14px;line-height:1.6;color:var(--text-2);flex:1}
+.cap-hint{font-size:11px;font-weight:700;color:var(--text-3);margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:4px}
+.cap-hint::after{content:'↻';font-size:14px}
+.cap-back-label{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);margin-bottom:var(--s3)}
+.cap-pills-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:12px;font-weight:700;color:var(--text-2);background:var(--bg4);border:2px solid rgba(255,255,255,.1);padding:5px 14px;border-radius:10px;border-bottom:3px solid rgba(255,255,255,.1)}
+.pill.hot{color:#1f1f1f;background:var(--pink);border-color:var(--pink-shadow);border-bottom-color:var(--pink-shadow)}
+.core{color:#fbf6a7;}.edge{color:#d4a9fe;}.lens{color:#89f1ff;}
+
+/* WORK : card layout: square image top, details below */
+.work{background:var(--bg)}
+.bento-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  margin-top:var(--s6);
+}
+.bt{
+  border-radius:20px;
+  overflow:hidden;
+  text-decoration:none;
+  display:flex;flex-direction:column;
+  border:2px solid var(--bg3);
+  border-bottom:5px solid var(--bg3);
+  background:var(--bg2);
+  transition:transform .15s var(--ease-bounce),border-color .2s,box-shadow .2s;
+}
+.bt:hover{
+  transform:translateY(-6px);
+  border-color:rgba(250,179,219,.35);
+  border-bottom-color:var(--bg4);
+  box-shadow:0 20px 48px rgba(0,0,0,.35);
+}
+
+/* square image area : pastel bg shows while image loads */
+.bt-img{
+  width:100%;aspect-ratio:1/1;
+  overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.bt-bp .bt-img{background:linear-gradient(145deg,#fce8f3,#f5d0e8)}
+.bt-kr .bt-img{background:linear-gradient(145deg,#e8f0fc,#d0dff5)}
+.bt-pe .bt-img{background:linear-gradient(145deg,#f0fce8,#d8f5d0)}
+.bt-so .bt-img{background:linear-gradient(145deg,#fdf8e8,#f5ecd0)}
+.bt-ly .bt-img{background:linear-gradient(145deg,#f3e8fc,#e4d0f5)}
+.bt-qs .bt-img{background:linear-gradient(145deg,#8a8eb3,#8a8eb3)}
+
+.bt-img img{
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform .6s var(--ease-out);
+}
+.bt:hover .bt-img img{transform:scale(1.05)}
+.bt-img-ph{
+  font-size:13px;font-weight:700;
+  color:rgba(0,0,0,.35);
+  text-align:center;padding:16px;
+}
+
+/* details panel below image */
+.bt-body{
+  padding:26px 28px 30px;
+  display:flex;flex-direction:column;
+  gap:6px;flex:1;
+}
+.bt-bp .bt-body{background:#b7b6d1;}
+.bt-kr .bt-body{background:#e98bec;}
+.bt-pe .bt-body{background:#fab3c5;}
+.bt-so .bt-body{background:#8ec6a6;}
+.bt-ly .bt-body{background:#d49dcf}
+.bt-qs .bt-body{background:#9db0ca;}
+.bt-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--bg2);
+  background: rgba(255, 255, 255, 0.70); /* Semi-transparent background */
+  padding: 3px 10px;
+  border-radius: 7px;
+  width: fit-content;
+  margin-right: 6px; /* Space between tags when aligned horizontally */
+  margin-bottom: 4px; /* Optional spacing if they wrap onto a new line */
+}
+.wt-title{
+  margin-top: 20px;
+  font-size:18px;font-weight:700;
+  color:#1f1f1f;line-height:1.15;
+}
+.wt-desc{
+  font-size:16px;line-height:1.6;
+  color:rgba(0,0,0);flex:1;
+  padding-bottom: 30px;
+}
+.wt-cta{
+  font-size: 16px;
+  font-weight: 800;
+  color: #1f1f1f;
+  background: rgba(255, 255, 255, 0.70); /* Transparent background */
+  padding: 14px 16px;
+  text-align: center;
+  display: block;
+  margin: auto -28px -30px -28px; 
+  border-radius: 0 0 18px 18px; /* Rounds the bottom corners to match the card */
+  border-bottom: none;
+  transition: background .2s, transform .1s;
+}
+.bt:hover .wt-cta{transform:translateY(-1px)}
+
+/* PROCESS : horizontal zooming timeline */
+.process{background:var(--bg2);padding:var(--s8) 0;overflow:hidden}
+.process-inner{max-width:1200px;margin:0 auto;padding:0 80px}
+.process-intro-row{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s4)}
+.process-progress-label{font-size:13px;font-weight:800;color:var(--text-3);display:flex;align-items:center;gap:8px}
+.process-progress-dot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:dotPulse 1.6s ease-in-out infinite}
+@keyframes dotPulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+/* JOURNEY : dark styled timeline */
+.journey {
+  background: var(--bg1);
+}
+
+.timeline {
+  margin-top: var(--s6);
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--pink);
+  border-radius: 2px;
+}
+
+/* Card Styling */
+.tl-row {
+  position: relative;
+  background: #383838; /* Unified dark background for all cards */
+  border-radius: var(--r, 12px);
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: transform .3s var(--ease-out, ease), box-shadow .3s var(--ease-out, ease);
+}
+
+.tl-row:hover {
+  transform: translateX(5px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .15);
+}
+
+/* Timeline Node Dot */
+.tl-row::before {
+  content: '';
+  position: absolute;
+  left: -42px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pink);
+  border: 3px solid var(--bg2);
+  box-shadow: 0 0 0 3px rgba(250, 179, 219, .25);
+}
+
+.tl-header {
+  display: flex;
+  align-items: center;       /* Aligns title and date vertically */
+  justify-content: space-between; /* Pushes title to the left, date to the right */
+  gap: 12px;
+  margin-bottom: 8px;        /* Spacing below the header row */
+  flex-wrap: wrap;           /* Allows wrapping safely on very small screens */
+}
+
+/* Date Pill */
+.tl-date-pill {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* Base Title Styling */
+.tl-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin: 0;                 /* Removed top margin to completely eliminate the gap */
+}
+
+/* Unique Title Colors for each card */
+.tl-pm .tl-title {
+  color: #fef9a8; /* Ice Blue */
+}
+
+.tl-ai .tl-title {
+  color: #b4ecff; /* Amber Gold */
+}
+
+.tl-coop .tl-title {
+  color: #caf291; /* Mint Green */
+}
+
+.tl-edu .tl-title {
+  color: #d4a9fe; /* Soft Pink */
+
+}
+
+/* Sub-details & Paragraph Description */
+.tl-company {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.tl-loc-tag {
+  opacity: 0.85;
+}
+
+.tl-desc {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* CERTIFICATES : #2b2b2b dark background grid + modal */
+.certs {
+  background: #2b2b2b;
+  border-top: 2px solid #2b2b2b;
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: var(--s6);
+}
+
+.certs-extra {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.certs-extra.open {
+  display: grid;
+}
+
+/* Card Tiles */
+.cert-tile {
+  border-radius: var(--r);
+  overflow: hidden;
+  border-bottom: 4px solid rgba(0,0,0,.15);
+  transition: transform .15s var(--ease-bounce), box-shadow .2s;
+  cursor: pointer;
+  display: block;
+  text-decoration: none;
+}
+
+.cert-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.3);
+}
+
+/* =========================================
+   CERTIFICATION COLOR PALETTE (GENERATED)
+   - Darker Color: Brand Identity Tag/Accent
+   - Lighter Pastel: Card Background
+   ========================================= */
+
+/* --- MAIN GRID (LATEST 4) --- */
+
+/* 1. Electronic Arts (EA) - #204eeb */
+.certs-grid .cert-tile:nth-child(1) {
+  background: #e8ecfd; /* Light Pastel */
+  border-color: #204eeb; /* Solid Accent */
+  --border-color: #204eeb; /* Tag & Modal Accent */
+}
+
+/* 2. Boston Consulting Group (BCG) - #1e6f4c */
+.certs-grid .cert-tile:nth-child(2) {
+  background: #e8f0eb;
+  border-color: #32815f;
+  --border-color: #32815f;
+}
+
+/* 3. Skillshare - #55da9b */
+.certs-grid .cert-tile:nth-child(3) {
+  background: #eefbf5;
+  border-color: #55da9b;
+  --border-color: #55da9b;
+}
+
+/* 4. Simplilearn - #153050 */
+.certs-grid .cert-tile:nth-child(4) {
+  background: #fff3d8;
+  border-color: #f9b30b;
+  --border-color: #f9b30b;
+}
+
+
+/* --- EXTRA GRID (EXPANDED 8) --- */
+
+/* 5. AWS - #f89902 */
+.certs-extra .cert-tile:nth-child(1) {
+  background: #fff5e6;
+  border-color: #f89902;
+  --border-color: #f89902;
+}
+
+/* 6. Accenture (Product Design) - #a216ff */
+.certs-extra .cert-tile:nth-child(2) {
+  background: #f6e8ff;
+  border-color: #a216ff;
+  --border-color: #a216ff;
+}
+
+/* 7. Care Ai - #4ac4b4 */
+.certs-extra .cert-tile:nth-child(3) {
+  background: #fff7df;
+  border-color: #febe00;
+  --border-color: #febe00;
+}
+
+/* 8. Lululemon - #c80f2f */
+.certs-extra .cert-tile:nth-child(4) {
+  background: #fae7e9;
+  border-color: #c80f2f;
+  --border-color: #c80f2f;
+}
+
+/* 9. OSG (AODA) - #3299d6 */
+.certs-extra .cert-tile:nth-child(5) {
+  background: #ebf5fb;
+  border-color: #3299d6;
+  --border-color: #3299d6;
+}
+
+/* 10. Accenture (UX Design) - #d31e9a */
+.certs-extra .cert-tile:nth-child(6) {
+  background: #fbeaf5;
+  border-color: #d31e9a;
+  --border-color: #d31e9a;
+}
+
+/* 11. Mastercard - #eb001c */
+.certs-extra .cert-tile:nth-child(7) {
+  background: #fde6e8;
+  border-color: #eb001c;
+  --border-color: #eb001c;
+}
+
+/* 12. Google - #59a65c */
+.certs-extra .cert-tile:nth-child(8) {
+  background: #eef6ef;
+  border-color: #59a65c;
+  --border-color: #59a65c;
+}
+
+/* --- Ensure Tag Compatibility --- */
+/* (This should already be in your CSS, but included for certainty) */
+.cert-tile .ct-tag {
+  background: var(--border-color, #383838); /* Uses brand color defined above */
+  color: #ffffff; /* Assumes light text on brand color is readable */
+}
+
+/* Zoomed-in thumbnails */
+.cert-img {
+  width: 100%;
+  height: 110px; /* Increased height from 88px */
+  object-fit: cover;
+  object-position: center;
+  background: rgba(255, 255, 255, .5);
+  padding: 4px;
+  display: block;
+}
+
+.cert-img-ph {
+  width: 100%;
+  height: 110px; /* Matched height adjustment */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .4);
+  font-size: 22px;
+}
+
+.cert-body {
+  padding: 12px 14px;
+}
+
+.ct-date-text {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,.5);
+  margin-bottom: 3px;
+}
+
+.ct-name {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1f1f1f;
+  line-height: 1.3;
+}
+
+/* Tag styled to match the dark border color of the card instead of green */
+.ct-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--border-color, #383838);
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-top: 7px;
+}
+
+.certs-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--pink);
+  background: var(--pink-dim);
+  padding: 12px 24px;
+  border-radius: 14px;
+  border: 2px solid rgba(250,179,219,.25);
+  border-bottom: 4px solid var(--pink-shadow);
+  cursor: pointer;
+  margin-top: var(--s4);
+  transition: transform .1s, border-bottom-width .1s;
+  width: fit-content;
+}
+
+.certs-toggle:hover { transform: translateY(-2px); }
+.certs-toggle:active { transform: translateY(2px); border-bottom-width: 1px; }
+.certs-toggle-icon { transition: transform .3s; }
+.certs-toggle.open .certs-toggle-icon { transform: rotate(180deg); }
+
+/* CERT MODAL */
+.cert-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0, 0, 0, .75);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s var(--ease-out);
+  padding: 24px;
+}
+
+.cert-modal-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.cert-modal {
+  position: relative; /* Position relative for the top-right close icon */
+  background: var(--bg2);
+  border-radius: 24px;
+  border: 2px solid var(--bg3);
+  border-bottom: 5px solid var(--bg3);
+  max-width: 820px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  transform: scale(.92) translateY(16px);
+  transition: transform .3s var(--ease-bounce);
+  max-height: 90vh;
+}
+
+.cert-modal-overlay.open .cert-modal {
+  transform: scale(1) translateY(0);
+}
+
+/* Top-Right Close Icon Button */
+.cert-modal-close-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--modal-accent-color, #383838); /* Matches tag color */
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--modal-accent-color, #383838); /* Cross color matches tag */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background .2s, color .2s, transform .1s;
+}
+
+.cert-modal-close-icon:hover {
+  background: var(--modal-accent-color, #383838);
+  color: #ffffff; /* Turns white on hover */
+  transform: scale(1.08);
+}
+
+/* Left Panel & Zoomed Image */
+.cert-modal-left {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-right: 2px solid var(--bg3);
+}
+
+.cert-modal-img {
+  width: 100%;
+  max-width: 280px; /* Increased width to zoom in image further */
+  max-height: 220px; /* Increased height */
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* Black Title */
+.cert-modal-name {
+  font-size: 20px;
+  font-weight: 900;
+  color: #000000;
+  text-align: center;
+  margin-top: 16px;
+  line-height: 1.25;
+}
+
+/* Dark, Readable Date Text */
+.cert-modal-date-text {
+  font-size: 13px;
+  font-weight: 800;
+  color: #2b2b2b; /* Dark charcoal color for high visibility */
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* Issuer Tag Styling */
+.cert-modal-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--modal-accent-color, #383838); /* Matches card bottom border shade */
+  padding: 5px 14px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+/* Right Panel Layout */
+.cert-modal-right {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.cert-modal-highlights-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--modal-accent-color, var(--pink));
+  margin-bottom: var(--s3);
+}
+
+.cert-modal-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: var(--s5);
+}
+
+.cert-highlight {
+  background: var(--bg3);
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 2px solid var(--bg4);
+  border-bottom: 3px solid var(--bg4);
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.cert-highlight-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.cert-highlight-text { font-size: 13px; font-weight: 700; color: var(--text-2); line-height: 1.5; }
+
+/* View Certificate Button matching tag color */
+.cert-modal-actions {
+  display: flex;
+  align-items: center;
+}
+
+.cert-modal-view-btn {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: var(--modal-accent-color, #383838); /* Matches tag color */
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  transition: transform .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cert-modal-view-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* BLOG */
+/* BLOG SECTION BACKGROUND */
+.blog {
+  background: #20201f;
+}
+
+.bookshelf {
+  position: relative;
+  margin-top: var(--s6);
+  padding-bottom: 32px;
+}
+
+.shelf-plank {
+  position: absolute;
+  bottom: 0;
+  left: -24px;
+  right: -24px;
+  height: 32px;
+  background: linear-gradient(to bottom, #7c5c3a, #4a3220);
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .8), inset 0 2px 0 rgba(255, 255, 255, .12);
+  border-bottom: 4px solid #2a1a0a;
+}
+
+.shelf-plank::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to right, transparent, rgba(250, 179, 219, .25), transparent);
+  border-radius: 2px 2px 0 0;
+}
+
+.books-wrap{max-width:1100px;margin:0 auto;padding:0 80px}
+.books-row {
+  display: flex;
+  gap: 18px;
+  align-items: flex-end;
+  padding: 0 8px;
+}
+
+.book {
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform .35s var(--ease-bounce);
+  transform-origin: bottom center;
+}
+
+.book:hover,
+.book:focus-within {
+  transform: translateY(-24px) scale(1.05);
+}
+.book-cover{text-decoration:none}
+/* the leaning last book: its tilt lives in CSS so the hover lift still applies */
+.book-leaning{transform:rotate(5deg) translateY(6px);transform-origin:bottom right}
+.book-leaning:hover,
+.book-leaning:focus-within{transform:rotate(5deg) translateY(-24px) scale(1.05)}
+.book-cover:focus-visible{outline:3px solid #fab3db;outline-offset:4px}
+
+/* BOOK COVER - LIGHT PASTEL COMPATIBLE */
+.book-cover {
+  width: 136px;
+  height: 196px;
+  border-radius: 4px 12px 12px 4px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: -5px 0 10px rgba(0, 0, 0, .5), 5px 5px 18px rgba(0, 0, 0, .3), inset -4px 0 8px rgba(0, 0, 0, .15);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 14px;
+}
+
+.book-cover::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background: linear-gradient(to right, rgba(0, 0, 0, .25), transparent);
+  border-radius: 4px 0 0 4px;
+  z-index: 2;
+}
+
+.book-cover::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 5px;
+  background: repeating-linear-gradient(to bottom, #ccc 0px, #ddd 1px, #ccc 2px);
+  opacity: .7;
+}
+
+/* High contrast dark text for pastel covers */
+.book-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: #1a1a1f;
+  line-height: 1.35;
+  position: relative;
+  z-index: 1;
+}
+
+.book-author {
+  font-size: 10px;
+  color: rgba(26, 26, 31, .7);
+  margin-top: 6px;
+  position: relative;
+  z-index: 1;
+  font-weight: 700;
+}
+
+.book-tag {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  z-index: 3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: #1f1f1f;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+}
+
+/* TOOLTIP & PREVIEW WINDOW (HOVER FIX) */
+.book-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: var(--bg);
+  border: 2px solid var(--bg3);
+  border-bottom: 3px solid var(--bg3);
+  border-radius: 14px;
+  padding: 14px 16px;
+  width: 220px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .7);
+  z-index: 100;
+}
+
+/* Invisible bridge element connecting book to popup window so cursor never leaves hover zone */
+.book-tooltip::before {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: transparent;
+}
+
+/* Keep open on hover over book OR tooltip */
+.book:hover .book-tooltip,
+.book:focus-within .book-tooltip,
+.book-tooltip:hover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.bt-category {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--pink);
+  margin-bottom: 6px;
+}
+
+.bt-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+
+.bt-desc {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+
+.bt-cta {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--pink);
+  display: inline-block;
+  transition: transform .15s;
+}
+
+.bt-cta:hover {
+  transform: translateX(3px);
+}
+
+/* COMING SOON OVERLAY */
+.book-soon {
+  position: absolute;
+  inset: 0;
+  background: rgba(32, 32, 31, .35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 12px 12px 4px;
+  backdrop-filter: blur(2px);
+  z-index: 5;
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+.book:hover .book-soon {
+  opacity: 1;
+}
+
+.book-soon span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--pink);
+  background: rgba(18, 18, 18, .9);
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(250, 179, 219, .3);
+}
+
+/* CONTACT + CALENDLY : merged, pink background */
+.contact-cal {
+  background: #f9dbec;
+  padding: var(--s8) 24px; /* Reduced side padding from 80px so iframe gets maximum width */
+  position: relative;
+  overflow: hidden;
+}
+.contact-cal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% 30%, rgba(250, 179, 219, .22), transparent);
+  pointer-events: none;
+}
+.contact-cal-inner {
+  max-width: 1080px; /* Increased max-width from 1000px to give Calendly ample horizontal room */
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.contact-top{text-align:center;margin-bottom:var(--s7)}
+.contact-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#eb31a2;margin-bottom:var(--s3);}
+.contact-label::before{content:'';display:block;width:20px;height:3px;background:#eb31a2;border-radius:2px}
+.contact-headline{font-size:clamp(32px,5.7vw,70px);font-weight:900;color:#1f1f1f;line-height:1.05;margin-bottom:var(--s3)}
+.contact-headline em{font-style:normal;color:var(--pink-shadow)}
+.contact-sub{font-size:17px;font-weight:400;line-height:1.65;color:rgba(0,0,0,.55);margin-bottom:var(--s5);max-width:500px;margin-left:auto;margin-right:auto}
+.contact-actions{display:flex;gap:var(--s3);justify-content:center;flex-wrap:wrap;margin-bottom:var(--s4)}
+.btn-white{font-size:15px;font-weight:800;color:#1f1f1f;background:var(--pink);padding:13px 28px;border-radius:14px;border-bottom:4px solid var(--pink-shadow);transition:transform .1s,border-bottom-width .1s;display:inline-block;}
+.btn-white:hover{transform:translateY(-2px)}
+.btn-white:active{transform:translateY(2px);border-bottom-width:1px}
+.btn-ghost{font-size:15px;font-weight:800;color:#1f1f1f;padding:13px 28px;border-radius:14px;border:2px solid rgba(0,0,0,.15);border-bottom:4px solid rgba(0,0,0,.18);transition:transform .1s,border-color .2s;display:inline-flex;align-items:center;gap:6px;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn-ghost:hover{transform:translateY(-2px);border-color:var(--pink-shadow)}
+.btn-ghost::after{content:'→';font-size:16px}
+.contact-links{display:flex;gap:var(--s5);justify-content:center;margin-bottom:var(--s6)}
+.cl{font-size:13px;font-weight:700;color:rgba(0,0,0,.4);transition:color .2s}
+.cl:hover{color:var(--pink-shadow)}
+
+/* calendly embed inside pink section */
+.cal-divider{
+  display:flex;align-items:center;gap:16px;margin-bottom:var(--s5);
+}
+.cal-divider::before,.cal-divider::after{content:'';flex:1;height:2px;background:rgba(196,125,170,.25);border-radius:2px}
+.cal-divider-text{font-size:13px;font-weight:800;color:rgba(0,0,0,.4);white-space:nowrap}
+.cal-embed-wrap {
+  width: 100%;
+  max-width: 820px; /* Snugly fits the white card width */
+  margin: 0 auto;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff; /* Sets wrapper fill to match the card */
+  position: relative;
+}
+
+.cal-embed-wrap iframe {
+  /* Give the iframe a larger width to push the outer gray canvas far outside */
+  width: calc(100% + 360px);
+  /* Pull left and right equally to crop out ~180px of gray canvas on each side */
+  margin-left: -180px;
+  margin-right: -180px;
+  /* Clip top/bottom gray canvas padding */
+  margin-top: -50px;
+  margin-bottom: -50px;
+  height: 760px;
+  border: none;
+  display: block;
+}
+.cal-fallback{text-align:center;padding:var(--s5)}
+.cal-book-btn{font-size:15px;font-weight:800;color:#1f1f1f;background:var(--pink);padding:14px 32px;border-radius:14px;border-bottom:4px solid var(--pink-shadow);transition:transform .1s;display:inline-block;margin-top:var(--s3);}
+.cal-book-btn:hover{transform:translateY(-2px)}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:2px solid var(--bg3);padding:var(--s4) 80px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:700;color:var(--text-3)}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .section{padding:var(--s7) 48px}
+  .process-inner{padding:0 48px}
+  .contact-cal{padding:var(--s7) 48px}
+  .footer{padding:var(--s4) 48px}
+}
+@media(max-width:900px){
+  .hero{padding:100px 80px 64px}
+  .hi[data-i="5"],.hi[data-i="6"],.hi[data-i="7"],.hi[data-i="8"],
+  .hi[data-i="9"],.hi[data-i="10"],.hi[data-i="11"],.hi[data-i="12"]{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .caps-grid{grid-template-columns:1fr 1fr}
+  .bento-grid{grid-template-columns:1fr 1fr;grid-auto-rows:260px}
+  .bt-bp,.bt-kr,.bt-pe,.bt-so,.bt-ly,.bt-qs{grid-column:span 1;grid-row:span 1}
+  .certs-grid,.certs-extra{grid-template-columns:repeat(2,1fr)}
+  .cert-modal{grid-template-columns:1fr}
+  .cert-modal-left{border-right:none;border-bottom:2px solid var(--bg3)}
+  .books-row{overflow-x:auto;padding-bottom:8px}
+  .book-cover{width:116px;height:168px}
+  .section{padding:80px 32px}
+  .process-inner{padding:80px 32px}
+  .contact-cal{padding:80px 32px}
+  .footer{padding:var(--s4) 32px}
+  .tl-row::before{left:-38px}
+}
+/* Mobile responsive fallback so layout doesn't break on small screens */
+@media (max-width: 768px) {
+  .cal-embed-wrap {
+    min-width: 100%;
+  }
+}
+@media(max-width:600px){
+  .nav-links{display:none}.nav-cta{display:none}.nav-burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:var(--bg2);border-bottom:2px solid var(--bg3);padding:var(--s4);gap:var(--s1)}
+  .nav-links.open a{font-size:17px;padding:10px 14px}
+  .nav-links.open .nav-cta{display:block;text-align:center;margin-top:8px;font-size:16px}
+  .hero{padding:90px 48px 60px}
+  .hi{width:38px;height:38px}
+  .hi[data-i="5"],.hi[data-i="6"],.hi[data-i="7"],.hi[data-i="8"],
+  .hi[data-i="9"],.hi[data-i="10"],.hi[data-i="11"],.hi[data-i="12"]{display:none}
+  .caps-grid{grid-template-columns:1fr}
+  .bento-grid{grid-template-columns:1fr;grid-auto-rows:240px}
+  .bt-bp,.bt-kr,.bt-pe,.bt-so,.bt-ly,.bt-qs{grid-column:span 1;grid-row:span 1}
+  .bt-desc{display:block !important}
+  .certs-grid,.certs-extra{grid-template-columns:1fr 1fr}
+  .section{padding:64px 20px}
+  .process-inner{padding:64px 20px}
+  .contact-cal{padding:64px 20px}
+  .footer{padding:var(--s3) 20px;flex-direction:column;gap:8px;text-align:center}
+  .timeline{padding-left:24px}.tl-row::before{left:-34px;width:12px;height:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* tap targets and small-screen comfort */
+@media(max-width:900px){
+  .nav-logo{display:inline-block;padding:11px 0}
+  .bt-cta,.back-link,.mode-btn,.pnav-back,.ft-top-btn,.cl{display:inline-flex;align-items:center;min-height:44px}
+  .ft-heart{min-width:44px;min-height:44px}
+  .nav-burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  footer a,.footer a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+}
+
+/* blog books: stay inside the page between 900px and 1100px */
+@media(max-width:1100px){.books-row{overflow-x:auto;padding:32px 10px 12px}.book-cover{width:116px;height:168px}}
+@media(max-width:900px){.books-row{padding-top:32px}}
+@media(max-width:700px){
+ .books-wrap{padding:0 20px}
+ .bookshelf{padding-bottom:0;margin-top:var(--s5)}
+ .shelf-plank{display:none}
+ .books-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0;overflow:visible;padding:0;align-items:end}
+ .book{display:flex;justify-content:center;padding:0 0 16px;flex-shrink:1}
+ .book::after{content:'';position:absolute;left:-6px;right:-6px;bottom:0;height:16px;background:linear-gradient(#7c5c3a,#4a3220);border-bottom:3px solid #2a1a0a;border-radius:0 0 6px 6px;box-shadow:0 8px 18px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.12)}
+ .book:nth-child(odd)::after{left:-20px}
+ .book:nth-child(even)::after{right:-20px}
+ .book-cover{width:132px;height:190px}
+ .book-leaning,.book-leaning:hover,.book-leaning:focus-within{transform:none}
+ .book-tooltip{display:none}
+ .book:hover,.book:focus-within{transform:none}
+}
+
+</style>
+<link rel="stylesheet" href="journey.css">
+<style>
+/* JOURNEY PLANT */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gp{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:20px;margin-top:var(--s5);max-width:860px;align-items:stretch}
+.gp-plant{position:relative}
+.gp-plant svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.gp-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(14px,2.4vh,24px);padding:8px 0 30px}
+.gp-card{background:var(--c);color:#1f1f1f;border:3px solid var(--d);border-radius:16px;padding:16px 20px 18px;transition:box-shadow .4s,transform .4s}
+.gp-card.on{box-shadow:0 0 0 4px var(--c),0 0 26px color-mix(in srgb,var(--c) 55%,transparent)}
+.gp-lab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#3a3a3a;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.gp-yr{background:#1f1f1f;color:#fff;border-radius:99px;padding:3px 9px;letter-spacing:.04em}
+.gp-role{font-size:clamp(17px,2.2vw,21px);font-weight:800;line-height:1.2;color:#1f1f1f}
+.gp-co{font-size:15px;font-weight:700;margin-top:4px;color:#2b2b2b}
+.gp-desc{font-size:15px;line-height:1.5;margin-top:8px;color:#2b2b2b;max-width:56ch}
+.sway{animation:gpSway 4.6s ease-in-out infinite alternate;transform-origin:0 0}
+.sway-all{animation:gpSwayAll 6s ease-in-out infinite alternate}
+@keyframes gpSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes gpSwayAll{from{transform:rotate(-.5deg)}to{transform:rotate(.5deg)}}
+@media(prefers-reduced-motion:reduce){.gp-card{transition:none}.sway,.sway-all{animation:none}}
+@media(max-width:600px){.gp{grid-template-columns:104px minmax(0,1fr);column-gap:10px}.gp-card{padding:12px 14px 14px}.gp-desc,.gp-co{font-size:14px}}
+</style>
+
+<link rel="stylesheet" href="work.css">
+<link rel="stylesheet" href="workdvd.css">
+<link rel="stylesheet" href="skills.css">
+<link rel="stylesheet" href="certs.css">
+<link rel="stylesheet" href="postcard.css">
+<link rel="stylesheet" href="process.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="footer.css">
+<style>
+/* HERO PILL POP-UPS: a little 3D object pops up from behind each pill on hover */
+.hero-pills .hero-pill{position:relative}
+.hero-pills .hero-pill:hover{transform:none;top:-3px}
+.pop{position:absolute;left:var(--x,50%);bottom:var(--b,45%);z-index:-1;pointer-events:none;opacity:0;transform:translate(-50%,36px) scale(.55) rotate(var(--r0,0deg));transform-origin:50% 100%;filter:drop-shadow(0 3px 0 rgba(0,0,0,.28)) drop-shadow(0 8px 8px rgba(0,0,0,.4));line-height:0}
+.pop svg{display:block;transform-origin:50% 100%}
+.pop-ca{--x:50%;--r1:-4deg;--r0:-20deg}
+.pop-coin{--x:50%;--r1:-8deg;--r0:-24deg;--b:50%;perspective:300px}
+.coin{position:relative;display:block;width:46px;height:46px;transform-style:preserve-3d}
+.coin .cl{position:absolute;inset:0;border-radius:50%;background:#3f97bf;transform:translateZ(var(--z))}
+.coin .cf{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid #5db3d9;background:radial-gradient(circle at 32% 28%,#f4fdff 0,#bfeaf9 45%,#7fcbe8 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.coin .cf-f{transform:translateZ(3px)}
+.coin .cf-b{transform:rotateY(180deg) translateZ(3px)}
+.coin .cf-b b{font:900 15px/1 ui-monospace,Menlo,Consolas,monospace;color:#1f5675;letter-spacing:-.04em;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.pop-tas{--x:68%;--r1:6deg;--r0:20deg;--b:52%}
+.pop-xp{--x:50%;--r1:-6deg;--r0:-16deg;--b:58%}
+@media(prefers-reduced-motion:no-preference){
+ .pop{transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .12s}
+ .hero-pill:hover .pop,.hero-pill:focus-within .pop{opacity:1;transform:translate(-50%,-14px) scale(1) rotate(var(--r1,0deg))}
+ .hero-pill:hover .pop svg{animation:popSway 2.6s ease-in-out .5s infinite alternate}
+ .hero-pill:hover .pop-coin .coin{animation:coinFlip 3.4s ease-in-out .5s infinite}
+ .hero-pill:hover .pop-coin svg{animation:none}
+ .hero-pill:hover .pop-tas .tas-sw{animation:tasSwing 1.4s ease-in-out .5s infinite alternate}
+}
+@keyframes coinFlip{0%,22%{transform:rotateY(0)}42%,72%{transform:rotateY(180deg)}92%,100%{transform:rotateY(360deg)}}
+@keyframes popSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes tasSwing{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.tas-sw{transform-box:view-box;transform-origin:55px 22px}
+</style>
 </head>
-<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
 <body>
 
-    <header class="navbar main-header">
-        <div class="container">
-            <div class="logo glow">
-                <a href="#">ARSHIA SANDHU</a>
-            </div>
-            <nav class="main-nav">
-                <ul>
-                    <li><a href="#">HOME</a></li>
-                    <li><a href="#skills">SKILLS</a></li>
-                    <li><a href="#experience">EXPERIENCE</a></li>
-                    <li><a href="#certificates">CERTIFICATES</a></li>
-                    <li><a href="#projects">PROJECTS</a></li>
-                    <li><a href="#blogs">BLOG</a></li>
-                </ul>
-            </nav>
-            <div class="header-actions">
-                <a href="#contact" class="btn btn-primary">LET'S TALK</a>
-                <div class="mobile-toggle">&#9776;</div> <!-- Hamburger Icon -->
-            </div>
-        </div>
-    </header>
+<div class="progress-bar" id="progressBar"></div>
 
-    <main class="hero-section">
+<!-- CERT MODAL -->
+<div class="cert-modal-overlay" id="certModal" role="dialog" aria-modal="true">
+  <div class="cert-modal" id="certModalInner">
+    <!-- Top-Right Close Button -->
+    <button class="cert-modal-close-icon" id="certModalClose" aria-label="Close modal">✕</button>
 
-      <div class="emoji-scatter">
-        <img src="images/1.png"  class="floating-icon" style="--rotate: 3deg;  --duration: 22s; --delay: 0s;" alt="">
-        <img src="images/2.png"  class="floating-icon" style="--rotate: -2deg; --duration: 19s; --delay: 1s;" alt="">
-        <img src="images/3.png"  class="floating-icon" style="--rotate: 5deg;  --duration: 25s; --delay: 2s;" alt="">
-        <img src="images/4.png"  class="floating-icon" style="--rotate: -4deg; --duration: 18s; --delay: 0.5s;" alt="">
-        <img src="images/5.png"  class="floating-icon" style="--rotate: 2deg;  --duration: 21s; --delay: 1.5s;" alt="">
-        <img src="images/6.png"  class="floating-icon" style="--rotate: -3deg; --duration: 24s; --delay: 0s;" alt="">
-        <img src="images/7.png"  class="floating-icon" style="--rotate: 6deg;  --duration: 20s; --delay: 1s;" alt="">
-        <img src="images/8.png"  class="floating-icon" style="--rotate: -1deg; --duration: 23s; --delay: 2.5s;" alt="">
-        <img src="images/9.png"  class="floating-icon" style="--rotate: 4deg;  --duration: 26s; --delay: 1s;" alt="">
-        <img src="images/10.png" class="floating-icon" style="--rotate: -5deg; --duration: 17s; --delay: 0.8s;" alt="">
-        <img src="images/11.png" class="floating-icon" style="--rotate: 1deg;  --duration: 22s; --delay: 0.2s;" alt="">
-        <img src="images/12.png" class="floating-icon" style="--rotate: -6deg; --duration: 19s; --delay: 1.2s;" alt="">
-        <img src="images/13.png" class="floating-icon" style="--rotate: 7deg;  --duration: 28s; --delay: 0s;" alt="">
-        <img src="images/14.png" class="floating-icon" style="--rotate: -7deg; --duration: 21s; --delay: 1.7s;" alt="">
-        <img src="images/15.png" class="floating-icon" style="--rotate: 0deg;  --duration: 20s; --delay: 0.3s;" alt="">
-        <img src="images/16.png" class="floating-icon" style="--rotate: 2.5deg; --duration: 23s; --delay: 2s;" alt="">
+    <div class="cert-modal-left">
+      <img class="cert-modal-img" id="certModalImg" src="" alt="">
+      <div class="cert-modal-name" id="certModalName"></div>
+      <div class="cert-modal-date-text" id="certModalDateText"></div>
+      <div class="cert-modal-tag" id="certModalTag"></div>
+    </div>
+
+    <div class="cert-modal-right">
+      <div class="cert-modal-highlights-label">What it covered</div>
+      <div class="cert-modal-highlights" id="certModalHighlights"></div>
+      <div class="cert-modal-actions">
+        <a class="cert-modal-view-btn" id="certModalViewBtn" href="#" target="_blank" rel="noopener">↗ View Certificate</a>
       </div>
-      
-          
-
-        <div class="container">
-          <div class="hero-profile-image">
-            <img src="images/photo.jpg" alt="Portrait of Arshia Sandhu">
-          </div>
-          <h1 class="hero-title">
-            <span class="smiley">HEY THERE! 👋🏻</span><br>
-            <span class="i-am">I AM </span><br>
-            <span class="highlight-pink">ARSHIA SANDHU</span>
-          </h1>
-          <p class="hero-subtitle">
-            I love designing, building, and growing digital products that make a difference. <br>
-            <div class="badge-wrap">
-                <span class="badge blue">Ontario-based</span>
-                <span class="badge green">Computer Science Graduate</span>
-                <span class="badge purple">University of Guelph</span>
-                <span class="badge yellow">4+ Years Experience</span>
-              </div>
-          </p>
-          
-        </div>
-      </main>
-
-      <section class="about-section">
-        <div class="about-card-v3">
-          <div class="about-text">
-            <p class="about-paragraph">
-              With a background that blends <span class="pd">Product Design</span>, <span class="sd">Software Development</span>,
-              and <span class="m">Marketing</span>, I approach challenges holistically, crafting delightful user experiences,
-              writing clean and purposeful code, and developing strategies that help people discover solutions that matter.
-            </p>
-          </div>
-          <div class="about-image">
-            <img src="images/venn.png" alt="Arshia Sandhu">
-          </div>
-        </div>
-      </section>
-
-    <section id="skills" class="services-section">
-      <div class="service-column">
-          <div class="service-heading purple"> 🎨 DESIGN </div>
-          <p>As a Product Designer, I craft user-first experiences grounded in empathy and accessibility.</p>
-          <ul>
-              <li>
-                  <span class="dpill">Maze</span>
-                  <span class="dpill">Useberry</span>
-                  <span class="dpill">Optimal Workshop</span>
-                  <span class="dpill">Miro</span>
-                  <span class="dpill">Whimsical</span>
-                  <span class="dpill">Adobe XD</span>
-                  <span class="dpill">Sketch</span>
-                  <span class="dpill">CSS Grid</span>
-                  <span class="dpill">Flexbox</span>
-                  <span class="dpill">WCAG</span>
-                  <span class="dpill">AODA</span>
-                  <span class="dpill">ARIA</span>
-                  <span class="dpill">Figma</span>
-                  <span class="dpill">Adobe XD</span>
-                  <span class="dpill">Design Systems</span>
-              </li>
-          </ul>
-      </div>
-  
-      <div class="service-column">
-          <div class="service-heading green"> 💻 BUILD </div>
-          <p>As a Software Developer, I build clean, scalable solutions across front-end and back-end technologies.</p>
-  
-          <ul>
-              <li>
-                  <span class="bpill">React</span>
-                  <span class="bpill">Next.js</span>
-                  <span class="bpill">JavaScript</span>
-                  <span class="bpill">TypeScript</span>
-                  <span class="bpill">HTML</span>
-                  <span class="bpill">CSS</span>
-                  <span class="bpill">Node.js</span>
-                  <span class="bpill">Java</span>
-                  <span class="bpill">C</span>
-                  <span class="bpill">C++</span>
-                  <span class="bpill">Python</span>
-                  <span class="bpill">SQL</span>
-                  <span class="bpill">AWS</span>
-                  <span class="bpill">Firebase</span>
-                  <span class="bpill">BigQuery</span>
-                  <span class="bpill">MongoDB</span>
-                  <span class="bpill">Selenium</span>
-                  <span class="bpill">Pytest</span>
-                  <span class="bpill">GitHub</span>
-                  <span class="bpill">REST</span>
-                  <span class="bpill">GraphQL</span>
-                  <span class="bpill">TensorFlow</span>
-                  <span class="bpill">PyTorch</span>
-                  <span class="bpill">Pandas</span>
-              </li>
-          </ul>
-      </div>
-  
-      <div class="service-column">
-          <div class="service-heading blue"> 🚀 GROW </div>
-          <p>As a Marketing Strategist, I bridge design and growth to drive impact through data-driven campaigns.</p>
-          <ul>
-              <li>
-                  <span class="gpill">Yoast</span>
-                  <span class="gpill">Screaming Frog</span>
-                  <span class="gpill">Meta Ads</span>
-                  <span class="gpill">Mailchimp</span>
-                  <span class="gpill">Google Analytics</span>
-                  <span class="gpill">Power BI</span>
-                  <span class="gpill">Hotjar</span>
-                  <span class="gpill">Notion</span>
-                  <span class="gpill">Grammarly</span>
-                  <span class="gpill">HubSpot</span>
-                  <span class="gpill">Mailchimp</span>
-                  <span class="gpill">Zapier</span>
-                  <span class="gpill">A/B Testing</span>
-                  <span class="gpill">Funnels</span>
-              </li>
-          </ul>
-      </div>
-  </section>
-
-  <h2 class="workex-title">💼 WORK EXPERIENCE</h2>
-      <section class="about-timeline-section" id="experience">
-        <div class="timeline-card">
-      
-            <div class="timeline-point" data-aos="fade-up" data-aos-delay="0">
-                <div class="dot"></div>
-                <div class="content">
-                  <span class="tag yellow">AI Training</span>
-                  
-                  <div class="timeline-header">
-                    <h3>AI Coder (Tier 2) @ Outlier</h3>
-                    <small class="timeline-meta">California, US · Oct 2024 – Present</small>
-                  </div>
-                  
-                  <p>Trained AI models by writing, reviewing, and editing high-quality code prompts and programming tasks.</p>
-                </div>
-              </div>
-      
-              <div class="timeline-point" data-aos="fade-up" data-aos-delay="100">
-                <div class="dot"></div>
-                <div class="content">
-                  <span class="tag blue">Campus Marketing</span>
-                  <div class="timeline-header">
-                    <h3>On-Campus Rep (UoGuelph) @ Wizeprep </h3>
-                    <small class="timeline-meta">Guelph, Canada · Sep 2023 – Apr 2024</small>
-                  </div>
-                  <p>Led marketing for study tools, tracked inventory, and organized brand activations at the University of Guelph.</p>
-                </div>
-              </div>
-              
-              <div class="timeline-point" data-aos="fade-up" data-aos-delay="200">
-                <div class="dot"></div>
-                <div class="content">
-                  <span class="tag purple">Product & Marketing</span>
-                  <div class="timeline-header">
-                    <h3>Marketing & Tech Assistant @ DBM Systems</h3>
-                    <small class="timeline-meta">Kitchener, Canada · May 2022 – Dec 2022</small>
-                  </div>
-                  <p>Developed websites, launched LMS platforms, analyzed S&OP data, and built onboarding tools for enterprise clients.</p>
-                </div>
-              </div>
-              
-              <div class="timeline-point" data-aos="fade-up" data-aos-delay="300">
-                <div class="dot"></div>
-                <div class="content">
-                  <span class="tag green">Startup Founder</span>
-                  <div class="timeline-header">
-                    <h3>Lynshia – Women’s Health Assistant</h3>
-                    <small class="timeline-meta">Remote · Feb 2021 – Dec 2021</small>
-                  </div>
-                  <p>Led UX, data modeling, and landing page design for an AI-based assistant to ease menstrual pain through personalized solutions.</p>
-                </div>
-              </div>
-        </div>
-      </section> 
-
-      <section id="projects" class="projects-section">
-        <h2 class="projects-title">🚀 PROJECTS</h2>
-        <div class="projects-grid">
-          <!-- Left column -->
-          <div class="project-column left">
-            <div class="project-tile pendoraaz">
-              <img src="images/Pendoraaz - Project Cover.png" alt="Pendoraaz" class="project-img">
-              <div class="project-content">
-                <h3>Pendoraaz</h3>
-                <p>An online platform for a small business to display their jewelry.</p>
-                <div class="projecttags">
-                  <span class="projecttag">UI/UX</span>
-                  <span class="projecttag">Web Dev</span>
-                  <span class="projecttag">E-commerce</span>
-                </div>
-                <a href="projects/pendoraaz.html" class="project-btn">
-                  View Project <span class="arrow">→</span>
-                </a>                
-              </div>
-            </div>
-      
-            <div class="project-tile dbmlms">
-              <img src="images/S&OP Academy- Project Cover.png" alt="DBM Systems" class="project-img">
-              <div class="project-content white">
-                <h3>S&OP ACADEMY</h3>
-                <p>Created and migrated learning portals, video walkthroughs, and docs for S&OP clients.</p>
-                <div class="projecttags">
-                  <span class="projecttag">LMS</span>
-                  <span class="projecttag">Documentation</span>
-                  <span class="projecttag">Training</span>
-                </div>
-                <a href="projects/dbmlms.html" class="project-btn">
-                  View Project <span class="arrow">→</span>
-                </a>  
-              </div>
-            </div>
-          </div>
-      
-          <!-- Right column -->
-          <div class="project-column right">
-            <div class="project-tile krysper">
-              <img src="images/Krysper - Project Cover.png" alt="Krysper" class="project-img">
-              <div class="project-content white">
-                <h3>Krysper</h3>
-                <p>Crypto Remittance Platform to make transactions on the Ethereum Blockchain.</p>
-                <div class="projecttags">
-                  <span class="projecttag">Blockchain</span>
-                  <span class="projecttag">FinTech</span>
-                  <span class="projecttag">UX</span>
-                </div>
-                <a href="projects/krysper.html" class="project-btn">
-                  View Project <span class="arrow">→</span>
-                </a>  
-              </div>
-            </div>
-      
-            <div class="project-tile balancedpaws">
-              <img src="images/Balanced Paws - Project Cover.png" alt="Balanced Paws" class="project-img">
-              <div class="project-content white">
-                <h3>Balanced Paws</h3>
-                <p>A pet food formulation tool for diet analysis, originally in Excel
-                  with macros, redesigned as a user-friendly app in Figma for researchers, vets, and
-                  pet owners.</p>
-                <div class="projecttags">
-                  <span class="projecttag">App</span>
-                  <span class="projecttag">Figma</span>
-                  <span class="projecttag">Design</span>
-                </div>
-                <a href="projects/balancedpaws.html" class="project-btn">
-                  View Project <span class="arrow">→</span>
-                </a>  
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="certificates" class="certificates-section">
-        <h2>🪜 CONTINUOUS LEARNING</h2>
-        <div class="certificates-grid">
-    
-          <a href="https://certificates.simplicdn.net/share/9187192_95240341760649637607.pdf" target="_blank" class="certificate-card" style="background: #b6d7ff">
-            <img src="images/businessanalysis.png" alt="BA Certificate">
-            <div class="certificate-info">
-              <h3>SimpliLearn </h3>
-              <h3>Business Analysis Basics</h3>
-              <p>Oct 2025</p>
-            </div>
-          </a><a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/pmnMSL4QiQ9JCgE3W/kkE9HyeNcw6rwCRGw_pmnMSL4QiQ9JCgE3W_CL9tmsC3egkrsy2nX_1754638034806_completion_certificate.pdf" target="_blank" class="certificate-card" style="background: #ffb0a0">
-            <img src="images/aws.png" alt="AWS Certificate">
-            <div class="certificate-info">
-              <h3>AWS </h3>
-              <h3>Solutions Architecture Job Simulation</h3>
-              <p>Aug 2025</p>
-            </div>
-          </a>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/NqLZqrXRDvfkqHRKG_Accenture%20North%20America_CL9tmsC3egkrsy2nX_1715906330106_completion_certificate.pdf" target="_blank" class="certificate-card" style="background:#a18cc4;">
-            <img src="images/accenture-pd.png" alt="Accenture Product Design Certificate">
-            <div class="certificate-info">
-              <h3>Accenture</h3>
-              <h3>Product Design Job Simulation</h3>
-              <p>May 2024</p>
-            </div>
-          </a>
-          <a href="https://media.licdn.com/dms/image/v2/D562DAQFrFzqmIIJtLQ/profile-treasury-image-shrink_800_800/profile-treasury-image-shrink_800_800/0/1705003547509?e=1761181200&v=beta&t=SS0qZIm80VCEWnr8oOs9smn7bDa52KBr4lW6QwOSV90" target="_blank" class="certificate-card" style="background:#f9eaa7;">
-            <img src="images/careai.png" alt="Care-Ai Certificate">
-            <div class="certificate-info">
-              <h3>Care-Ai (University of Guelph)</h3>
-              <h3>Artificial Intelligence</h3>
-              <p>Jan 2024</p>
-            </div>
-          </a>
-          <a href="https://media.licdn.com/dms/image/v2/D4D2DAQGrcBy-vUL0uA/profile-treasury-document-cover-images_800/profile-treasury-document-cover-images_800/0/1698874518915?e=1761181200&v=beta&t=6lHArXE8aF99T8S5GffCc0BjVn2L6VHnaRkV8k8A29g" target="_blank" class="certificate-card" style="background:#bbd0b4;">
-            <img src="images/oxford.png" alt="Oxford HSC Certificate">
-            <div class="certificate-info">
-              <h3>Oxford HSC </h3>
-              <h3>Diploma in Teaching Assistant</h3>
-              <p>Nov 2023</p>
-            </div>
-          </a>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/lululemon/rafBBMLTjispqak7Z_lululemon_CL9tmsC3egkrsy2nX_1693949653454_completion_certificate.pdf" target="_blank" class="certificate-card" style="background:#fbbad6;">
-            <img src="images/lululemon.png" alt="Lululemon Marketing Certificate">
-            <div class="certificate-info">
-              <h3>Lululemon <br> Omnichannel Marketing</h3>
-              <p>Sep 2023</p>
-            </div>
-          </a>
-          <a href="https://media.licdn.com/dms/image/v2/D562DAQElkSIJMCrrww/profile-treasury-document-cover-images_800/profile-treasury-document-cover-images_800/0/1737150168623?e=1761181200&v=beta&t=FALE_OoFX1ZML5En4yiKvl-OaDbdcCZxX4uPN0WfUro" target="_blank" class="certificate-card" style="background:#a3d9ef;">
-            <img src="images/osg.png" alt="OSG AODA Certificate">
-            <div class="certificate-info">
-              <h3>OSG <br> AODA</h3>
-              <p>Aug 2023</p>
-            </div>
-          </a>
-          <a href="https://www.futurelearn.com/certificates/15fcjvn" target="_blank" class="certificate-card" style="background:#acbcd8;;">
-            <img src="images/accenture-ux.png" alt="Accenture UX Certificate">
-            <div class="certificate-info">
-              <h3>Accenture <br> User Experience</h3>
-              <p>Jan 2023</p>
-            </div>
-          </a>
-          <a href="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/mastercard/vcKAB5yYAgvemepGQ_Mastercard_CL9tmsC3egkrsy2nX_1651203599678_completion_certificate.pdf" target="_blank" class="certificate-card" style="background:#f999a5;">
-            <img src="images/mastercard.png" alt="Mastercard Cybersecurity Certificate">
-            <div class="certificate-info">
-              <h3>Mastercard <br>Cybersecurity Virtual Experience Program</h3>
-              <p>Apr 2022</p>
-            </div>
-          </a>
-          <a href="https://skillshop.exceedlms.com/student/award/LMcmZLJinjY3GpiScjXJsKKW" target="_blank" class="certificate-card" style="background:#c4f4c6;">
-            <img src="images/google.png" alt="Google Digital Marketing Certificate">
-            <div class="certificate-info">
-              <h3>Google <br> Digital Marketing</h3>
-              <p>May 2021</p>
-            </div>
-          </a>
-        </div>
-      </section>
-      
-
-<!-- <section id="blogs" class="bookshelf-section">
-  <h2 class="bookshelf-title">📖 BOOKS & BLOGS</h2>
-
-  <div class="bookshelf">
-    <div class="books">
-      <div class="book" style="--bg-image: url('https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1581128232l/50214741.jpg');"></div>
-      <div class="book" style="--bg-image: url('https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1544204706l/42505366.jpg');"></div>
-      <div class="book" style="--bg-image: url('https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1541621322l/42201395.jpg');"></div>
-      <div class="book" style="--bg-image: url('https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1548518877l/43263520._SY475_.jpg');"></div>
     </div>
   </div>
-</section> -->
-    
-    <section id="contact" class="lets-talk">
-      <div class="container">
-        <h2>🤍 LET'S TALK</h2>
-        <p>Here is my Resume (PDF) and multiple ways you can connect with me. <br>
-          I’d love to hear from you! Whether it’s a project, collaboration, or just a chat. </p>
-        
-        <div class="contact-grid">
-            <div class="contact-column left-column">
-                <!-- <h3>RESUME</h3> -->
-                
-                <!-- <a href="YOUR_RESUME_LINK_HERE" target="_blank" class="resume-link"> <i class="fa-solid fa-download"></i> Resume (PDF)</a> -->
-                
-                <a href="https://drive.google.com/file/d/1KgxcA6y5-iD-6y-oriX781Ad5D3EUWVd/view?usp=sharing" target="_blank" class="hyperlinked-photo-link">
-                    <img src="images/resume.png" alt="Resume" class="contact-photo">
-                </a>
-            </div>
-    
-            <div class="contact-column right-column">
-                <h3>SOCIALS & CONTACT</h3>
-                <div class="contact-list">
-                    <div class="contact-item">
-                        <i class="fas fa-envelope"></i>
-                        <a href="mailto:arshiasandhu07@gmail.com" target="_blank">arshiasandhu07@gmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fas fa-phone"></i>
-                        <a href="tel:+15197601087" target="_blank">+1 (519) 760-1087</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-linkedin"></i>
-                        <a href="https://www.linkedin.com/in/arshiasandhu/" target="_blank">linkedin.com/in/arshiasandhu</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-github"></i>
-                        <a href="https://github.com/arshiaaaa" target="_blank">github.com/arshiaaaa</a>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fab fa-behance"></i>
-                        <a href="https://www.behance.net/arshiasandhu" target="_blank">behance.net/arshiasandhu</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    <div class="calendly-inline-widget" data-url="https://calendly.com/arshiasandhu/30min?hide_gdpr_banner=1&background_color=121212&text_color=ffffff&primary_color=fab3db"></div>
-    <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-    
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#journey">Journey</a>
+    <a href="#certs">Certs</a>
+    <a href="#blog">Writing</a>
+    <a href="#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-photo">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/arshia.jpg" aria-label="Arshia Sandhu" disablepictureinpicture>
+      <source src="images/hero-loop.webm" type="video/webm">
+      <source src="images/hero-loop.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="hero-eyebrow">Hey There! I Am Arshia Sandhu</p>
+  <h1 class="hero-headline"><span class="hh-key">I <mark class="hh-mark">DESIGN + DEVELOP</mark></span> <span class="hh-rest">products that make complex things feel effortless. <span class="hh-spark" aria-hidden="true">✨</span></span></h1>
+  <p class="hero-role">Grounded in user research, built with clean code, shaped by strategic thinking, with the user always in mind.</p>
+  <ul class="hero-pills" aria-label="Quick facts">
+    <li class="hero-pill hp-purple" style="--r:-3deg;--i:0"><span class="pop pop-ca" aria-hidden="true"><svg viewBox="0 0 64 74" width="46" height="53" focusable="false"><defs><radialGradient id="tg1" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f3e6ff"/><stop offset="1" stop-color="#d3b5f3"/></radialGradient><linearGradient id="tg2" x1="0" x2="1"><stop offset="0" stop-color="#8fd073"/><stop offset="1" stop-color="#4f8f3c"/></linearGradient></defs><path d="M32 74C31 62 33 52 32 40" stroke="url(#tg2)" stroke-width="4.5" stroke-linecap="round" fill="none"/><g stroke="#3f7a2e" stroke-width="1.2" fill="url(#tg2)"><path d="M32 30C27 22 27 10 32 4C37 10 37 22 32 30Z" transform="rotate(60 32 30) scale(1)"/><path d="M32 30C27 22 27 10 32 4C37 10 37 22 32 30Z" transform="rotate(180 32 30)"/><path d="M32 30C27 22 27 10 32 4C37 10 37 22 32 30Z" transform="rotate(300 32 30)"/></g><g stroke="#a67bd6" stroke-width="1.4" fill="url(#tg1)"><path d="M32 1C45 9 45 24 32 31C19 24 19 9 32 1Z"/><path d="M32 1C45 9 45 24 32 31C19 24 19 9 32 1Z" transform="rotate(120 32 30)"/><path d="M32 1C45 9 45 24 32 31C19 24 19 9 32 1Z" transform="rotate(240 32 30)"/></g><g stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none" opacity=".9"><path d="M26 10C25 16 26 22 29 26"/><path d="M26 10C25 16 26 22 29 26" transform="rotate(120 32 30)"/><path d="M26 10C25 16 26 22 29 26" transform="rotate(240 32 30)"/></g><g stroke="#e3b4ec" stroke-width="1" fill="none"><path d="M32 8V25"/><path d="M32 8V25" transform="rotate(120 32 30)"/><path d="M32 8V25" transform="rotate(240 32 30)"/></g><circle cx="32" cy="30" r="4.6" fill="#f6c945" stroke="#c98d12" stroke-width="1.2"/><circle cx="30.6" cy="28.6" r="1.4" fill="#fff" opacity=".8"/></svg></span><span><span aria-hidden="true">🇨🇦</span> Ontario-based</span></li>
+    <li class="hero-pill hp-cyan" style="--r:2deg;--i:1"><span class="pop pop-coin" aria-hidden="true"><span class="coin"><i class="cl" style="--z:-3px"></i><i class="cl" style="--z:-2px"></i><i class="cl" style="--z:-1px"></i><i class="cl" style="--z:0px"></i><i class="cl" style="--z:1px"></i><i class="cl" style="--z:2px"></i><span class="cf cf-f"><svg viewBox="0 0 40 40" width="26" height="26" focusable="false"><path d="M20 4C26 12 33 22 29 33L20 38L11 33C7 22 14 12 20 4Z" fill="#1f5675" stroke="#12384f" stroke-width="1.2"/><path d="M19 8C15 15 12 22 13 30" stroke="rgba(255,255,255,.55)" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M20 22V37" stroke="#cdeefa" stroke-width="1.6"/><circle cx="20" cy="22" r="2.6" fill="#cdeefa"/></svg></span><span class="cf cf-b"><b>&lt;/&gt;</b></span></span></span><span><span aria-hidden="true">🖌️</span> Designer + Developer</span></li>
+    <li class="hero-pill hp-yellow" style="--r:-2deg;--i:2"><span class="pop pop-tas" aria-hidden="true"><svg viewBox="0 0 66 58" width="60" height="53" focusable="false"><defs><linearGradient id="mb1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a553a"/><stop offset=".55" stop-color="#2a281c"/><stop offset="1" stop-color="#15140e"/></linearGradient><linearGradient id="ag1" x1="0" x2="1"><stop offset="0" stop-color="#fff0a8"/><stop offset=".5" stop-color="#f4c542"/><stop offset="1" stop-color="#c98d12"/></linearGradient></defs><path d="M17 26V36C17 43 49 43 49 36V26Z" fill="#23221a" stroke="#e6d96e" stroke-width="1.2"/><path d="M33 12L63 25L33 38L3 25Z" fill="#0f0e0a" stroke="#e6d96e" stroke-width="1" stroke-opacity=".6" stroke-linejoin="round" transform="translate(0 5)"/><path d="M33 7L63 20L33 33L3 20Z" fill="url(#mb1)" stroke="#fff3a0" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 20L33 9.500" stroke="#fff9a8" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M33 20L55 22" stroke="#d9a21b" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="33" cy="20" r="3.3" fill="url(#ag1)" stroke="#b8860b" stroke-width="1"/><g class="tas-sw"><path d="M55 22C57 27 57 31 56 35" stroke="#d9a21b" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="52.500" y="34" width="7" height="6" rx="2.500" fill="url(#ag1)" stroke="#b8860b" stroke-width="1"/><g stroke="url(#ag1)" stroke-width="2" stroke-linecap="round"><path d="M53.500 40L52.500 53"/><path d="M55 40L54.500 54"/><path d="M56 40V54.500"/><path d="M57 40L57.500 54"/><path d="M58.500 40L59.500 53"/></g></g></svg></span><span><span aria-hidden="true">🎓</span> CS - UoGuelph</span></li>
+    <li class="hero-pill hp-green" style="--r:3deg;--i:3"><span class="pop pop-xp" aria-hidden="true"><svg viewBox="0 0 64 44" width="54" height="37" focusable="false"><defs><linearGradient id="xg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6f5c4"/><stop offset="1" stop-color="#37c27c"/></linearGradient></defs><rect x="2" y="7" width="60" height="34" rx="11" fill="#1c8a57"/><rect x="2" y="2" width="60" height="34" rx="11" fill="url(#xg1)" stroke="#1c8a57" stroke-width="1.5"/><path d="M8 14C8 8 13 5 19 5H45C51 5 56 8 56 14C44 12 20 12 8 14Z" fill="#fff" opacity=".4"/><text x="32" y="28" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="19" fill="#fff" opacity=".6">XP+</text><text x="32" y="26.6" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-size="19" fill="#0f4a2d">XP+</text><path d="M57 2l1.2 3 3 1.2-3 1.2L57 10.400 55.800 7.400 52.800 6.200 55.800 5z" fill="#fff"/></svg></span><span><span aria-hidden="true">✅</span> 3+ Years Experience</span></li>
+  </ul>
+  <div class="hero-actions">
+    <a href="#work" class="btn-primary">View my work</a>
+    <a href="#contact" class="btn-secondary">Get in touch</a>
   </div>
 </section>
 
+<!-- MARQUEE -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="mk">Product Design</div><div class="mk">UX Research</div><div class="mk">Figma</div>
+    <div class="mk">Design Systems</div><div class="mk">Frontend Development</div>
+    <div class="mk">Accessibility · AODA</div><div class="mk">Usability Testing</div>
+    <div class="mk">Prototyping</div><div class="mk">A/B Testing</div>
+    <div class="mk">React</div><div class="mk">Next.js</div><div class="mk">TypeScript</div><div class="mk">JavaScript</div>
+    <div class="mk">HTML · CSS</div><div class="mk">Node.js</div><div class="mk">REST APIs</div><div class="mk">Firebase</div>
+    <div class="mk">GitHub</div><div class="mk">Full-Stack Development</div>
+    <div class="mk">CS · UoGuelph</div><div class="mk">Ontario · Canada</div>
+    <div class="mk">Product Design</div><div class="mk">UX Research</div><div class="mk">Figma</div>
+    <div class="mk">Design Systems</div><div class="mk">Frontend Development</div>
+    <div class="mk">Accessibility · AODA</div><div class="mk">Usability Testing</div>
+    <div class="mk">Prototyping</div><div class="mk">A/B Testing</div>
+    <div class="mk">React</div><div class="mk">Next.js</div><div class="mk">TypeScript</div><div class="mk">JavaScript</div>
+    <div class="mk">HTML · CSS</div><div class="mk">Node.js</div><div class="mk">REST APIs</div><div class="mk">Firebase</div>
+    <div class="mk">GitHub</div><div class="mk">Full-Stack Development</div>
+    <div class="mk">CS · UoGuelph</div><div class="mk">Ontario · Canada</div>
+  </div>
+</div>
 
-<footer class="main-footer">
-  <div class="container">
-    <!-- Left side: Logo + Social Icons -->
-    <div class="footer-left">
-      <div class="logo glow">
-        <a href="#">ARSHIA SANDHU</a>
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="sec-label rv">About</p>
+        <p class="about-pull rv">Design is how I make the complex <em>feel simple</em>.</p>
+        <div class="about-body rv">
+          <p>I have always cared deeply about good design because I saw how poorly-designed tools were failing real people. That taught me that great design isn't just decoration, it is the difference between a product that helps and one that frustrates.</p>
+          <p>With a CS degree from the University of Guelph, I bring technical fluency to the design process. My designs don't just look good, they ship well.</p>
+          <p>My superpower is sitting at the intersection of empathy, logic, and craft. I design for the user first, with the business always in view.</p>
+        </div>
       </div>
-      <div class="footer-socials">
-        <a href="mailto:arshiasandhu07@gmail.com" target="_blank"><i class="fas fa-envelope"></i></a>
-        <a href="tel:+15197601087" target="_blank"><i class="fas fa-phone"></i></a>
-        <a href="https://www.linkedin.com/in/arshiasandhu/" target="_blank"><i class="fab fa-linkedin"></i></a>
-        <a href="https://github.com/arshiaaaa" target="_blank"><i class="fab fa-github"></i></a>
-        <a href="https://www.behance.net/arshiasandhu" target="_blank"><i class="fab fa-behance"></i></a>
-      </div>
-    </div>
+      <div class="about-visual rv">
+        <!-- Shown without JavaScript; the desk replaces it when about.js runs -->
+        <div class="about-img about-static">
+          <img src="images/venn2.0.png" alt="Empathy, Logic, Craft">
+          <div class="about-img-ph" style="display:none">Venn diagram</div>
+        </div>
 
-    <!-- Right side: Navigation Links -->
-    <div class="footer-nav">
-      <a href="#">HOME</a>
-      <a href="#skills">SKILLS</a>
-      <a href="#experience">EXPERIENCE</a>
-      <a href="#certificates">CERTIFICATES</a>
-      <a href="#projects">PROJECTS</a>
-      <a href="#blogs">BLOG</a>
+        <!-- A desk you can poke at (see about.css / about.js). Each object opens a short note. -->
+        <div class="desk" role="group" aria-label="My desk. Each object opens a short note about me.">
+          <button type="button" class="ob ob-nb" aria-haspopup="dialog" aria-label="My name: a notebook"
+            data-kick="A name with a story" data-emoji="📓" data-color="#d4a9fe" data-title="My name"
+            data-text="Arshia means “one sitting on the throne of heaven” in Persian. It's a good reminder to think big and keep the details close.">
+            <span class="nb" aria-hidden="true">
+              <span class="nb-name">Arshia</span>
+              <span class="nb-rule"></span>
+              <svg class="nb-ico" viewBox="0 0 48 32" focusable="false"><path d="M24 31C9 21 2 14 2 8.5 2 4 5.4 1 9.4 1 13 1 16 3 24 10 32 3 35 1 38.6 1 42.6 1 46 4 46 8.5 46 14 39 21 24 31Z" fill="#c4208a"/></svg>
+            </span>
+            <span class="ob-tag" aria-hidden="true">My name</span>
+          </button>
+          <button type="button" class="ob ob-cert" aria-haspopup="dialog" aria-label="Guelph: my degree"
+            data-kick="Education" data-emoji="🎓" data-color="#fab3db" data-title="Guelph"
+            data-text="A Bachelor of Computing in Computer Science from the University of Guelph. It gives me technical fluency in the design process, so I understand how things get built and my designs don't just look good, they ship well.">
+            <span class="cert" aria-hidden="true">
+              <span class="c-top">University of Guelph</span>
+              <span class="c-deg">Bachelor of Computing</span>
+              <span class="c-line"></span>
+              <span class="c-sub">Computer Science</span>
+              <span class="c-seal">★</span>
+            </span>
+            <span class="ob-tag" aria-hidden="true">Guelph</span>
+          </button>
+          <button type="button" class="ob ob-plant" aria-haspopup="dialog" aria-label="Room to grow: my houseplant"
+            data-kick="Off the clock" data-emoji="🪴" data-color="#caf291" data-title="Room to grow"
+            data-text="Houseplants taught me patience. Good products, like good plants, need the right conditions, regular care, and time.">
+            <svg class="plant" viewBox="0 0 100 140" aria-hidden="true" focusable="false">
+              <g class="leaves">
+                <path d="M50 86C50 60 40 40 22 30C18 56 28 78 50 86Z" fill="#8ec6a6"/>
+                <path d="M50 86C50 56 62 34 82 24C88 52 74 76 50 86Z" fill="#caf291"/>
+                <path d="M50 86C46 50 48 26 50 6C64 28 66 60 50 86Z" fill="#a6dbb8"/>
+                <path d="M50 84C50 64 46 44 50 20M50 84C48 68 38 52 26 38M50 84C52 66 64 48 78 34" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+              <path d="M22 90h56l-6 44H28z" fill="#d9825b"/>
+              <rect x="17" y="80" width="66" height="14" rx="5" fill="#e89572"/>
+              <path d="M24 84q26 6 52 0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <span class="ob-tag" aria-hidden="true">Room to grow</span>
+          </button>
+          <button type="button" class="ob ob-bottle" aria-haspopup="dialog" aria-label="Like water: my water bottle"
+            data-kick="Why accessibility" data-emoji="💧" data-color="#b4ecff" data-title="Accessibility is like water"
+            data-text="Nobody should have to ask for it. I treat accessibility as a basic need, not a bonus feature: readable contrast, keyboard paths, clear words and honest labels are built in from the first sketch, so everyone can use what I make.">
+            <span class="bottle" aria-hidden="true">
+              <span class="bt-body"><i class="bt-label"><i class="bt-drop"></i></i></span>
+              <span class="bt-neck"></span><span class="bt-cap"></span>
+            </span>
+            <span class="ob-tag" aria-hidden="true">Like water</span>
+          </button>
+          <button type="button" class="ob ob-lap" aria-haspopup="dialog" aria-label="Code and craft: my laptop"
+            data-kick="Code &amp; craft" data-emoji="💻" data-color="#b4ecff" data-title="Code &amp; craft"
+            data-text="I design in Figma and build in React and TypeScript, so handoff is a conversation instead of a wall. Knowing both sides keeps my designs honest and my code tidy.">
+            <span class="lap-screen" aria-hidden="true">
+              <span class="code">
+                <i style="--w:46%;--k:#fab3db"></i><i style="--w:68%;--m:6%;--k:#b4ecff"></i><i style="--w:34%;--m:6%;--k:#fef9a8"></i>
+                <i style="--w:58%;--m:12%;--k:#caf291"></i><i style="--w:40%;--m:6%;--k:#d4a9fe"></i><i style="--w:22%;--k:#fab3db"></i>
+              </span>
+              <span class="pn pn1">ship it ✓</span>
+              <span class="pn pn2">a11y first</span>
+              <span class="pn pn3">less is more</span>
+            </span>
+            <span class="lap-base" aria-hidden="true"></span>
+            <span class="ob-tag" aria-hidden="true">Code &amp; craft</span>
+          </button>
+          <button type="button" class="ob ob-cup" aria-haspopup="dialog" aria-label="Superpower: my coffee cup"
+            data-kick="My superpower" data-emoji="☕" data-color="#fef9a8" data-title="Empathy, logic, craft"
+            data-text="I sit at the intersection of empathy, logic, and craft. I design for the user first, with the business always in view."
+            data-img="images/venn2.0.png" data-alt="Venn diagram of empathy, logic and craft">
+            <span class="cup" aria-hidden="true">
+              <span class="sau"></span><span class="spoon"></span>
+              <span class="mug"><span class="cof">♥</span></span>
+              <span class="hdl"></span>
+            </span>
+            <span class="ob-tag" aria-hidden="true">Superpower</span>
+          </button>
+          <button type="button" class="ob ob-bot" aria-haspopup="dialog" aria-label="AI co-pilot: my desk robot"
+            data-kick="My co-pilot" data-emoji="🤖" data-color="#b8f0e0" data-title="Working with AI"
+            data-text="I use AI as a co-pilot for research, drafts and code, then bring the judgment, empathy and taste myself. It clears the busywork so I can spend more time on the people using the product.">
+            <span class="bot" aria-hidden="true">
+              <span class="b-ant"></span>
+              <span class="b-head"><i class="b-eye"></i><i class="b-eye"></i><i class="b-mouth"></i></span>
+              <span class="b-body"><i class="b-led"></i></span>
+              <span class="b-arm l"></span><span class="b-arm r"></span>
+              <span class="b-foot l"></span><span class="b-foot r"></span>
+            </span>
+            <span class="ob-tag" aria-hidden="true">AI co-pilot</span>
+          </button>
+          <button type="button" class="ob ob-pencil" aria-haspopup="dialog" aria-label="Sketch first: my pencil"
+            data-kick="How I start" data-emoji="✏️" data-color="#ffae74" data-title="Sketch first"
+            data-text="Before I open Figma, I sketch. Lo-fi ideas are cheap to change, so the big decisions get made early and the high-fidelity work evolves from them.">
+            <span class="pencil" aria-hidden="true"></span>
+            <span class="ob-tag" aria-hidden="true">Sketch first</span>
+          </button>
+        </div>
+        <p class="desk-hint">Click an object on the desk to read a little more about me.</p>
+      </div>
     </div>
   </div>
+</section>
+
+<!-- WORK: polaroid wall (pure HTML/CSS, see work.css). -->
+<section class="section work" id="work">
+  <div class="section-wide">
+    <p class="sec-label rv">Selected Work</p>
+    <h2 class="sec-headline rv">Projects that show how I think.</h2>
+    <ul class="wall" aria-label="Selected projects">
+      <li class="rv pc-bp" data-role="" data-time="" data-result="">
+        <a class="pola" href="projects/balancedpaws.html" aria-labelledby="w1-t" aria-describedby="w1-d">
+          <span class="pola-tape" aria-hidden="true"></span>
+          <div class="pola-photo">
+            <img src="images/Balanced Paws - Banner.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="pola-ph" style="display:none" aria-hidden="true">Balanced Paws</div>
+          </div>
+          <div class="pola-cap">
+            <div class="pola-tags"><span class="pola-tag">UX Design</span><span class="pola-tag">Healthcare</span></div>
+            <h3 class="pola-title" id="w1-t">Balanced Paws</h3>
+            <p class="pola-desc" id="w1-d">A complex vet tool reimagined as an open, AODA-compliant web app for everyday pet owners.</p>
+            <span class="pola-cta" aria-hidden="true">View project</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="rv pc-kr" data-role="" data-time="" data-result="">
+        <a class="pola" href="projects/krysper.html" aria-labelledby="w2-t" aria-describedby="w2-d">
+          <span class="pola-tape" aria-hidden="true"></span>
+          <div class="pola-photo">
+            <img src="images/Krysper - Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="pola-ph" style="display:none" aria-hidden="true">Krysper</div>
+          </div>
+          <div class="pola-cap">
+            <div class="pola-tags"><span class="pola-tag">UX Design</span><span class="pola-tag">FinTech</span></div>
+            <h3 class="pola-title" id="w2-t">Krysper</h3>
+            <p class="pola-desc" id="w2-d">Crypto remittance for Ethereum, making decentralised finance approachable for everyday users.</p>
+            <span class="pola-cta" aria-hidden="true">View project</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="rv pc-pe" data-role="Brand + UI/UX design, front-end build" data-time="" data-result="">
+        <a class="pola" href="projects/pendoraaz.html" aria-labelledby="w3-t" aria-describedby="w3-d">
+          <span class="pola-tape" aria-hidden="true"></span>
+          <div class="pola-photo">
+            <img src="images/Pendoraaz - Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="pola-ph" style="display:none" aria-hidden="true">Pendoraaz</div>
+          </div>
+          <div class="pola-cap">
+            <div class="pola-tags"><span class="pola-tag">UI/UX</span><span class="pola-tag">E-commerce</span></div>
+            <h3 class="pola-title" id="w3-t">Pendoraaz</h3>
+            <p class="pola-desc" id="w3-d">Jewelry brand identity and a fully responsive storefront, designed and built end-to-end.</p>
+            <span class="pola-cta" aria-hidden="true">View project</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="rv pc-so" data-role="Co-op at DBM Systems" data-time="May to Dec 2022" data-result="">
+        <a class="pola" href="projects/dbmlms.html" aria-labelledby="w4-t" aria-describedby="w4-d">
+          <span class="pola-tape" aria-hidden="true"></span>
+          <div class="pola-photo">
+            <img src="images/S&OP Academy- Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="pola-ph" style="display:none" aria-hidden="true">S&amp;OP Academy</div>
+          </div>
+          <div class="pola-cap">
+            <div class="pola-tags"><span class="pola-tag">Product Design</span><span class="pola-tag">Enterprise</span></div>
+            <h3 class="pola-title" id="w4-t">S&amp;OP Academy</h3>
+            <p class="pola-desc" id="w4-d">Enterprise learning portals and onboarding tools for S&amp;OP clients at DBM Systems.</p>
+            <span class="pola-cta" aria-hidden="true">View project</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="rv pc-ly" data-role="Founder: research, design, development, go-to-market" data-time="" data-result="">
+        <a class="pola" href="projects/lynshia.html" aria-labelledby="w5-t" aria-describedby="w5-d">
+          <span class="pola-tape" aria-hidden="true"></span>
+          <div class="pola-photo">
+            <img src="images/Lynshia- Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="pola-ph" style="display:none" aria-hidden="true">Lynshia</div>
+          </div>
+          <div class="pola-cap">
+            <div class="pola-tags"><span class="pola-tag">Product Design</span><span class="pola-tag">Women's Health</span></div>
+            <h3 class="pola-title" id="w5-t">Lynshia</h3>
+            <p class="pola-desc" id="w5-d">A women's health startup built from zero, research, design, development, and go-to-market, end-to-end.</p>
+            <span class="pola-cta" aria-hidden="true">View project</span>
+          </div>
+        </a>
+      </li>
+
+      <li class="rv pc-qs" data-role="Website design + development" data-time="" data-result="">
+        <a class="pola" href="projects/quantumsoul.html" aria-labelledby="w6-t" aria-describedby="w6-d">
+          <span class="pola-tape" aria-hidden="true"></span>
+          <div class="pola-photo">
+            <img src="images/Quantum Soul Healing- Project Cover.jpg" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="pola-ph" style="display:none" aria-hidden="true">Quantum Soul Healing</div>
+          </div>
+          <div class="pola-cap">
+            <div class="pola-tags"><span class="pola-tag">Website Development</span><span class="pola-tag">Wellness</span></div>
+            <h3 class="pola-title" id="w6-t">Quantum Soul Healing</h3>
+            <p class="pola-desc" id="w6-d">A calming, trust-forward digital experience for a holistic wellness and energy healing practice.</p>
+            <span class="pola-cta" aria-hidden="true">View project</span>
+          </div>
+        </a>
+      </li>
+      <li class="rv pc-sp" data-role="UX Designer + Web Designer / Builder" data-time="Oct – Nov 2026" data-result="">
+        <a class="pola" href="projects/speedyeyecare.html" aria-labelledby="w7-t" aria-describedby="w7-d">
+          <span class="pola-tape" aria-hidden="true"></span>
+          <div class="pola-photo">
+            <img src="images/Speedy Eye Care- Project Cover.jpg" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="pola-ph" style="display:none" aria-hidden="true">Speedy Eye Care</div>
+          </div>
+          <div class="pola-cap">
+            <div class="pola-tags"><span class="pola-tag">Website Development</span><span class="pola-tag">Healthcare</span></div>
+            <h3 class="pola-title" id="w7-t">Speedy Eye Care</h3>
+            <p class="pola-desc" id="w7-d">A five-page website for a Scarborough optometry practice, built from scratch with its own visual design system.</p>
+            <span class="pola-cta" aria-hidden="true">View project</span>
+          </div>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROCESS: horizontal zooming timeline -->
+<section class="process" id="process">
+  <div class="process-inner">
+    <div class="process-intro-row">
+      <div>
+        <p class="sec-label rv">Process</p>
+        <h2 class="sec-headline rv">My end-to-end engineering approach.</h2>
+        <p class="pr-hint rv">Five steps, from the first question to launch and beyond.</p>
+      </div>
+    </div>
+
+    <!-- Five steps on a curvy road (process.css + process.js). Without JS they are five plain cards. -->
+    <ol class="steps rv" id="steps">
+        <li class="step" style="--c:#ffae74;--t:#fee4d2">
+          <div class="sn">
+            <p class="sn-label"><span class="sn-num" aria-hidden="true">1</span><span><span aria-hidden="true">👁️</span> Understand</span></p>
+            <h3 class="sn-title">Understand the problem</h3>
+            <p class="sn-desc">Identify user needs, business requirements, pain points and workflows.</p>
+            <ul class="tools" aria-label="Understand the problem tools"><li>User Interviews</li><li>Requirements</li><li>Workflow Mapping</li><li>JTBD Framework</li><li>Confluence</li></ul>
+          </div>
+        </li>
+        <li class="step" style="--c:#b4ecff;--t:#ddf2fa">
+          <div class="sn">
+            <p class="sn-label"><span class="sn-num" aria-hidden="true">2</span><span><span aria-hidden="true">✏️</span> Ideate &amp; design</span></p>
+            <h3 class="sn-title">Ideate and design</h3>
+            <p class="sn-desc">Explore possible solutions, application structure, user flows and technical approaches.</p>
+            <ul class="tools" aria-label="Ideate and design tools"><li>Figma</li><li>User Flows</li><li>Design Systems</li><li>Architecture Sketches</li><li>Miro</li></ul>
+          </div>
+        </li>
+        <li class="step" style="--c:#caf291;--t:#eeffd6">
+          <div class="sn">
+            <p class="sn-label"><span class="sn-num" aria-hidden="true">3</span><span><span aria-hidden="true">💻</span> Develop</span></p>
+            <h3 class="sn-title">Develop</h3>
+            <p class="sn-desc">Build frontend functionality, backend services, APIs and database integrations.</p>
+            <ul class="tools" aria-label="Develop tools"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Node.js</li><li>REST APIs</li><li>Firebase</li></ul>
+          </div>
+        </li>
+        <li class="step" style="--c:#fef9a8;--t:#fffdd5">
+          <div class="sn">
+            <p class="sn-label"><span class="sn-num" aria-hidden="true">4</span><span><span aria-hidden="true">🔬</span> Test &amp; validate</span></p>
+            <h3 class="sn-title">Test and validate</h3>
+            <p class="sn-desc">Debug, test edge cases, verify requirements and evaluate application quality.</p>
+            <ul class="tools" aria-label="Test and validate tools"><li>Debugging</li><li>Edge-Case Testing</li><li>Usability Testing</li><li>WCAG/AODA Audits</li><li>Maze</li></ul>
+          </div>
+        </li>
+        <li class="step" style="--c:#d4a9fe;--t:#f1e4ff">
+          <div class="sn">
+            <p class="sn-label"><span class="sn-num" aria-hidden="true">5</span><span><span aria-hidden="true">🚀</span> Ship &amp; improve</span></p>
+            <h3 class="sn-title">Ship and improve</h3>
+            <p class="sn-desc">Release features, evaluate outcomes and refine based on feedback and usage.</p>
+            <ul class="tools" aria-label="Ship and improve tools"><li>GitHub</li><li>Netlify</li><li>Google Analytics</li><li>A/B Testing</li><li>Hotjar</li><li>Jira</li></ul>
+          </div>
+        </li>
+    </ol>
+  </div>
+</section>
+
+<!-- JOURNEY: a plant that grows as you scroll. Cards are a plain ordered list; the plant is decoration -->
+<section class="section journey" id="journey">
+  <div class="section-inner">
+    <p class="sec-label rv">Journey</p>
+    <h2 class="sec-headline rv">Where I've grown.</h2>
+    <p class="sec-sub rv">Newest on top, with where it all began at the roots.</p>
+    <div class="gp" id="gp">
+      <div class="gp-plant" aria-hidden="true"><svg id="gpSvg" focusable="false"></svg></div>
+      <ol class="gp-list" id="gpList" aria-label="Career timeline, newest first">
+      <li class="gp-card" style="--c:#fef9a8;--d:#e6d96e">
+        <p class="gp-lab"><span class="gp-yr">2026</span> Building now</p>
+        <h3 class="gp-role">Software Engineer</h3>
+        <p class="gp-co">J.K. Exim<span aria-hidden="true"> · </span><span class="gp-when">Jan 2026 to now</span></p>
+        <p class="gp-desc">Building and shipping front-end features for an international business.</p>
+      </li>
+      <li class="gp-card" style="--c:#b4ecff;--d:#7fcbe3">
+        <p class="gp-lab"><span class="gp-yr">2024</span> Sharpening my eye</p>
+        <h3 class="gp-role">AI Trainer (Frontend Focus)</h3>
+        <p class="gp-co">Outlier AI<span aria-hidden="true"> · </span><span class="gp-when">Oct 2024 to now</span></p>
+        <p class="gp-desc">Judging AI-made interfaces, which sharpened my eye for hierarchy and usability.</p>
+      </li>
+      <li class="gp-card" style="--c:#ffc9a8;--d:#eba37a">
+        <p class="gp-lab"><span class="gp-yr">2023</span> Finding my voice</p>
+        <h3 class="gp-role">On-Campus Marketing Representative</h3>
+        <p class="gp-co">Wizeprep<span aria-hidden="true"> · </span><span class="gp-when">Sep 2023 to Apr 2024</span></p>
+        <p class="gp-desc">Grew brand reach by 125% with social content and led five campus reps.</p>
+      </li>
+      <li class="gp-card" style="--c:#a5ece6;--d:#55c9c0">
+        <p class="gp-lab"><span class="gp-yr">2022</span> Learning the craft</p>
+        <h3 class="gp-role">Technology and Marketing Creative Assistant</h3>
+        <p class="gp-co">DBM Systems<span aria-hidden="true"> · </span><span class="gp-when">May to Dec 2022</span></p>
+        <p class="gp-desc">Redesigned enterprise app screens and workflows to cut user friction.</p>
+      </li>
+      <li class="gp-card" style="--c:#d4a9fe;--d:#b17ff0">
+        <p class="gp-lab"><span class="gp-yr">2021</span> Where it began</p>
+        <h3 class="gp-role">Co-founder, Product Designer &amp; Developer</h3>
+        <p class="gp-co">Lynshia<span aria-hidden="true"> · </span><span class="gp-when">Feb to Dec 2021</span></p>
+        <p class="gp-desc">Took a product from first idea to launch, covering design and full-stack code.</p>
+      </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<!-- CERTIFICATES -->
+<section class="section certs" id="certs">
+  <div class="section-inner">
+    <p class="sec-label rv">Credentials</p>
+    <h2 class="sec-headline rv">Certifications.</h2>
+    <p class="sec-sub rv">Ongoing learning across design, technology, and business. Open any frame to see what it covered.</p>
+
+    <!-- Framed certificates (see certs.css), all fourteen, newest first. -->
+    <ul class="gallery rv" aria-label="Certifications, newest first">
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#b9d1a2;--mat:#f1f6ec;--on:#1f1f1f" data-img="images/claude-101.png" data-issuer="Anthropic" data-name="AI Fluency: Framework &amp; Foundations" data-date="Nov 2026" data-link="https://academy.claude.com/verify/fa0ea2911ea8f00f1b75921ce893c27d" data-h1="Learned Anthropic&#x27;s 4D framework for working with AI: Delegation, Description, Discernment and Diligence" data-h2="Practised deciding what to hand to AI and describing tasks so the output is useful" data-h3="Built habits for evaluating AI output critically and using AI ethically and transparently">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/claude-101.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🧭</span></span></span>
+            <span class="plaque"><span class="pl-date">Nov 2026</span><span class="pl-name">AI Fluency: Framework &amp; Foundations</span><span class="pl-issuer">Anthropic</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#e6d5b0;--mat:#faf6ec;--on:#1f1f1f" data-img="images/ai-fluency.png" data-issuer="Anthropic" data-name="Claude 101" data-date="Jun 2026" data-link="https://academy.claude.com/verify/dbaf2d8d6ade8e5cf886e8d12dab8e50" data-h1="Learned the fundamentals of prompting Claude clearly to get useful, accurate results" data-h2="Explored everyday ways to work with Claude, from writing and research to analysis" data-h3="Practised using AI responsibly, including checking outputs before relying on them">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/ai-fluency.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>✨</span></span></span>
+            <span class="plaque"><span class="pl-date">Jun 2026</span><span class="pl-name">Claude 101</span><span class="pl-issuer">Anthropic</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#a1b5f7;--mat:#e8ecfd;--on:#1f1f1f" data-img="images/ea.png" data-issuer="Electronic Arts" data-name="Product Management Job Simulation" data-date="Apr 2026" data-link="https://drive.google.com/file/d/19VV48JyslIKMPciNnhM3Bh_V5ekMSW_Q/view?usp=sharing" data-h1="Selected appropriate KPIs for measuring and assessing strategic business problems for a mobile RPG game" data-h2="Demonstrated in-depth knowledge of key performance indicators within the video game industry" data-h3="Broke down feature tasks for creating a data-driven video game roadmap and presentation">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/ea.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎮</span></span></span>
+            <span class="plaque"><span class="pl-date">Apr 2026</span><span class="pl-name">Product Management Simulation</span><span class="pl-issuer">Electronic Arts</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#a9cabc;--mat:#e8f0eb;--on:#1f1f1f" data-img="images/bcg.png" data-issuer="Boston Consulting Group" data-name="Strategic &amp; Experience Design" data-date="Feb 2026" data-link="https://drive.google.com/file/d/1YYRTKRP_6QWtX74v9cdNXuXbgMeunSg9/view?usp=sharing" data-h1="Researched and designed a new banking product concept for a hypothetical enterprise client" data-h2="Built research plans and primary research tools to synthesize target customer attitudes and needs" data-h3="Created comprehensive customer personas and concept charts to inform new product directions">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/bcg.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>💼</span></span></span>
+            <span class="plaque"><span class="pl-date">Feb 2026</span><span class="pl-name">Strategic &amp; Experience Design</span><span class="pl-issuer">BCG</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#b8efd5;--mat:#eefbf5;--on:#1f1f1f" data-img="images/skillshare.png" data-issuer="Skillshare" data-name="Figma UI UX Design Advanced" data-date="Feb 2026" data-link="https://drive.google.com/file/d/1kNEoRxMrR1zj8nj1PXZoVvWY1VAjI12r/view?usp=sharing" data-h1="Mastered advanced Figma workflows including auto-layout 5.0, variables, and component properties" data-h2="Constructed scalable, tokenized design systems for complex responsive web platforms" data-h3="Built high-fidelity interactive prototypes with advanced micro-interactions and dynamic states">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/skillshare.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎨</span></span></span>
+            <span class="plaque"><span class="pl-date">Feb 2026</span><span class="pl-name">Figma UI/UX Design Advanced</span><span class="pl-issuer">Skillshare</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#fcdf99;--mat:#fff3d8;--on:#1f1f1f" data-img="images/businessanalysis.png" data-issuer="SimpliLearn" data-name="Business Analysis Basics" data-date="Oct 2025" data-link="https://certificates.simplicdn.net/share/9187192_95240341760649637607.pdf" data-h1="Mastered core BA techniques including requirements gathering and stakeholder mapping" data-h2="Developed skills in process modelling and gap analysis for digital products" data-h3="Bridges product design decisions with measurable business objectives">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/businessanalysis.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>📊</span></span></span>
+            <span class="plaque"><span class="pl-date">Oct 2025</span><span class="pl-name">Business Analysis Basics</span><span class="pl-issuer">SimpliLearn</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#fcd495;--mat:#fff5e6;--on:#1f1f1f" data-img="images/aws.png" data-issuer="Amazon Web Services" data-name="Solutions Architecture Job Simulation" data-date="Aug 2025" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/pmnMSL4QiQ9JCgE3W/kkE9HyeNcw6rwCRGw_pmnMSL4QiQ9JCgE3W_CL9tmsC3egkrsy2nX_1754638034806_completion_certificate.pdf" data-h1="Designed scalable cloud architecture solutions using AWS core services" data-h2="Proposed infrastructure for a real client scenario with cost and reliability trade-offs" data-h3="Strengthened technical vocabulary to better collaborate with engineering teams">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/aws.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>☁️</span></span></span>
+            <span class="plaque"><span class="pl-date">Aug 2025</span><span class="pl-name">Solutions Architecture Simulation</span><span class="pl-issuer">AWS</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#d89dff;--mat:#f6e8ff;--on:#1f1f1f" data-img="images/accenture-pd.png" data-issuer="Accenture North America" data-name="Product Design Job Simulation" data-date="May 2024" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/NqLZqrXRDvfkqHRKG_Accenture%20North%20America_CL9tmsC3egkrsy2nX_1715906330106_completion_certificate.pdf" data-h1="Completed a real-world product design job simulation mirroring Accenture&#x27;s UX workflow" data-h2="Delivered user research synthesis, wireframes, and a prototype for a client brief" data-h3="Developed fluency in enterprise-scale design thinking and stakeholder communication">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/accenture-pd.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎓</span></span></span>
+            <span class="plaque"><span class="pl-date">May 2024</span><span class="pl-name">Product Design Job Simulation</span><span class="pl-issuer">Accenture</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#ffe494;--mat:#fff7df;--on:#1f1f1f" data-img="images/careai.png" data-issuer="Care-AI · University of Guelph" data-name="Artificial Intelligence" data-date="Jan 2024" data-link="https://drive.google.com/file/d/1DnxfkNnK-5CrEdAEpyI8pOIV9MzkL3yb/view?usp=share_link" data-h1="Explored AI fundamentals including machine learning, ethics, and responsible deployment" data-h2="Applied AI lens to healthcare technology use cases in a clinical context" data-h3="Informs my approach to designing AI-adjacent products with user trust at the centre">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/careai.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🤖</span></span></span>
+            <span class="plaque"><span class="pl-date">Jan 2024</span><span class="pl-name">Artificial Intelligence</span><span class="pl-issuer">Care-AI · UoGuelph</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#e89aa8;--mat:#fae7e9;--on:#1f1f1f" data-img="images/lululemon.png" data-issuer="Lululemon" data-name="Omnichannel Marketing" data-date="Sep 2023" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/lululemon/rafBBMLTjispqak7Z_lululemon_CL9tmsC3egkrsy2nX_1693949653454_completion_certificate.pdf" data-h1="Learned omnichannel strategy bridging physical retail and digital customer journeys" data-h2="Applied content and growth marketing principles to brand cohesion" data-h3="Deepened understanding of user touchpoints across the full customer lifecycle">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/lululemon.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🏃</span></span></span>
+            <span class="plaque"><span class="pl-date">Sep 2023</span><span class="pl-name">Omnichannel Marketing</span><span class="pl-issuer">Lululemon</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#a9d4ee;--mat:#ebf5fb;--on:#1f1f1f" data-img="images/osg.png" data-issuer="OSG" data-name="AODA Accessibility Compliance" data-date="Aug 2023" data-link="https://drive.google.com/file/d/1EbtOJkby3uOwxAKqkYUtpp0F4XzQek3Z/view?usp=sharing" data-h1="Trained on Ontario&#x27;s AODA standards and WCAG 2.1 accessibility guidelines" data-h2="Applied compliance knowledge directly to enterprise redesign projects" data-h3="Equipped to audit and remediate digital products for inclusive access">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/osg.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>📋</span></span></span>
+            <span class="plaque"><span class="pl-date">Aug 2023</span><span class="pl-name">AODA Accessibility Compliance</span><span class="pl-issuer">OSG</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#eda0d5;--mat:#fbeaf5;--on:#1f1f1f" data-img="images/accenture-ux.png" data-issuer="Accenture / FutureLearn" data-name="User Experience Design" data-date="Jan 2023" data-link="https://drive.google.com/file/d/18zx8vWIwUSemDPymOJRb09psc1Ifa6qW/view?usp=sharing" data-h1="Completed structured UX coursework covering accessibility, usability, and inclusive design" data-h2="Applied design thinking methodology through hands-on user research exercises" data-h3="Earned credential through FutureLearn in partnership with Accenture">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/accenture-ux.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎓</span></span></span>
+            <span class="plaque"><span class="pl-date">Jan 2023</span><span class="pl-name">User Experience Design</span><span class="pl-issuer">Accenture</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#f794a0;--mat:#fde6e8;--on:#1f1f1f" data-img="images/mastercard.png" data-issuer="Mastercard" data-name="Cybersecurity Virtual Experience" data-date="Apr 2022" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/mastercard/vcKAB5yYAgvemepGQ_Mastercard_CL9tmsC3egkrsy2nX_1651203599678_completion_certificate.pdf" data-h1="Completed Mastercard&#x27;s cybersecurity analyst simulation via Forage" data-h2="Identified phishing threats and designed security awareness training material" data-h3="Built foundational security literacy applicable to product and data design decisions">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/mastercard.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>💳</span></span></span>
+            <span class="plaque"><span class="pl-date">Apr 2022</span><span class="pl-name">Cybersecurity Virtual Experience</span><span class="pl-issuer">Mastercard</span></span></span>
+          </button>
+        </li>
+        <li class="wall-item">
+          <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#b9dabb;--mat:#eef6ef;--on:#1f1f1f" data-img="images/google.png" data-issuer="Google" data-name="Digital Marketing" data-date="May 2021" data-link="https://skillshop.exceedlms.com/student/award/LMcmZLJinjY3GpiScjXJsKKW" data-h1="Completed Google&#x27;s Digital Marketing certification covering SEO, SEM, and analytics" data-h2="Built campaigns and interpreted data to optimise conversion funnels" data-h3="Directly supports growth-oriented design decisions and metric-driven UX strategy">
+            <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/google.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🔍</span></span></span>
+            <span class="plaque"><span class="pl-date">May 2021</span><span class="pl-name">Digital Marketing</span><span class="pl-issuer">Google</span></span></span>
+          </button>
+        </li>
+    </ul>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="section blog" id="blog">
+  <div class="section-inner">
+    <p class="sec-label rv">Writing</p>
+    <h2 class="sec-headline rv">From the shelf.</h2>
+    <p class="sec-sub rv">Thoughts on design, craft, and building things that matter. Six short reads. Pick a book, open it up.</p>
+  </div>
+  <div class="books-wrap">
+    <div class="bookshelf rv">
+      <div class="books-row">
+
+        <!-- 1. Designing for Accessibility Without Sacrificing Beauty -->
+        <div class="book">
+          <a class="book-cover" href="blog/accessibility.html" aria-label="Read: Designing for Accessibility Without Sacrificing Beauty" style="background: linear-gradient(135deg, #e8f0fd, #c2d6f5)">
+            <span class="book-tag" style="background: #8aaee8">UX</span>
+            <span class="book-title">Designing for Accessibility Without Sacrificing Beauty</span>
+            <span class="book-author">Arshia Sandhu</span>
+          </a>
+          <div class="book-tooltip">
+            <div class="bt-category">Accessibility</div>
+            <div class="bt-title">Designing for Accessibility Without Sacrificing Beauty</div>
+            <div class="bt-desc">AODA, WCAG, and the craft of building inclusive products that don't look like they were designed by a compliance team.</div>
+            <a href="blog/accessibility.html" class="bt-cta">Read article →</a>
+          </div>
+        </div>
+
+        <!-- 2. The Underrated Power of Contextual Inquiry -->
+        <div class="book">
+          <a class="book-cover" href="blog/contextual-inquiry.html" aria-label="Read: The Underrated Power of Contextual Inquiry" style="background: linear-gradient(135deg, #f3e8fd, #d8c2f5)">
+            <span class="book-tag" style="background: #b58ae8">Research</span>
+            <span class="book-title">The Underrated Power of Contextual Inquiry</span>
+            <span class="book-author">Arshia Sandhu</span>
+          </a>
+          <div class="book-tooltip">
+            <div class="bt-category">UX Research</div>
+            <div class="bt-title">The Underrated Power of Contextual Inquiry</div>
+            <div class="bt-desc">Why watching users in their natural environment beats any focus group, every time.</div>
+            <a href="blog/contextual-inquiry.html" class="bt-cta">Read article →</a>
+          </div>
+        </div>
+
+        <!-- 3. Design Systems Are Not Style Guides -->
+        <div class="book">
+          <a class="book-cover" href="blog/design-systems.html" aria-label="Read: Design Systems Are Not Style Guides" style="background: linear-gradient(135deg, #e8fdf0, #c2f5d3)">
+            <span class="book-tag" style="background: #8ae8a8">Systems</span>
+            <span class="book-title">Design Systems Are Not Style Guides</span>
+            <span class="book-author">Arshia Sandhu</span>
+          </a>
+          <div class="book-tooltip">
+            <div class="bt-category">Design Systems</div>
+            <div class="bt-title">Design Systems Are Not Style Guides</div>
+            <div class="bt-desc">A component library that doesn't encode decisions is just a Figma file.</div>
+            <a href="blog/design-systems.html" class="bt-cta">Read article →</a>
+          </div>
+        </div>
+
+        <!-- 4. When Designers Write Code -->
+        <div class="book">
+          <a class="book-cover" href="blog/designers-write-code.html" aria-label="Read: When Designers Write Code" style="background: linear-gradient(135deg, #e8fdf8, #c2f5ea)">
+            <span class="book-tag" style="background: #8ae8d4">Frontend</span>
+            <span class="book-title">When Designers Write Code</span>
+            <span class="book-author">Arshia Sandhu</span>
+          </a>
+          <div class="book-tooltip">
+            <div class="bt-category">Design + Dev</div>
+            <div class="bt-title">When Designers Write Code</div>
+            <div class="bt-desc">Not as a party trick, as a design tool. How coding changed how I think in Figma.</div>
+            <a href="blog/designers-write-code.html" class="bt-cta">Read article →</a>
+          </div>
+        </div>
+
+        <!-- 5. What Training AI Taught Me About UX -->
+        <div class="book">
+          <a class="book-cover" href="blog/training-ai.html" aria-label="Read: What Training AI Taught Me About UX" style="background: linear-gradient(135deg, #fdeee8, #f5cdbd)">
+            <span class="book-tag" style="background: #f0a98a">AI</span>
+            <span class="book-title">What Training AI Taught Me About UX</span>
+            <span class="book-author">Arshia Sandhu</span>
+          </a>
+          <div class="book-tooltip">
+            <div class="bt-category">AI + UX</div>
+            <div class="bt-title">What Training AI Taught Me About UX</div>
+            <div class="bt-desc">Reviewing more than 100 AI-generated UIs a month, and what good actually looks like.</div>
+            <a href="blog/training-ai.html" class="bt-cta">Read article →</a>
+          </div>
+        </div>
+
+        <!-- 6. How I Actually Use AI Tools in My Design Work -->
+        <div class="book book-leaning">
+          <a class="book-cover" href="blog/ai-tools.html" aria-label="Read: How I Actually Use AI Tools in My Design Work" style="background: linear-gradient(135deg, #fdfde8, #f5f2c2)">
+            <span class="book-tag" style="background: #e8db8a">AI</span>
+            <span class="book-title">How I Actually Use AI Tools in My Design Work</span>
+            <span class="book-author">Arshia Sandhu</span>
+          </a>
+          <div class="book-tooltip">
+            <div class="bt-category">AI Workflow</div>
+            <div class="bt-title">How I Actually Use AI Tools in My Design Work</div>
+            <div class="bt-desc">No hype, no doom. Just the workflow.</div>
+            <a href="blog/ai-tools.html" class="bt-cta">Read article →</a>
+          </div>
+        </div>
+
+
+      </div>
+      <div class="shelf-plank"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + CALENDLY -->
+<section class="contact-cal" id="contact">
+  <div class="contact-cal-inner">
+
+    <div class="contact-top">
+      <p class="contact-label rv">Let's Connect</p>
+      <h2 class="contact-headline rv">Let's make something great. 💖</h2>
+      <p class="contact-sub rv">I'm open to Product Design and Front-End roles. If you're building something that needs care and craft, I'd love to talk.</p>
+      <div class="contact-actions rv">
+        <a href="mailto:arshiasandhu7@outlook.com" class="btn-white">Send an email</a>
+        <a href="https://calendly.com/arshiasandhu/30min" target="_blank" rel="noopener" class="btn-ghost">Book a 30-min chat<span class="sr-only"> (opens Calendly in a new tab)</span></a>
+      </div>
+      <div class="contact-links rv">
+        <a href="https://linkedin.com/in/arshiasandhu" target="_blank" rel="noopener" class="cl">LinkedIn</a>
+        <a href="https://github.com/arshiaaaa" target="_blank" rel="noopener" class="cl">GitHub</a>
+        <a href="https://www.behance.net/arshiasandhu" target="_blank" rel="noopener" class="cl">Behance</a>
+        <a href="https://contra.com/arshia_sandhu_j777f27k?" class="cl">Contra</a>
+      </div>
+    </div>
+
+
+    <!-- Say hello: a postcard you flip over to write on; on send it folds into an envelope and slides away.
+         Needs JS (postcard.js). Set data-endpoint on #pcForm to a Formspree-style URL for real sending;
+         until then it falls back to opening the visitor's email app. -->
+    <section class="pc-section" id="postcard" aria-labelledby="pcHead">
+      <h3 class="pc-head" id="pcHead">Or send me a postcard</h3>
+      <p class="pc-sub">Flip it over, write a few lines, and I'll write back.</p>
+      <form id="pcForm" novalidate data-endpoint="" data-mailto="arshiasandhu7@outlook.com">
+        <div class="pc-stage" id="pcStage">
+          <div class="pc-mover">
+            <div class="pc-card" id="pcCard">
+              <div class="pc-flip">
+                <div class="pc-face front" id="pcFront">
+                  <span class="pc-sun" aria-hidden="true"></span>
+                  <span class="pc-heart h1" aria-hidden="true">♥</span><span class="pc-heart h2" aria-hidden="true">♥</span><span class="pc-heart h3" aria-hidden="true">♥</span>
+                  <p class="pc-front-top">Greetings from my portfolio</p>
+                  <div class="pc-letters" role="img" aria-label="Hello"><span aria-hidden="true">H</span><span aria-hidden="true">E</span><span aria-hidden="true">L</span><span aria-hidden="true">L</span><span aria-hidden="true">O</span></div>
+                  <p class="pc-front-sub">Flip me over and write a note.</p>
+                  <button type="button" class="pc-btn" id="pcFlip">Write a note ↻</button>
+                </div>
+                <div class="pc-face back" id="pcBack" inert>
+                  <div class="pc-msg">
+                    <label class="pc-lbl" for="pcMsg">Dear Arshia, <span class="pc-sr">your message</span></label>
+                    <textarea id="pcMsg" name="message" rows="6" required maxlength="2000" placeholder="I'd love to talk about…" aria-describedby="pcMsgErr"></textarea>
+                    <p class="pc-err" id="pcMsgErr" hidden></p>
+                  </div>
+                  <div class="pc-addr">
+                    <div class="pc-stamp-row" aria-hidden="true">
+                      <svg class="pc-postmark" viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="40" cy="40" r="30"/><circle cx="40" cy="40" r="23"/><path d="M4 30q8-6 16 0t16 0 16 0 16 0M4 40q8-6 16 0t16 0 16 0 16 0M4 50q8-6 16 0t16 0 16 0 16 0"/></svg>
+                      <div class="pc-stamp">♥</div>
+                    </div>
+                    <div class="pc-field">
+                      <label for="pcName">Your name</label>
+                      <input id="pcName" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Ada Lovelace" aria-describedby="pcNameErr">
+                      <p class="pc-err" id="pcNameErr" hidden></p>
+                    </div>
+                    <div class="pc-field">
+                      <label for="pcEmail">Your email</label>
+                      <input id="pcEmail" name="email" type="email" autocomplete="email" required maxlength="120" placeholder="ada@example.com" aria-describedby="pcEmailErr">
+                      <p class="pc-err" id="pcEmailErr" hidden></p>
+                    </div>
+                    <div class="pc-hp" aria-hidden="true"><label>Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+                    <p class="pc-error" id="pcError" role="alert" hidden></p>
+                    <div class="pc-actions">
+                      <button type="submit" class="pc-btn" id="pcSend">Send postcard ♥</button>
+                      <button type="button" class="pc-btn ghost" id="pcBackBtn">Flip back</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="env" aria-hidden="true"><span class="env-back"></span><span class="env-flap"></span><span class="env-pocket"></span><span class="env-seal">♥</span></div>
+          </div>
+          <div class="pc-done" id="pcDone">
+            <h3 id="pcDoneHead" tabindex="-1">Sent! 💌</h3>
+            <p id="pcDoneText">Your postcard is on its way. I'll write back soon.</p>
+            <a class="pc-btn pc-mail-note" id="pcMailBtn" href="#" hidden>Open my email app</a>
+            <button type="button" class="pc-btn ghost" id="pcAgain">Write another</button>
+          </div>
+        </div>
+        <p class="pc-sr" id="pcStatus" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft" id="footer">
+  <div class="ft-top">
+    <div class="ft-cta">
+      <p class="ft-kick">Got an idea?</p>
+      <h2 class="ft-big">Let&rsquo;s make something <span>good</span> together.</h2>
+      <a class="ft-mail" href="mailto:arshiasandhu7@outlook.com">arshiasandhu7@outlook.com <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <nav class="ft-cols" aria-label="Footer">
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#journey">Journey</a></li>
+          <li><a href="#blog">Writing</a></li>
+          <li><a href="#contact">Say hello</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://linkedin.com/in/arshiasandhu" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/arshiaaaa" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.behance.net/arshiasandhu" target="_blank" rel="noopener">Behance</a></li>
+          <li><a href="https://contra.com/arshia_sandhu_j777f27k?" target="_blank" rel="noopener">Contra</a></li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+  <div class="ft-word" aria-hidden="true">ARSHIA</div>
+  <div class="ft-bot">
+    <span>&copy; 2026 Arshia Sandhu</span>
+    <span class="ft-time">Ontario, Canada &middot; <time id="ftTime">--:--</time></span>
+    <span>Designed &amp; built with love by me. <button type="button" class="ft-heart" id="ftHeart" aria-label="Send some love">💖</button></span>
+    <a class="ft-top-btn" href="#hero" aria-label="Back to top"><span aria-hidden="true">&uarr;</span> Top</a>
+  </div>
 </footer>
-      
-    <script src="index.js"></script>
+
+<script>
+  (function(){
+  'use strict';
+  const qs=s=>document.querySelector(s);
+  const qsa=s=>[...document.querySelectorAll(s)];
+  
+  /* progress bar */
+  const bar=qs('#progressBar');
+  function updateProgress(){const t=document.documentElement.scrollHeight-window.innerHeight;if(bar)bar.style.transform=`scaleX(${t>0?window.scrollY/t:0})`;}
+  
+  /* nav */
+  const nav=qs('#nav');
+  function updateNav(){if(!nav)return;nav.style.background=window.scrollY>40?'#232323':'#2b2b2b';}
+  
+  /* reveal */
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){const d=parseInt(e.target.style.transitionDelay)||0;setTimeout(()=>e.target.classList.add('show'),d);obs.unobserve(e.target);}});},{threshold:0.1,rootMargin:'0px 0px -48px 0px'});
+  qsa('.rv,.rv-scale').forEach(el=>obs.observe(el));
+  
+  /* mobile nav */
+  const burger=qs('#navBurger');const links=qs('#navLinks');
+  if(burger&&links){
+    burger.addEventListener('click',()=>{const open=links.classList.toggle('open');const sp=burger.querySelectorAll('span');sp[0].style.transform=open?'translateY(6px) rotate(45deg)':'';sp[1].style.transform=open?'translateY(-6px) rotate(-45deg)':'';});
+    links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.querySelectorAll('span').forEach(s=>s.style.transform='');}));
+  }
+  
+  /* smooth scroll */
+  qsa('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=qs(a.getAttribute('href'));if(t){e.preventDefault();window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-56,behavior:'smooth'});}});});
+  
+  /* CERTS: framed-certificate dialog */
+  const overlay=qs('#certModal');
+  const modalImg=qs('#certModalImg');
+  const modalName=qs('#certModalName');
+  const modalDateText=qs('#certModalDateText');
+  const modalTag=qs('#certModalTag');
+  const modalHighlights=qs('#certModalHighlights');
+  const modalViewBtn=qs('#certModalViewBtn');
+  const modalClose=qs('#certModalClose');
+  const modalLeft=qs('.cert-modal-left');
+  let lastFocus=null;
+  if(overlay){overlay.inert=true;overlay.setAttribute('aria-labelledby','certModalName');}
+  if(modalViewBtn)modalViewBtn.rel='noopener noreferrer';
+  if(modalClose)modalClose.setAttribute('aria-label','Close certificate');
+
+  function openCertModal(tile){
+    const d=tile.dataset, st=tile.style;
+    if(modalImg){modalImg.src=d.img||'';modalImg.alt=(d.name||'Certificate')+' certificate';}
+    if(modalName)modalName.textContent=d.name||'';
+    if(modalDateText)modalDateText.textContent=d.date||'';
+    if(modalTag)modalTag.textContent=d.issuer||'';
+    if(modalViewBtn)modalViewBtn.href=d.link||'#';
+    if(modalLeft)modalLeft.style.backgroundColor=st.getPropertyValue('--mat').trim();
+    if(modalHighlights){
+      modalHighlights.textContent='';
+      [d.h1,d.h2,d.h3].forEach(h=>{
+        if(!h)return;
+        const row=document.createElement('div');row.className='cert-highlight';
+        const ic=document.createElement('span');ic.className='cert-highlight-icon';ic.setAttribute('aria-hidden','true');ic.textContent='✦';
+        const tx=document.createElement('span');tx.className='cert-highlight-text';tx.textContent=h;
+        row.appendChild(ic);row.appendChild(tx);modalHighlights.appendChild(row);
+      });
+    }
+    if(overlay){
+      overlay.style.setProperty('--modal-accent-color',st.getPropertyValue('--accent').trim());
+      overlay.style.setProperty('--modal-ink',st.getPropertyValue('--on').trim());
+      overlay.inert=false;
+      overlay.classList.add('open');
+    }
+    lastFocus=tile;
+    document.body.style.overflow='hidden';
+    if(modalClose)modalClose.focus();
+  }
+
+  function closeCertModal(){
+    if(!overlay||!overlay.classList.contains('open'))return;
+    overlay.classList.remove('open');
+    overlay.inert=true;
+    document.body.style.overflow='';
+    if(lastFocus)lastFocus.focus();
+  }
+
+  qsa('.frame').forEach(t=>t.addEventListener('click',()=>openCertModal(t)));
+  if(modalClose)modalClose.addEventListener('click',closeCertModal);
+  if(overlay)overlay.addEventListener('click',e=>{if(e.target===overlay)closeCertModal();});
+  document.addEventListener('keydown',e=>{
+    if(!overlay||!overlay.classList.contains('open'))return;
+    if(e.key==='Escape'){closeCertModal();return;}
+    if(e.key==='Tab'){
+      const f=[...overlay.querySelectorAll('button,a[href]')];
+      const first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+  
+  window.addEventListener('scroll',()=>{updateProgress();updateNav();},{passive:true});
+  updateProgress();updateNav();
+  })();
+  </script>
+<dialog class="ab-dlg" id="abDlg" aria-labelledby="abTitle" aria-describedby="abText">
+  <div class="ab-card" id="abCard">
+    <span class="ab-emoji" id="abEmoji" aria-hidden="true"></span>
+    <p class="ab-kick" id="abKick"></p>
+    <h3 class="ab-title" id="abTitle"></h3>
+    <p class="ab-text" id="abText"></p>
+    <img class="ab-img" id="abImg" alt="" hidden>
+    <button type="button" class="ab-close" id="abClose">Close</button>
+  </div>
+</dialog>
+<script src="postcard.js" defer></script>
+<script src="about.js" defer></script>
+<script src="hero.js" defer></script>
+<script src="workdvd.js" defer></script>
+<script src="footer.js" defer></script>
+<script src="process.js" defer></script>
+<script>
+(function(){var v=document.querySelector('.hero-video');if(!v)return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
+v.addEventListener('error',function(){},true);})();
+</script>
+<script>
+(function(){var svg=document.getElementById('gpSvg'),list=document.getElementById('gpList');if(!svg||!list)return;
+var NS='http://www.w3.org/2000/svg',cards=[].slice.call(list.children),host=svg.parentNode;
+var FC=['#fef9a8','#b4ecff','#ffc9a8','#a5ece6','#d4a9fe'],FD=['#e6d96e','#7fcbe3','#eba37a','#55c9c0','#b17ff0'],FX=[62,-58,10,-64,46],FA=[24,28,34,22,26];
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,P=reduce?1:0,act=0,items=[],started=false,stemEl,top0,bot0;
+function mk(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e;}
+function cl(v,a,b){return Math.max(a,Math.min(b,v));}
+function build(){while(svg.firstChild)svg.removeChild(svg.firstChild);items=[];
+ var W=host.clientWidth,H=host.clientHeight;if(!W||!H)return;var k=W/200,sx=W*.5,hr=host.getBoundingClientRect();
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ var potH=70*k;bot0=H-potH+8*k;top0=46*k;
+ /* pot */
+ mk('ellipse',{cx:sx,cy:H-4*k,rx:46*k,ry:6*k,fill:'rgba(0,0,0,.28)'});
+ mk('path',{d:'M'+(sx-36*k)+' '+(H-48*k)+' h'+72*k+' l'+(-8*k)+' '+34*k+' q'+(-1.5*k)+' '+5*k+' '+(-6*k)+' '+5*k+' h'+(-44*k)+' q'+(-4.5*k)+' 0 '+(-6*k)+' '+(-5*k)+'z',fill:'#fab3db'});
+ mk('rect',{x:sx-42*k,y:H-58*k,width:84*k,height:15*k,rx:6*k,fill:'#f48fc6'});
+ mk('rect',{x:sx-38*k,y:H-55*k,width:76*k,height:3.5*k,rx:2*k,fill:'rgba(255,255,255,.45)'});
+ mk('path',{d:'M'+(sx-28*k)+' '+(H-32*k)+' q'+14*k+' '+6*k+' '+28*k+' 0 t'+28*k+' 0',fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':2.4*k,'stroke-linecap':'round'});
+ mk('ellipse',{cx:sx,cy:H-57*k,rx:36*k,ry:5*k,fill:'#4a3a3a'});
+ var plant=mk('g',{'class':'sway-all',style:'transform-origin:'+sx+'px '+(H-57*k)+'px'});
+ stemEl=mk('path',{d:'M'+sx+' '+bot0+' V'+top0,fill:'none',stroke:'#5f9e45','stroke-width':8*k,'stroke-linecap':'round',pathLength:1,'stroke-dasharray':1,'stroke-dashoffset':1},plant);
+ function tOf(y){return cl((bot0-y)/(bot0-top0),0,1);}
+ /* flowers: one per card, level with its card, reaching out toward it */
+ var fy=cards.map(function(c){var r=c.getBoundingClientRect();return r.top-hr.top+r.height/2;});
+ cards.forEach(function(c,i){var y=cl(fy[i],top0+20*k,bot0-30*k),ax=sx,ay=y+FA[i]*k,ex=sx+FX[i]*k,ey=y,sd=FX[i]<0?-1:1;
+  var g=mk('g',{},plant),w=mk('g',{'class':'sway',style:'animation-delay:'+(i*.6)+'s;transform-origin:0 0'},g);
+  mk('path',{d:'M0 0 Q'+(sd*8*k)+' '+(-18*k)+' '+(ex-ax)+' '+(ey-ay),fill:'none',stroke:'#5f9e45','stroke-width':4.5*k,'stroke-linecap':'round'},w);
+  var f=mk('g',{transform:'translate('+(ex-ax)+' '+(ey-ay)+')'},w),fi=mk('g',{},f);
+  for(var n=0;n<8;n++)mk('ellipse',{cx:0,cy:-11*k,rx:6.4*k,ry:10.5*k,fill:FC[i],stroke:FD[i],'stroke-width':1.6*k,transform:'rotate('+(n*45)+')'},fi);
+  mk('circle',{r:6.2*k,fill:i?'#fff3b0':'#fab3db',stroke:FD[i],'stroke-width':1.4*k},fi);
+  items.push({g:g,x:ax,y:ay,t:tOf(ay),w:1,fl:fi,isF:true,i:i,k:k});});
+ /* sap-green leaves, alternating, all the way up the stem */
+ var step=46*k,side=1,idx=0,gc=['#6aa84f','#5c9a45','#74b058'],sd0=7;
+ function rnd(){sd0=(sd0*9301+49297)%233280;return sd0/233280;}
+ for(var y=bot0-24*k;y>top0+12*k;y-=step*(.78+rnd()*.5)){var s=side;if(rnd()>.18)side=-side;
+  if(fy.some(function(v,q){var fx=FX[q];return Math.abs(fx)<20?Math.abs(v+FA[q]*k-y)<40*k:(Math.abs(v+FA[q]*k-y)<22*k&&(fx>0)===(s>0));}))continue;
+  var sc=.62+rnd()*.62,hy=.82+rnd()*.4,jr=(rnd()-.5)*34;
+  var g=mk('g',{},plant),w=mk('g',{'class':'sway',style:'animation-delay:'+(rnd()*3).toFixed(2)+'s;animation-duration:'+(3.8+rnd()*2.4).toFixed(2)+'s'},g),i=mk('g',{transform:'rotate('+((s>0?-38:-142)+jr*(s>0?1:-1))+')'},w);
+  mk('path',{d:'M0 0 C 14 -19 44 -19 56 0 C 44 19 14 19 0 0Z',fill:gc[idx%3],stroke:'rgba(0,0,0,.32)','stroke-width':1.5/k},i);
+  mk('path',{d:'M3 0 C 16 -12 42 -12 53 -1 C 42 -4 16 -4 3 0Z',fill:'rgba(255,255,255,.28)'},i);
+  mk('path',{d:'M4 0 H50',stroke:'rgba(0,0,0,.28)','stroke-width':1.6/k,'stroke-linecap':'round'},i);
+  items.push({g:g,x:sx,y:y,t:tOf(y),w:sc,hy:hy,k:k,leaf:true});idx++;}
+ /* top bud: a small pink bud, not bloomed yet */
+ var bg=mk('g',{},plant),bw=mk('g',{'class':'sway',style:'animation-duration:5s'},bg);
+ mk('path',{d:'M0 0 C -14 -4 -20 -16 -16 -26 C -9 -18 -4 -10 0 0Z',fill:'#6aa84f',stroke:'rgba(0,0,0,.28)','stroke-width':1.2},bw);
+ mk('path',{d:'M0 0 C 14 -4 20 -16 16 -26 C 9 -18 4 -10 0 0Z',fill:'#5c9a45',stroke:'rgba(0,0,0,.28)','stroke-width':1.2},bw);
+ mk('path',{d:'M0 2 C -11 -6 -9 -26 0 -42 C 9 -26 11 -6 0 2Z',fill:'#fab3db',stroke:'#e47fb6','stroke-width':1.5},bw);
+ mk('path',{d:'M0 -4 C -4 -14 -3 -26 0 -36',fill:'none',stroke:'rgba(255,255,255,.55)','stroke-width':2,'stroke-linecap':'round'},bw);
+ items.push({g:bg,x:sx,y:top0+2*k,t:.88,w:1.1*k*1.2,k:1,bud:true});
+ draw();}
+function draw(){if(!stemEl)return;stemEl.setAttribute('stroke-dashoffset',(1-P).toFixed(4));
+ items.forEach(function(it){var v=cl((P-it.t+.02)/.1,0,1),e=v*v*(3-2*v),b;
+  if(it.isF){b=(it.i===act?1.3:1.1)*it.k*(it.k<.8?1.7:1);it.g.setAttribute('transform','translate('+it.x+' '+it.y+') scale('+(e).toFixed(3)+')');it.fl.setAttribute('transform','scale('+(b).toFixed(3)+')');}
+  else if(it.bud){it.g.setAttribute('transform','translate('+it.x+' '+it.y+') scale('+(e*it.w).toFixed(3)+')');}
+  else{var z=e*it.k*it.w;it.g.setAttribute('transform','translate('+it.x+' '+it.y+') scale('+z.toFixed(3)+' '+(z*it.hy).toFixed(3)+')');}});}
+function grow(){if(started)return;started=true;if(reduce){P=1;draw();return;}var t0=null;function f(t){if(t0===null)t0=t;var u=Math.min(1,(t-t0)/3800);P=1-Math.pow(1-u,2);draw();if(u<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+function active(){var T=innerHeight*.55,best=0,bd=1e9;cards.forEach(function(c,i){var r=c.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-T);if(d<bd){bd=d;best=i;}});
+ if(best!==act){act=best;cards.forEach(function(c,i){c.classList.toggle('on',i===act);});draw();}}
+build();cards[0].classList.add('on');
+if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();grow();}},{threshold:.15}).observe(host);}else{P=1;draw();started=true;}
+var tick=false;function req(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;active();});}}
+addEventListener('scroll',req,{passive:true});
+var rt;function rb(){clearTimeout(rt);rt=setTimeout(function(){build();},120);}
+addEventListener('resize',rb);if('ResizeObserver' in window)new ResizeObserver(rb).observe(list);
+})();
+</script>
 </body>
 </html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Systems Are Not Style Guides | Arshia Sandhu</title>
+<meta name="description" content="A component library that doesn't encode decisions is just a Figma file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body style="--cover:#8ae8a8">
+<a class="skip" href="#main">Skip to article</a>
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#certs">Certs</a>
+    <a href="../index.html#blog" aria-current="page">Writing</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+</nav>
+
+<main id="main">
+  <div class="stage">
+    <div class="crumb">
+      <a class="back-link" href="../index.html#blog">← Back to the shelf</a>
+      <p class="crumb-hint">Drag a page to turn it · ← → keys work too</p>
+      <button type="button" class="mode-btn" id="modeToggle" hidden>Read as one scrolling page</button>
+    </div>
+    <div class="book">
+      <article class="spread">
+
+        <header class="title-block">
+          <div class="meta">
+            <span class="chip">Systems</span>
+            <span class="chip plain">8 min read</span>
+          </div>
+          <h1>Design Systems Are Not Style Guides</h1>
+          <p class="subtitle">A component library that doesn't encode decisions is just a Figma file.</p>
+          <p class="byline">By Arshia Sandhu</p>
+        </header>
+
+        <p>Open a design system and you will usually find a beautiful Figma file. Buttons in every colour. Cards, modals, inputs, all neatly arranged. It looks like a system. Then you hand it to someone who didn't build it, and they come back with a question within the hour. Which button is this, actually? What happens when the label is too long? Is this error state real or a placeholder? A file full of pretty components that can't answer those questions is not a system. It is a style guide with ambitions.</p>
+        <p>A style guide shows. A system decides. The difference is everything that isn't visible on the canvas: when to use which component, what its states are, what happens at the edges, what it must never do. If those decisions aren't written down, encoded in the components themselves, then every designer on the team is quietly re-deciding them, every single time. That is how products drift apart.</p>
+
+        <h2>The test</h2>
+        <p>Here is the test I use. Hand the system to someone who has never seen it. Can they ship a screen without asking you anything? If yes, you have a system. If no, you have a gallery. The gallery might be gorgeous. It still isn't doing the job.</p>
+
+        <h2>What three storefronts taught me</h2>
+        <p>At J.K. Exim I build and maintain three international e-commerce storefronts. Same patterns, three contexts, three audiences. Consistency there doesn't mean copying the same screen three times. It means deciding once how a product card behaves, how a filter works, how an error reads, and then trusting that decision everywhere. The decision is the system. The component is just where the decision lives.</p>
+
+        <figure class="ill">
+          <div class="ill-box">
+            <ul class="il-grid il-states" aria-label="One button component and the six states it has to decide">
+              <li><span class="il-btn" aria-hidden="true">Save</span><b>Default</b>The resting state.</li>
+              <li><span class="il-btn hover" aria-hidden="true">Save</span><b>Hover</b>Fills pink, so it feels live.</li>
+              <li><span class="il-btn focus" aria-hidden="true">Save</span><b>Focus</b>A ring you can't miss.</li>
+              <li><span class="il-btn dis" aria-hidden="true">Save</span><b>Disabled</b>Greyed, with a reason nearby.</li>
+              <li><span class="il-btn load" aria-hidden="true">Saving</span><b>Loading</b>Can't be double-submitted.</li>
+              <li><span class="il-btn err" aria-hidden="true">Try again</span><b>Error</b>Says what failed, offers a retry.</li>
+            </ul>
+          </div>
+          <figcaption>One component, fully decided. A generic example of the six states a button has to answer for before it belongs in a system.</figcaption>
+        </figure>
+
+        <h2>What a good component carries</h2>
+        <p>A good component carries more than its pixels. It carries its states, its accessibility baked in rather than bolted on, its content rules, and its do's and don'ts. It knows what happens when the text is too long, when the image doesn't load, when the user has a screen reader. That is the unglamorous part of systems work, and it is the part that matters most, because it is the part that stops the same argument from happening six times.</p>
+        <p>And then there is the boring part nobody wants to own: naming, versioning, and who decides when something changes. A system without an owner is a system that quietly rots. Somebody has to say no to the eleventh button variant. Usually that somebody is you, and usually nobody thanks you for it. Ship it anyway.</p>
+
+        <h2>Getting a team to actually use it</h2>
+        <p>A system nobody uses is just a file with good intentions. I have seen teams build beautiful systems and then quietly go back to one-off components, because the system was harder to use than starting from scratch. Adoption is the real work, and it is mostly unglamorous.</p>
+        <p>The first rule is that the system has to be easier than the alternative. If using the component takes longer than drawing a new one, people will draw a new one. Documentation helps, but speed helps more. The fastest component in the library is the one that gets used.</p>
+        <p>The second rule is to show the time it saves, not the rules it enforces. Nobody adopts a system because it is correct. They adopt it because it makes their week shorter. One shared component that saves an hour, shown to the team, does more than ten pages of guidelines.</p>
+        <p>The third rule is knowing when not to systematise. Not everything belongs in the system. Experiments, one-off moments, seasonal work, the weird idea that might not survive the week: those should stay loose. A system that tries to cover everything becomes a bottleneck, and teams route around bottlenecks. Leave room for the exceptions, and the system stays trusted.</p>
+        <p>And the boring part again: someone has to own it. Answering questions, reviewing new additions, saying no to the twelfth button variant, keeping the docs honest. Systems don't maintain themselves. The work is never finished, which is exactly why it is worth doing well.</p>
+
+        <section class="plate" aria-labelledby="plate-spot">
+          <p class="plate-kicker">Try it</p>
+          <h2 id="plate-spot">Spot the decision</h2>
+          <p>Two buttons look almost the same. Which one belongs in the system?</p>
+          <div data-choice>
+            <div class="choices">
+              <button type="button" class="choice-opt" aria-pressed="false" data-feedback="Right. Button A belongs in the system.">
+                <span class="opt-label">Button A</span>
+                <span class="mini"><span class="mb">Save changes</span></span>
+              </button>
+              <button type="button" class="choice-opt" aria-pressed="false" data-feedback="Not quite. Button B is just a rectangle.">
+                <span class="opt-label">Button B</span>
+                <span class="mini"><span class="mb" style="background:#262626;border-radius:9px">Save changes</span></span>
+              </button>
+            </div>
+            <p class="feedback" role="status"></p>
+            <div class="after" hidden>
+              <p><strong>Button A belongs</strong> because its behaviour is decided: hover, focus, disabled and loading states, a minimum touch size, and a rule for long labels all live in the component.</p>
+              <p style="margin-bottom:0"><strong>Button B is just a rectangle.</strong> It has a one-off colour and no recorded states. It looks right today and drifts tomorrow.</p>
+            </div>
+          </div>
+        </section>
+
+        <p>A component library that doesn't encode decisions is just a Figma file. A system is the decisions, written down, built in, and defended. Everything else is decoration.</p>
+
+        <aside class="ask" aria-labelledby="ask-q">
+          <p class="plate-kicker" id="ask-q">Question for readers</p>
+          <p>What's the one component your team keeps rebuilding?</p>
+          <a class="btn" href="mailto:arshiasandhu7@outlook.com?subject=Re%3A%20Design%20Systems%20Are%20Not%20Style%20Guides">Reply by email</a>
+        </aside>
+
+      </article>
+    </div>
+
+    <nav class="pager" aria-label="More articles">
+      <a class="prev" href="contextual-inquiry.html" rel="prev"><span class="dir">← Previous</span><span class="ttl">The Underrated Power of Contextual Inquiry</span></a>
+      <a class="next" href="designers-write-code.html" rel="next"><span class="dir">Next →</span><span class="ttl">When Designers Write Code</span></a>
+    </nav>
+  </div>
+</main>
+
+<footer class="site">© 2026 Arshia Sandhu · <a href="../index.html#blog">All writing</a></footer>
+<script src="blog.js"></script>
+</body>
+</html>

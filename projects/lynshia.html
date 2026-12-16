@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lynshia App: Holistic Women's Health &amp; Cycle Tracking Platform. A case study by Arshia Sandhu.">
+<title>Lynshia App · Case Study | Arshia Sandhu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#1f1f1f;
+  --bg-subtle:#262626;
+  --bg2:#2b2b2b;
+  --bg2-subtle:#2b2b2b;
+  --bg3:#383838;
+  --bg4:#4a4a4a;
+  --text:#ffffff;--text-2:rgba(255, 255, 255, 0.809);--text-3:rgba(255, 255, 255, 0.824);
+  --border:rgba(255,255,255,.10);
+  --purple:#c700ff;
+  --purple-light:#e580ff;
+  --purple-dim:rgba(199, 0, 255, 0.20);
+  --purple-shadow:#8b00b3;
+  --green:#58cc02;
+  --font:'Nunito','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --ease:cubic-bezier(0.25,0.1,0.25,1);
+  --ease-out:cubic-bezier(0.0,0.0,0.2,1);
+  --ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --r:16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+ul{list-style:none}
+::-webkit-scrollbar{width:0}
+
+/* ACCESSIBILITY SKIP LINK */
+.skip-link{position:absolute;top:-40px;left:10px;background:var(--purple);color:#ffffff;padding:8px 16px;z-index:10000;font-weight:800;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:10px}
+
+/* PROGRESS */
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--purple);transform:scaleX(0);transform-origin:left;z-index:1000;pointer-events:none}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:56px;background:var(--bg2);border-bottom:2px solid var(--bg3);display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s;}
+.nav-logo{font-size:18px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+.nav-logo em{font-style:normal;color:var(--purple)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{font-size:13px;font-weight:700;color:var(--text-2);padding:7px 14px;border-radius:12px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--text);background:var(--bg3)}
+.nav-cta{font-size:13px;font-weight:800;color:#1f1f1f !important;background:#fab3db;padding:8px 20px;border-radius:12px;border-bottom:3px solid #c47daa;transition:transform .1s;}
+.nav-cta:hover{transform:translateY(-1px)}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.rv.show{opacity:1;transform:translateY(0)}
+
+/* ── HERO BANNER ── */
+.case-hero{
+  min-height:70vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 40px 60px;
+  background:#20201f;
+  position:relative;overflow:hidden;
+}
+.case-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(199,0,255,.15),transparent);
+  pointer-events:none;
+}
+.back-btn{
+  position:absolute;top:72px;left:40px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:800;
+  color:var(--text-2);
+  background:var(--bg2);
+  border:2px solid var(--bg3);border-bottom:3px solid var(--bg3);
+  padding:8px 16px;border-radius:12px;
+  transition:transform .1s,border-color .2s,color .2s;
+  z-index:2;
+}
+.back-btn:hover{transform:translateY(-2px);border-color:rgba(199,0,255,0.4);color:var(--purple)}
+.back-btn::before{content:'←';font-size:16px}
+.case-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:var(--purple);
+  padding:4px 14px;border-radius:8px;border-bottom:2px solid var(--purple-shadow);
+  margin-bottom:20px;
+}
+.case-title{
+  font-size:clamp(40px,8vw,100px);font-weight:900;
+  letter-spacing:-.04em;line-height:.95;
+  color:#fff;margin-bottom:16px;
+}
+.case-title span{color:var(--purple)}
+.case-subtitle{
+  font-size:clamp(15px,1.8vw,18px);font-weight:400;
+  color:rgba(255,255,255,.6);max-width:620px;
+  margin:0 auto 36px;line-height:1.6;
+}
+.case-meta-row{
+  display:flex;align-items:center;gap:12px;
+  flex-wrap:wrap;justify-content:center;
+  margin-bottom:40px;
+}
+.meta-pill{
+  font-size:12px;font-weight:700;
+  padding:6px 16px;border-radius:980px;
+  background:rgba(199,0,255,.12);
+  border:1.5px solid rgba(199,0,255,.30);
+  color:rgba(255,255,255,.85);
+}
+
+/* Banner Image Wrapper */
+.case-hero-img-wrapper {
+  width: 100%;
+  max-width: 960px;
+  margin: 40px auto 0;
+  padding: 16px;
+  border-radius: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.case-hero-img{
+  width:100%;
+  border-radius:20px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.08);
+  box-shadow:0 40px 80px rgba(0,0,0,.6);
+}
+.case-hero-img img{width:100%;display:block;object-fit:cover}
+.case-hero-img-ph{
+  width:100%;aspect-ratio:16/8;
+  background:linear-gradient(135deg,#2b2b2b,#383838);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.3);
+}
+
+/* ── STAT BAR ── */
+.stat-bar{
+  background:var(--bg2);border-top:2px solid var(--bg3);border-bottom:2px solid var(--bg3);
+  padding:32px 80px;
+}
+.stat-bar-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.stat-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:20px 24px;text-align:center;
+}
+.stat-num{font-size:32px;font-weight:900;color:var(--purple);line-height:1}
+.stat-label{font-size:12px;font-weight:700;color:var(--text-3);margin-top:4px}
+
+/* ── OVERVIEW ── */
+.overview{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 340px;
+  gap:48px;padding:80px;align-items:start;
+  perspective: 1000px;
+}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:16px;}
+.sec-label::before{content:'';display:block;width:20px;height:3px;background:var(--purple);border-radius:2px}
+.overview-headline{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:20px}
+.overview-body{font-size:16px;line-height:1.8;color:var(--text-2);margin-bottom:24px}
+.overview-body p+p{margin-top:16px}
+
+/* 3D TILT OVERVIEW CARD */
+.overview-card{
+  background:var(--bg2);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:28px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  will-change: transform;
+}
+.oc-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--purple);margin-bottom:16px;display:block}
+.oc-row{padding:10px 0;border-bottom:1px solid var(--bg3);display:flex;flex-direction:column;gap:3px}
+.oc-row:last-child{border-bottom:none}
+.oc-key{font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+.oc-val{font-size:13px;font-weight:700;color:var(--text)}
+.tech-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.tech-pill{
+  font-size:11px;font-weight:800;
+  color:#fff;background:var(--purple);
+  border:2px solid var(--purple);border-bottom:3px solid var(--purple-shadow);
+  padding:4px 12px;border-radius:8px;
+}
+
+/* ── SECTION TEMPLATE ── */
+.cs-section{
+  padding:80px;
+  border-top:2px solid var(--bg3);
+}
+.cs-section.alt{background:var(--bg2)}
+.cs-section.purple-light{
+  background:linear-gradient(135deg,#ffffff,#e580ff);
+}
+.cs-inner{max-width:1100px;margin:0 auto}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.cs-grid.thirds{grid-template-columns:repeat(3,1fr)}
+.cs-full{max-width:780px}
+
+.cs-headline{font-size:clamp(24px,3vw,38px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:16px}
+.cs-section.purple-light .cs-headline{color:#1f1f1f}
+.cs-body{font-size:15px;line-height:1.8;color:var(--text-2);margin-bottom:20px}
+.cs-body p+p{margin-top:14px}
+.cs-section.purple-light .cs-body{color:rgba(0,0,0,.6)}
+
+/* insight card */
+.insight-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.insight-card:hover{transform:translateY(-4px);border-color:rgba(199,0,255,.4);border-bottom-color:var(--purple-shadow)}
+.ic-icon{font-size:28px;margin-bottom:12px}
+.ic-title{font-size:15px;font-weight:900;color:var(--text);margin-bottom:8px}
+.ic-body{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* feature cards */
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+.feature-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:28px 24px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(199,0,255,.4);border-bottom-color:var(--purple-shadow)}
+.fc-icon{font-size:32px;margin-bottom:12px}
+.fc-title{font-size:16px;font-weight:900;color:var(--purple);margin-bottom:8px}
+.fc-body{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* process steps */
+.process-steps{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.ps-row{
+  display:grid;grid-template-columns:40px 1fr;gap:16px;
+  align-items:start;
+}
+.ps-num{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--purple-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.ps-content h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px}
+.ps-content p{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* check list */
+.check-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;color:var(--text-2)}
+.check-item::before {
+  content: '💜';
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* callout */
+.callout{
+  background:var(--purple-dim);border:2px solid rgba(199,0,255,.25);border-left:4px solid var(--purple);
+  border-radius:12px;padding:20px 24px;margin:24px 0;
+}
+.callout p{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;font-style:italic}
+
+/* IMAGE GRID & FIXES */
+.img-grid{
+  display:grid;gap:16px;margin-top:28px;
+}
+.img-grid.one{grid-template-columns:1fr}
+.img-grid.two{grid-template-columns:1fr 1fr}
+
+.img-tile{
+  border-radius:var(--r);overflow:hidden;
+  border:2px solid var(--bg3);
+  background:var(--bg2);
+  cursor:pointer;
+  transition:transform .2s var(--ease-bounce), border-color .2s;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-tile:hover{transform:scale(1.015); border-color:var(--purple)}
+.img-tile img, .img-tile video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.img-ph{
+  aspect-ratio:16/9;
+  width:100%;
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--text-3);
+}
+
+/* result cards */
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.result-card{
+  border-radius:var(--r);padding:28px 24px;text-align:center;
+  border:2px solid transparent;border-bottom:4px solid transparent;
+  transition:transform .15s var(--ease-bounce);
+}
+.result-card:hover{transform:translateY(-4px)}
+.result-card:nth-child(1){background:linear-gradient(135deg,#f3e8ff,#e9d5ff);border-color:rgba(192,132,252,.3);border-bottom-color:rgba(147,51,234,.4)}
+.result-card:nth-child(2){background:linear-gradient(135deg,#fce8f3,#f5d0e8);border-color:rgba(212,119,168,.3);border-bottom-color:rgba(180,80,130,.4)}
+.result-card:nth-child(3){background:linear-gradient(135deg,#f0ffe8,#d8f5d0);border-color:rgba(114,196,82,.3);border-bottom-color:rgba(80,160,50,.4)}
+.rc-num{font-size:40px;font-weight:900;color:#1f1f1f;line-height:1}
+.rc-label{font-size:13px;font-weight:800;color:rgba(0,0,0,.55);margin-top:6px}
+
+/* reflection */
+.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.refl-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+}
+.refl-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:8px;margin-bottom:10px;display:inline-block}
+.rt-learned{background:var(--purple-dim);color:var(--purple-light)}
+.rt-next{background:rgba(88,204,2,.12);color:var(--green)}
+.refl-card h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px}
+.refl-card p{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* nav between projects */
+.project-nav{
+  background:var(--bg2);border-top:2px solid var(--bg3);
+  padding:48px 80px;
+}
+.project-nav-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.pnav-link{
+  display:flex;flex-direction:column;gap:4px;
+  padding:20px 24px;border-radius:var(--r);
+  background:var(--bg);border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  flex:1;max-width:280px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.pnav-link:hover{transform:translateY(-4px);border-color:rgba(199,0,255,.4);border-bottom-color:var(--purple-shadow)}
+.pnav-dir{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.pnav-title{font-size:16px;font-weight:900;color:var(--text)}
+.pnav-cat{font-size:12px;color:var(--text-3)}
+.pnav-link.next{text-align:right}
+.pnav-back{
+  font-size:13px;font-weight:800;color:var(--purple);
+  display:flex;align-items:center;gap:6px;
+}
+.pnav-back:hover{text-decoration:underline}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:2px solid var(--bg3);padding:32px 80px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-size:16px;font-weight:900;color:var(--text)}
+.footer-logo em{font-style:normal;color:var(--purple)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:13px;font-weight:700;color:var(--text-3);transition:color .2s}
+.footer-links a:hover{color:var(--purple)}
+.footer-copy{font-size:12px;font-weight:700;color:var(--text-3)}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox-img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.7)}
+.lb-close{position:absolute;top:20px;right:24px;font-size:32px;color:#fff;cursor:pointer;font-weight:700;transition:color .2s}
+.lb-close:hover{color:var(--purple)}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);font-size:32px;color:rgba(255,255,255,.6);cursor:pointer;padding:16px;transition:color .2s;user-select:none}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-prev:hover,.lb-next:hover{color:var(--purple)}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .overview{grid-template-columns:1fr;padding:60px 40px}
+  .stat-bar{padding:32px 40px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .cs-section{padding:60px 40px}
+  .cs-grid{grid-template-columns:1fr}
+  .cs-grid.thirds{grid-template-columns:1fr 1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .reflection-grid{grid-template-columns:1fr}
+  .project-nav{padding:48px 40px}
+  .footer{padding:24px 40px}
+}
+@media(max-width:680px){
+  .nav-links{display:none}.nav-burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:var(--bg2);border-bottom:2px solid var(--bg3);padding:24px;gap:4px}
+  .nav-links.open a{font-size:17px;padding:10px 14px}
+  .case-hero{padding:90px 24px 50px}
+  .back-btn{top:64px;left:20px}
+  .stat-bar{padding:24px 20px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .overview{padding:48px 24px}
+  .cs-section{padding:48px 24px}
+  .cs-grid.thirds{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .img-grid.two{grid-template-columns:1fr}
+  .project-nav{padding:40px 24px}
+  .project-nav-inner{flex-direction:column;align-items:stretch}
+  .pnav-link.next{text-align:left}
+  .footer{padding:24px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+@media(max-width:680px){.stat-card{padding:16px 10px}.stat-num{font-size:clamp(20px,6.4vw,32px);overflow-wrap:anywhere}.stat-label{overflow-wrap:anywhere}}
+/* tap targets and small-screen comfort */
+.nav-links a.nav-cta:hover,.nav-links a.nav-cta:active{background:#fab3db;color:#1f1f1f}
+@media(max-width:900px){
+  .nav-logo{display:inline-block;padding:11px 0}
+  .bt-cta,.back-link,.mode-btn,.pnav-back{display:inline-flex;align-items:center;min-height:44px}
+  .nav-burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  footer a,.footer a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+  <span class="lb-close" id="lbClose" aria-label="Close Lightbox">&times;</span>
+  <span class="lb-prev" id="lbPrev" aria-label="Previous Image">&#10094;</span>
+  <img class="lightbox-img" id="lbImg" src="" alt="">
+  <span class="lb-next" id="lbNext" aria-label="Next Image">&#10095;</span>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu"><span></span><span></span></button>
+</nav>
+
+<main id="main-content">
+  <!-- HERO BANNER -->
+  <section class="case-hero">
+    <a href="../index.html#work" class="back-btn">Back to Work</a>
+
+    <div class="case-tag rv">Co-Founder · UI/UX Design · Full-Stack React</div>
+    <h1 class="case-title rv"><span>LYNSHIA APP</span></h1>
+    <p class="case-subtitle rv">Empowering women with cycle-synced lifestyle guidance, symptom management, and automated product refill reminders.</p>
+
+    <div class="case-meta-row rv">
+      <span class="meta-pill">Startup Co-Founder</span>
+      <span class="meta-pill">Feb 2021 – Dec 2021</span>
+      <span class="meta-pill">React · Next.js · WCAG 2.1 AA</span>
+      <span class="meta-pill">15+ In-Depth User Interviews</span>
+    </div>
+
+    <div class="case-hero-img-wrapper rv">
+      <div class="case-hero-img">
+        <img src="../images/Lynshia - Banner.png"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+             alt="Lynshia App: Platform Overview">
+        <div class="case-hero-img-ph" style="display:none">Lynshia App: Hero Banner (lynshia1.jpg)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT BAR -->
+  <div class="stat-bar">
+    <div class="stat-bar-inner">
+      <div class="stat-card rv">
+        <div class="stat-num">WCAG 2.1</div>
+        <div class="stat-label">AA Accessibility Compliant</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">In-Depth User Interviews</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">4-Phase</div>
+        <div class="stat-label">Cycle-Synced Recommendations</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">98+</div>
+        <div class="stat-label">Lighthouse Speed &amp; UX Score</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="overview-left">
+      <p class="sec-label rv">Overview</p>
+      <h2 class="overview-headline rv">Building a soft, powerful, and accessible health hub from zero</h2>
+      <div class="overview-body rv">
+        <p>Lynshia was founded to solve a major gap in modern women's health: turning complex hormonal cycles into practical, daily lifestyle guidance. Most period tracking apps treated cycles as simple calendars, ignoring how phase shifts impact energy, nutrition, movement, and wellness product needs.</p>
+        <p>As Co-Founder, sole UX/UI Designer, and Full-Stack Developer, I spearheaded the brand identity, user research, accessible interface design, and front-end development using React and Next.js, delivering an accessible web app built directly around real user needs.</p>
+      </div>
+      <div class="callout rv">
+        <p>"Health tracking shouldn't feel like a medical chore. Lynshia was designed to give women gentle, powerful daily clarity through soft visuals and accessible interaction design."</p>
+      </div>
+    </div>
+    
+    <!-- 3D TILT OVERVIEW CARD -->
+    <div class="overview-card rv" id="tiltCard">
+      <span class="oc-label">Project Details</span>
+      <div class="oc-row">
+        <span class="oc-key">Role</span>
+        <span class="oc-val">Co-Founder, UX/UI Designer &amp; Developer</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Timeline</span>
+        <span class="oc-val">Feb 2021 – Dec 2021</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Stack</span>
+        <span class="oc-val">React · Next.js · CSS3 · Node.js</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Compliance</span>
+        <span class="oc-val">WCAG 2.1 AA Standard</span>
+      </div>
+      <div class="oc-row">
+        <span class="oc-key">Research</span>
+        <span class="oc-val">15+ Qualitative Discovery Interviews</span>
+      </div>
+      <div class="tech-pills">
+        <span class="tech-pill">Startup Co-Founder</span>
+        <span class="tech-pill">React &amp; Next.js</span>
+        <span class="tech-pill">UI/UX Design</span>
+        <span class="tech-pill">Accessibility (WCAG)</span>
+        <span class="tech-pill">User Interviews</span>
+        <span class="tech-pill">Product Strategy</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Problem</p>
+      <div class="cs-grid rv">
+        <div>
+          <h2 class="cs-headline">Data overload without actionable wellness recommendations</h2>
+          <div class="cs-body">
+            <p>Existing health platforms focused almost exclusively on fertility or basic period dates, offering little guidance on managing PCOS, daily fatigue, phase-specific nutrition, or inventory tracking for wellness essentials.</p>
+            <p>Users reported feeling overwhelmed by clinical interfaces, lack of accessibility options, and forgetting to restock essential personal care products before their next cycle began.</p>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv">
+            <div class="ic-icon">📅</div>
+            <div class="ic-title">Passive Period Tracking</div>
+            <div class="ic-body">Most platforms only recorded dates without providing actionable advice on how hormone fluctuations affect workout capacity and energy.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">🔔</div>
+            <div class="ic-title">Product Restock Friction</div>
+            <div class="ic-body">Users frequently ran out of necessary wellness supplements and care items because tracking dates was separated from product refilling.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">♿</div>
+            <div class="ic-title">Accessibility Gaps</div>
+            <div class="ic-body">Many wellness apps failed basic accessibility checks, relying on low-contrast pastel combinations that excluded users with visual impairments.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USER RESEARCH &amp; INSIGHTS -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">User Research &amp; Insights</p>
+      <h2 class="cs-headline rv">Turning 15+ interviews into product decisions</h2>
+      <div class="cs-grid rv">
+        <div>
+          <div class="cs-body">
+            <p>I conducted 15+ qualitative user interviews with women across various age groups, tracking habits, and health conditions (including PCOS and irregular cycles).</p>
+            <p>The research revealed an unexpected insight: women didn't want more charts. They wanted phase-synced "move, eat, and rest" suggestions tailored to how they felt in real time.</p>
+          </div>
+          <div class="process-steps rv">
+            <div class="ps-row">
+              <div class="ps-num">01</div>
+              <div class="ps-content">
+                <h4>Persona Mapping</h4>
+                <p>Created detailed personas balancing health management needs, busy routines, and accessibility requirements.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">02</div>
+              <div class="ps-content">
+                <h4>Journey Mapping</h4>
+                <p>Identified key stress points prior to cycle onset, leading to the creation of automated stock refill reminders.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">03</div>
+              <div class="ps-content">
+                <h4>WCAG Compliance Audit</h4>
+                <p>Tested high-contrast purple-and-white palettes, screen reader ARIA labels, and full keyboard navigation controls.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#f3e8ff,#e9d5ff);border-color:rgba(192,132,252,.3);border-bottom-color:rgba(147,51,234,.4)">
+            <div class="ic-icon">💡</div>
+            <div class="ic-title" style="color:#1f1f1f">Research Insight #1</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Phase-Based Living over Raw Numbers. Users wanted plain-language daily guidance (e.g. "Follicular phase: High energy, great time for strength training").</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#fce8f3,#f5d0e8);border-color:rgba(212,119,168,.3);border-bottom-color:rgba(180,80,130,.4)">
+            <div class="ic-icon">📦</div>
+            <div class="ic-title" style="color:#1f1f1f">Research Insight #2</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Smart Refill Reminders. Adding proactive stock refill notifications 5 days before projected cycle start drastically reduced user stress.</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#f0ffe8,#d8f5d0);border-color:rgba(114,196,82,.3);border-bottom-color:rgba(80,160,50,.4)">
+            <div class="ic-icon">🌸</div>
+            <div class="ic-title" style="color:#1f1f1f">Research Insight #3</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Soft &amp; Powerful Aesthetic. Pairing rich purple (#c700ff) accents with floral imagery created an inviting, non-clinical environment.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES ARCHITECTURE -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">Platform Highlights</p>
+      <h2 class="cs-headline rv">Key features built for Lynshia</h2>
+      <div class="cs-body cs-full rv">
+        <p>Combining empathetic design with high performance engineering using Next.js.</p>
+      </div>
+      <div class="feature-grid rv">
+        <div class="feature-card">
+          <div class="fc-icon">✨</div>
+          <div class="fc-title">Phase-Synced Recommendations</div>
+          <div class="fc-body">Dynamic dashboard delivering movement, nutrition, and lifestyle guidance customized to the user's active cycle phase.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">📦</div>
+          <div class="fc-title">Product Refill Reminders</div>
+          <div class="fc-body">Automated notifications prompting users to restock essential health products before their cycle begins.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">♿</div>
+          <div class="fc-title">WCAG 2.1 AA Compliance</div>
+          <div class="fc-body">Accessible contrast ratios, keyboard-traversable forms, screen reader optimizations, and aria-live announcements.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">⚡</div>
+          <div class="fc-title">React &amp; Next.js Architecture</div>
+          <div class="fc-body">Server-side rendering and static generation for fast page loads, snappy screen transitions, and offline support.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT SHOWCASE SCREENSHOTS -->
+  <section class="cs-section" id="showcase">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Product</p>
+      <h2 class="cs-headline rv">Screens from the Lynshia Web Application</h2>
+      <p class="cs-body rv" style="margin-bottom:0">Click any image to view full size.</p>
+
+      <!-- Row 1: 1 Big Image -->
+      <div class="img-grid one rv" style="margin-top:28px">
+        <div class="img-tile">
+          <img src="../images/lynshia1.jpg"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Lynshia App: Dashboard &amp; Cycle Phase Tracker">
+          <div class="img-ph" style="display:none">Dashboard &amp; Cycle Phase Tracker (lynshia1.jpg)</div>
+        </div>
+      </div>
+
+      <!-- Row 2: 2 Images Side-by-Side -->
+      <div class="img-grid two rv" style="margin-top:16px">
+        <div class="img-tile">
+          <img src="../images/lynshia2.jpg"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Lynshia App: Symptom Logging &amp; Insights">
+          <div class="img-ph" style="display:none">Symptom Logging &amp; Insights (lynshia2.jpg)</div>
+        </div>
+        <div class="img-tile">
+          <img src="../images/lynshia3.jpg"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Lynshia App: Move, Eat &amp; Lifestyle Recommendations">
+          <div class="img-ph" style="display:none">Lifestyle &amp; Nutrition Guide (lynshia3.jpg)</div>
+        </div>
+      </div>
+
+      <!-- Row 3: 2 Images Side-by-Side -->
+      <div class="img-grid two rv" style="margin-top:16px">
+        <div class="img-tile">
+          <img src="../images/lynshia4.jpg"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Lynshia App: Refill Reminders &amp; Stock Tracker">
+          <div class="img-ph" style="display:none">Refill Reminders &amp; Stock Tracker (lynshia4.jpg)</div>
+        </div>
+        <div class="img-tile">
+          <img src="../images/lynshia5.jpg"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Lynshia App: Community &amp; Expert Support Hub">
+          <div class="img-ph" style="display:none">Community &amp; Support Hub (lynshia5.jpg)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">Impact &amp; Achievements</p>
+      <h2 class="cs-headline rv">What we achieved in 11 months</h2>
+      <div class="cs-body cs-full rv">
+        <p>By prioritizing user accessibility and actionable phase-synced insights, Lynshia set a high benchmark for inclusive health applications.</p>
+      </div>
+      <div class="result-grid">
+        <div class="result-card rv">
+          <div class="rc-num">100%</div>
+          <div class="rc-label">WCAG 2.1 AA Accessibility Pass Rate</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">15+</div>
+          <div class="rc-label">User Study Validations</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">0 to 1</div>
+          <div class="rc-label">Shipped Startup Platform Built End-to-End</div>
+        </div>
+      </div>
+      <div class="callout rv" style="margin-top:40px">
+        <p>"Lynshia changed how I look at my cycle. Instead of just dreading my period, the app gives me real suggestions for what to eat and how to move every week."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section class="cs-section purple-light">
+    <div class="cs-inner">
+      <p class="sec-label rv" style="color:var(--purple-shadow)">Reflection</p>
+      <h2 class="cs-headline rv" style="color:#1f1f1f">Key takeaways as a Founder-Developer</h2>
+      <div class="reflection-grid rv">
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Accessibility from Day 1</h4>
+          <p>Building WCAG 2.1 AA compliance into the architecture from the start is infinitely easier than retrofitting code. High contrast and keyboard navigation elevated the product for everyone.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Full-Stack Ownership</h4>
+          <p>Wearing both designer and developer hats ensured zero design degradation during implementation, what was designed in Figma was built with precision in React/Next.js.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">Future Roadmap</span>
+          <h4>Predictive AI Symptom Alerts</h4>
+          <p>Integration of machine learning models to predict symptom flares and suggest proactive wellness adjustments ahead of time.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">Future Roadmap</span>
+          <h4>Wearable Device Syncing</h4>
+          <p>Connecting with smartwatches and ring trackers to pull sleep and HRV metrics directly into the cycle phase engine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT NAV -->
+  <div class="project-nav">
+    <div class="project-nav-inner">
+      <a href="dbmlms.html" class="pnav-link">
+        <span class="pnav-dir">← Previous</span>
+        <span class="pnav-title">S&amp;OP Academy</span>
+        <span class="pnav-cat">Product Design · Enterprise · LMS</span>
+      </a>
+      <a href="../index.html#work" class="pnav-back">All Projects</a>
+      <a href="quantumsoul.html" class="pnav-link next">
+        <span class="pnav-dir">Next →</span>
+        <span class="pnav-title">Quantum Soul Healing</span>
+        <span class="pnav-cat">UI/UX · Holistic Platform</span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">Arshia <em>Sandhu</em></span>
+    <div class="footer-links">
+      <a href="mailto:arshiasandhu7@outlook.com">Email</a>
+      <a href="https://linkedin.com/in/arshiasandhu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/arshiaaaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://behance.net/arshiasandhu" target="_blank" rel="noopener noreferrer">Behance</a>
+    </div>
+    <span class="footer-copy">© 2026 Arshia Sandhu</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+const qs=s=>document.querySelector(s);
+const qsa=s=>[...document.querySelectorAll(s)];
+
+/* progress bar */
+const bar=qs('#progressBar');
+function updateProgress(){const t=document.documentElement.scrollHeight-window.innerHeight;if(bar)bar.style.transform=`scaleX(${t>0?window.scrollY/t:0})`;}
+
+/* nav scroll */
+const nav=qs('#nav');
+function updateNav(){if(!nav)return;nav.style.background=window.scrollY>40?'#232323':'#2b2b2b';}
+
+/* reveal */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),parseInt(e.target.style.transitionDelay)||0);obs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -48px 0px'});
+qsa('.rv').forEach(el=>obs.observe(el));
+
+/* mobile nav */
+const burger=qs('#navBurger');const links=qs('#navLinks');
+if(burger&&links){
+  burger.addEventListener('click',()=>{const open=links.classList.toggle('open');const sp=burger.querySelectorAll('span');sp[0].style.transform=open?'translateY(6px) rotate(45deg)':'';sp[1].style.transform=open?'translateY(-6px) rotate(-45deg)':'';});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.querySelectorAll('span').forEach(s=>s.style.transform='');}));
+}
+
+/* 3D TILT EFFECT FOR OVERVIEW CARD */
+const card = qs('#tiltCard');
+if(card){
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Convert to -1 to +1 range
+    const xPercent = (x / rect.width - 0.5) * 2;
+    const yPercent = (y / rect.height - 0.5) * 2;
+    
+    // Tilt degree cap
+    const tiltX = yPercent * -8;
+    const tiltY = xPercent * 12;
+    
+    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+    card.style.boxShadow = `${-tiltY * 1.5}px ${tiltX * 1.5}px 30px rgba(0,0,0,0.3)`;
+  });
+  
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+    card.style.boxShadow = `none`;
+  });
+}
+
+/* lightbox */
+const tiles=qsa('.img-tile img');
+const lb=qs('#lightbox');
+const lbImg=qs('#lbImg');
+let lbIdx=0;
+const lbSrcs=[];
+tiles.forEach((img,i)=>{
+  if(img.src) lbSrcs.push({src:img.src,alt:img.alt});
+  img.addEventListener('click',()=>{lbIdx=i;openLb(i);});
+});
+function openLb(i){lbImg.src=lbSrcs[i]?.src||'';lbImg.alt=lbSrcs[i]?.alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+qs('#lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+qs('#lbPrev').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx-1+lbSrcs.length)%lbSrcs.length;openLb(lbIdx);});
+qs('#lbNext').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx+1)%lbSrcs.length;openLb(lbIdx);});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbSrcs.length)%lbSrcs.length;openLb(lbIdx);}if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbSrcs.length;openLb(lbIdx);}});
+
+window.addEventListener('scroll',()=>{updateProgress();updateNav();},{passive:true});
+updateProgress();updateNav();
+})();
+</script>
+</body>
+</html>

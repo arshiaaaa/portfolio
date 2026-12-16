@@ -1,0 +1,44 @@
+/* ═══════════════════════════════════════════════════════════
+   PROCESS — five steps along a curvy road, one pastel car parked at each stop (process.js).
+   Desktop: three cards on top, two below, with the road winding between the rows.
+   Phones: one column, with the road winding down the left side.
+   Without JS the five steps are simply five cards.
+═══════════════════════════════════════════════════════════ */
+.pr-hint{margin:10px 0 0;font-size:16px;line-height:1.6;color:var(--text-2,#bbb);max-width:520px}
+
+.steps{position:relative;list-style:none;margin:var(--s6,48px) 0 0;padding:0 0 10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:28px;row-gap:250px}
+.step{position:relative;z-index:1;min-width:0}
+.step:nth-child(1){grid-column:1/3}
+.step:nth-child(2){grid-column:3/5}
+.step:nth-child(3){grid-column:5/7}
+.step:nth-child(4){grid-column:4/6;grid-row:2}   /* the road comes back right-to-left, so 4 sits on the right */
+.step:nth-child(5){grid-column:2/4;grid-row:2}
+.steps:not(.road-on){row-gap:34px}
+
+/* the card */
+.sn{position:relative;height:100%;box-sizing:border-box;padding:24px 22px 24px;border-radius:20px;color:#1f1f1f;
+  background:var(--t);border:3px solid var(--c);box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.sn-label{margin:0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#2a2a2a}
+.sn-num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#1f1f1f;color:#fff;font-size:13px;letter-spacing:0}
+.sn-title{margin:10px 0 0;font-size:clamp(18px,1.8vw,22px);font-weight:900;line-height:1.2;color:#1f1f1f}
+.sn-desc{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#2a2a2a}
+.tools{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.tools li{padding:6px 12px;background:var(--c);border-radius:99px;font-size:13px;font-weight:800;line-height:1.25;color:#1f1f1f}
+
+/* the road layer (built by process.js) */
+.rd{position:absolute;z-index:0;top:0;pointer-events:none}
+.rd svg{display:block;overflow:visible}
+.rd-car{position:absolute;left:0;top:0;width:72px;height:38px;margin:-19px 0 0 -36px;will-change:transform,opacity;transform-origin:50% 50%;opacity:0}
+.rd-car svg{width:72px;height:38px}
+.road-on .step{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.road-on .step:hover{transform:translateY(-4px)}
+
+/* tablet + phone: one column, the road runs down the left */
+@media(max-width:1000px){
+  .steps{grid-template-columns:minmax(0,1fr);row-gap:34px;max-width:640px;padding-left:66px}
+  .step:nth-child(n){grid-column:1;grid-row:auto}
+}
+@media(max-width:420px){.steps{padding-left:58px}.sn{padding:20px 16px}}
+@media(prefers-reduced-motion:reduce){.rd-car{display:none}.road-on .step,.road-on .step:hover{transition:none;transform:none}}
+@media(forced-colors:active){.sn{border:2px solid CanvasText}.rd{display:none}.tools li{border:1px solid CanvasText}}
+@media print{.rd{display:none}}

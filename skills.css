@@ -1,0 +1,68 @@
+/* ═══════════════════════════════════════════════════════════
+   SKILLS — a pegboard with three tools hung on it
+   Pure HTML + CSS. All content is always visible; hover adds depth.
+═══════════════════════════════════════════════════════════ */
+.pegboard{position:relative;margin-top:var(--s6,48px);padding:30px 42px 40px;border-radius:24px;border:14px solid #6a4a30;
+  border-image:none;background-color:#252321;
+  background-image:radial-gradient(circle at center,#0b0a09 0 3px,rgba(255,255,255,.07) 3px 5px,transparent 5.5px);background-size:32px 32px;background-position:16px 16px;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.55),inset 0 0 0 3px rgba(255,255,255,.06),0 30px 60px rgba(0,0,0,.5),0 0 0 3px #4a331f}
+.bench{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.station{position:relative;display:flex;flex-direction:column;--ink:#1f1f1f}
+.st-core{--tint:#fef9a9;--tilt:-12deg}
+.st-edge{--tint:#d4a9fe;--tilt:9deg}
+.st-lens{--tint:#89f1ff;--tilt:-8deg}
+
+/* the tool and the pegs it hangs on */
+.hang{position:relative;height:178px;display:flex;justify-content:center;align-items:center;transform:rotate(var(--tilt))}
+.peg{position:absolute;left:50%;width:66px;height:8px;margin-left:-33px;border-radius:5px;background:linear-gradient(#e3e6ea,#8b9199);box-shadow:0 3px 3px rgba(0,0,0,.3)}
+.peg.p1{top:40px}
+.peg.p2{top:125px}
+.hang svg{position:absolute;left:50%;top:2px;width:92px;height:184px;margin-left:-46px;overflow:visible}
+.sil{filter:brightness(0) invert(1);opacity:.11;z-index:0}
+.tool{z-index:2;filter:drop-shadow(4px 6px 3px rgba(0,0,0,.5));transform-origin:50% 25%;
+  transition:transform .32s var(--ease-bounce,cubic-bezier(.34,1.56,.64,1)),filter .32s}
+.station:hover .tool{transform:translate(-4px,-14px) rotate(-4deg) scale(1.1);filter:drop-shadow(10px 18px 9px rgba(0,0,0,.55))}
+
+/* the tag pinned under each tool */
+.tag{position:relative;margin-top:6px;flex:1;background:var(--tint);color:#1f1f1f;border-radius:16px;padding:30px 22px 22px;box-shadow:0 5px 0 rgba(0,0,0,.14),0 14px 24px rgba(0,0,0,.28);
+  transition:transform .3s var(--ease-bounce,cubic-bezier(.34,1.56,.64,1))}
+.station:hover .tag{transform:translateY(-4px)}
+.tag::before{content:'';position:absolute;top:9px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a9aeb6 60%,#6f757d);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.tag-kick{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#2b2b2b}
+.tag h3{margin:0 0 8px;font-size:22px;font-weight:900;line-height:1.15;letter-spacing:-.01em;color:#1f1f1f}
+.tag p.tag-desc{margin:0 0 14px;font-size:15px;line-height:1.6;color:#1f1f1f}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.chips li{font-size:13px;font-weight:800;color:#1f1f1f;background:rgba(255,255,255,.72);padding:4px 11px;border-radius:9px;border-bottom:2px solid rgba(0,0,0,.14)}
+
+@media(max-width:1000px){
+  .pegboard{padding:40px 28px 36px}
+  .bench{gap:22px}
+  .tag{padding:28px 18px 20px}
+  .tag h3{font-size:20px}
+}
+@media(max-width:820px){
+  .pegboard{border-width:10px;border-radius:20px;padding:30px 16px 24px}
+  .bench{grid-template-columns:1fr;gap:26px}
+  .station{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:14px;align-items:start}
+  .hang{height:160px}
+  .peg{width:52px;margin-left:-26px}
+  .peg.p1{top:40px}
+  .peg.p2{top:100px}
+  .hang svg{width:66px;height:132px;margin-left:-33px;top:12px}
+  .tag{margin-top:0}
+}
+@media(max-width:420px){
+  .station{grid-template-columns:84px minmax(0,1fr);column-gap:10px}
+  .hang svg{width:54px;height:108px;margin-left:-27px}
+  .peg{width:44px;margin-left:-22px}
+  .peg.p1{top:34px}.peg.p2{top:84px}
+  .hang{height:136px}
+}
+@media(prefers-reduced-motion:reduce){.station:hover .tool{transform:none;filter:drop-shadow(4px 6px 3px rgba(0,0,0,.5))}.station:hover .tag{transform:none}}
+@media(forced-colors:active){.pegboard{border:4px solid CanvasText;background-image:none}.tag{border:2px solid CanvasText}.peg{background:CanvasText}.chips li{border:1px solid CanvasText}}
+@media print{.pegboard{background-image:none;box-shadow:none;border-width:2px}.station:hover .tool{transform:none}}
+
+/* wider than the text column on large screens, so more pills fit per line */
+@media(min-width:1040px){
+  .pegboard{width:min(1280px,calc(100vw - 48px));margin-left:calc(50% - min(640px,50vw - 24px))}
+}

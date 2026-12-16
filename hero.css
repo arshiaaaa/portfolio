@@ -1,0 +1,15 @@
+/* ═══════════════════════════════════════════════════════════
+   HERO — four quick facts as flat outlined tags,
+   and floating icons that drift a little with the mouse.
+═══════════════════════════════════════════════════════════ */
+/* ── quick facts: solid pastel pills, fully round ── */
+.hero-pills{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:760px;margin:0 auto var(--s5,40px);padding:0}
+.hero-pill{display:inline-flex;align-items:center;gap:7px;margin:0;padding:8px 15px;border:0;border-radius:999px;box-shadow:none;transform:none;cursor:default;
+  font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}
+@media(max-width:520px){.hero-pills{gap:8px;max-width:340px}.hero-pill{font-size:13px;padding:7px 15px}}
+@media(forced-colors:active){.hero-pill{border:2px solid CanvasText}}
+
+/* ── icons drift a little with the mouse (hero.js sets --mx / --my, -1 to 1) ── */
+.hi{translate:calc(var(--mx,0) * var(--d,10px) * -1) calc(var(--my,0) * var(--d,10px) * -1)}
+.hi:nth-child(4n+1){--d:8px}.hi:nth-child(4n+2){--d:14px}.hi:nth-child(4n+3){--d:10px}.hi:nth-child(4n+4){--d:16px}
+@media(prefers-reduced-motion:reduce){.hi{translate:none}}

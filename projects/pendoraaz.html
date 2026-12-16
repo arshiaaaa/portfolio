@@ -1,1219 +1,952 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pendoraaz Case Study</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pendoraaz: Digital Jewelry Showcase &amp; E-Commerce Catalog. A case study by Arshia Sandhu.">
+<title>Pendoraaz · Case Study | Arshia Sandhu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#1f1f1f;
+  --bg-pink-subtle:#1f1f1f;
+  --bg2:#2b2b2b;
+  --bg2-pink-subtle:#2b2b2b;
+  --bg3:#383838;
+  --bg4:#4a4a4a;
+  --text:#ffffff;--text-2:rgba(255, 255, 255, 0.809);--text-3:rgba(255, 255, 255, 0.824);
+  --border:rgba(255,255,255,.10);
+  --pink:#fca0b6;
+  --pink-light:#fab3db;
+  --pink-dim:rgba(252, 160, 182, 0.22);
+  --pink-shadow:#c47184;
+  --green:#58cc02;
+  --font:'Nunito','Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --ease:cubic-bezier(0.25,0.1,0.25,1);
+  --ease-out:cubic-bezier(0.0,0.0,0.2,1);
+  --ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --r:16px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+ul{list-style:none}
+::-webkit-scrollbar{width:0}
 
-  <style>
-    /* Global */
-    :root {
-      --dark-bg: #121212;
-      --text-color: #FFFFFF;
-      --pink-highlight: #fab3db;
-      --green-smiley: #caf291;
-      --btn-bg: #dac7f9;
-      --btn-text: #1A1A1A;
-      --font-family: 'Montserrat', sans-serif;
-    }
+/* ACCESSIBILITY SKIP LINK */
+.skip-link{position:absolute;top:-40px;left:10px;background:var(--pink);color:#1f1f1f;padding:8px 16px;z-index:10000;font-weight:800;border-radius:8px;transition:top .2s}
+.skip-link:focus{top:10px}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-    
-    html {
-      margin: 0;
-      padding: 0;
-    }
+/* PROGRESS */
+.progress-bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--pink);transform:scaleX(0);transform-origin:left;z-index:1000;pointer-events:none}
 
-    body {
-      font-family: var(--font-family);
-      background-color: var(--dark-bg);
-      color: #f0f0f0;
-      line-height: 1.6;
-      overflow-x: hidden;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:999;height:56px;background:var(--bg2);border-bottom:2px solid var(--bg3);display:flex;align-items:center;justify-content:space-between;padding:0 32px;transition:background .3s;}
+.nav-logo{font-size:18px;font-weight:900;letter-spacing:-.01em;color:var(--text)}
+.nav-logo em{font-style:normal;color:var(--pink)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{font-size:13px;font-weight:700;color:var(--text-2);padding:7px 14px;border-radius:12px;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--text);background:var(--bg3)}
+.nav-cta{font-size:13px;font-weight:800;color:#1f1f1f !important;background:#fab3db;padding:8px 20px;border-radius:12px;border-bottom:3px solid #c47daa;transition:transform .1s;}
+.nav-cta:hover{transform:translateY(-1px)}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
 
-    .container {
-max-width: 1200px;
-margin: 0 auto;
-padding: 0 20px;
+/* REVEAL */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
+.rv.show{opacity:1;transform:translateY(0)}
+
+/* ── HERO BANNER ── */
+.case-hero{
+  min-height:70vh;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;
+  padding:100px 40px 60px;
+  background:#20201f;
+  position:relative;overflow:hidden;
+}
+.case-hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 60%,rgba(252,160,182,.2),transparent);
+  pointer-events:none;
+}
+.back-btn{
+  position:absolute;top:72px;left:40px;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:13px;font-weight:800;
+  color:var(--text-2);
+  background:var(--bg2);
+  border:2px solid var(--bg3);border-bottom:3px solid var(--bg3);
+  padding:8px 16px;border-radius:12px;
+  transition:transform .1s,border-color .2s,color .2s;
+  z-index:2;
+}
+.back-btn:hover{transform:translateY(-2px);border-color:rgba(252,160,182,0.4);color:var(--pink)}
+.back-btn::before{content:'←';font-size:16px}
+.case-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;
+  color:#111;background:var(--pink-light);
+  padding:4px 14px;border-radius:8px;border-bottom:2px solid var(--pink-shadow);
+  margin-bottom:20px;
+}
+.case-title{
+  font-size:clamp(40px,8vw,100px);font-weight:900;
+  letter-spacing:-.04em;line-height:.95;
+  color:#fff;margin-bottom:16px;
+}
+.case-title span{color:var(--pink)}
+.case-subtitle{
+  font-size:clamp(15px,1.8vw,18px);font-weight:400;
+  color:rgba(255,255,255,.6);max-width:580px;
+  margin:0 auto 36px;line-height:1.6;
+}
+.case-meta-row{
+  display:flex;align-items:center;gap:12px;
+  flex-wrap:wrap;justify-content:center;
+  margin-bottom:40px;
+}
+.meta-pill{
+  font-size:12px;font-weight:700;
+  padding:6px 16px;border-radius:980px;
+  background:rgba(252,160,182,.12);
+  border:1.5px solid rgba(252,160,182,.30);
+  color:rgba(255,255,255,.85);
+}
+.case-live-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;font-weight:900;
+  color:#111;background:var(--pink-light);
+  padding:12px 24px;border-radius:14px;
+  border-bottom:4px solid var(--pink-shadow);
+  transition:transform .1s,border-bottom-width .1s;
+}
+.case-live-btn:hover{transform:translateY(-2px)}
+.case-live-btn:active{transform:translateY(2px);border-bottom-width:1px}
+
+/* Banner Image Tint Wrapper */
+.case-hero-img-wrapper {
+  width: 100%;
+  max-width: 960px;
+  margin: 40px auto 0;
+  padding: 16px;
+  border-radius: 28px;
+  position: relative;
+  z-index: 1;
 }
 
-/* Header Styling */
-.main-header {
-background-color: #fedeed; 
-padding: 8px 0;
-border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+.case-hero-img{
+  width:100%;
+  border-radius:20px;overflow:hidden;
+  border:2px solid rgba(255,255,255,.08);
+  box-shadow:0 40px 80px rgba(0,0,0,.6);
+}
+.case-hero-img img{width:100%;display:block;object-fit:cover}
+.case-hero-img-ph{
+  width:100%;aspect-ratio:16/8;
+  background:linear-gradient(135deg,#2b2b2b,#383838);
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;font-weight:700;color:rgba(255,255,255,.3);
 }
 
-.main-header .container {
-display: flex;
-justify-content: space-between;
-align-items: center;
+/* ── STAT BAR ── */
+.stat-bar{
+  background:var(--bg2);border-top:2px solid var(--bg3);border-bottom:2px solid var(--bg3);
+  padding:32px 80px;
+}
+.stat-bar-inner{
+  max-width:900px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+}
+.stat-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:20px 24px;text-align:center;
+}
+.stat-num{font-size:32px;font-weight:900;color:var(--pink);line-height:1}
+.stat-label{font-size:12px;font-weight:700;color:var(--text-3);margin-top:4px}
+
+/* ── OVERVIEW ── */
+.overview{
+  max-width:1100px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 340px;
+  gap:48px;padding:80px;align-items:start;
+  perspective: 1000px;
+}
+.sec-label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:16px;}
+.sec-label::before{content:'';display:block;width:20px;height:3px;background:var(--pink);border-radius:2px}
+.overview-headline{font-size:clamp(28px,3.5vw,44px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:20px}
+.overview-body{font-size:16px;line-height:1.8;color:var(--text-2);margin-bottom:24px}
+.overview-body p+p{margin-top:16px}
+
+/* 3D TILT OVERVIEW CARD */
+.overview-card{
+  background:var(--bg2);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:28px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+  will-change: transform;
+}
+.oc-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--pink);margin-bottom:16px;display:block}
+.oc-row{padding:10px 0;border-bottom:1px solid var(--bg3);display:flex;flex-direction:column;gap:3px}
+.oc-row:last-child{border-bottom:none}
+.oc-key{font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.06em}
+.oc-val{font-size:13px;font-weight:700;color:var(--text)}
+.tech-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+.tech-pill{
+  font-size:11px;font-weight:800;
+  color:#111;background:var(--pink-light);
+  border:2px solid var(--pink-light);border-bottom:3px solid var(--pink-shadow);
+  padding:4px 12px;border-radius:8px;
 }
 
-.logo a {
-font-size: 28px;
-font-weight: 200;
-color: black; 
-text-decoration: none;
-letter-spacing: 1px;
-font-family: "Luckiest Guy", cursive;
+/* ── SECTION TEMPLATE ── */
+.cs-section{
+  padding:80px;
+  border-top:2px solid var(--bg3);
+}
+.cs-section.alt{background:var(--bg2)}
+.cs-section.pink-light{
+  background:linear-gradient(135deg,#ffffff,#fca0b6);
+}
+.cs-inner{max-width:1100px;margin:0 auto}
+.cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.cs-grid.thirds{grid-template-columns:repeat(3,1fr)}
+.cs-full{max-width:780px}
+
+.cs-headline{font-size:clamp(24px,3vw,38px);font-weight:900;letter-spacing:-.02em;color:var(--text);line-height:1.1;margin-bottom:16px}
+.cs-section.pink-light .cs-headline{color:#1f1f1f}
+.cs-body{font-size:15px;line-height:1.8;color:var(--text-2);margin-bottom:20px}
+.cs-body p+p{margin-top:14px}
+.cs-section.pink-light .cs-body{color:rgba(0,0,0,.6)}
+
+/* insight card */
+.insight-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.insight-card:hover{transform:translateY(-4px);border-color:rgba(252,160,182,.4);border-bottom-color:var(--pink-shadow)}
+.ic-icon{font-size:28px;margin-bottom:12px}
+.ic-title{font-size:15px;font-weight:900;color:var(--text);margin-bottom:8px}
+.ic-body{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* feature cards */
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+.feature-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:28px 24px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(252,160,182,.4);border-bottom-color:var(--pink-shadow)}
+.fc-icon{font-size:32px;margin-bottom:12px}
+.fc-title{font-size:16px;font-weight:900;color:var(--pink);margin-bottom:8px}
+.fc-body{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* process steps */
+.process-steps{display:flex;flex-direction:column;gap:16px;margin-top:24px}
+.ps-row{
+  display:grid;grid-template-columns:40px 1fr;gap:16px;
+  align-items:start;
+}
+.ps-num{
+  width:40px;height:40px;border-radius:12px;
+  background:var(--pink-dim);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  flex-shrink:0;
+}
+.ps-content h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px}
+.ps-content p{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* check list */
+.check-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.check-item{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6;color:var(--text-2)}
+.check-item::before {
+  content: '🩷';
+  font-size: 13px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.check-list.blue-hearts .check-item::before {
+  content: '💙';
 }
 
-.glow {
-background: black;
-background-clip: text;
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-color: transparent; 
-font-weight: 200;
-padding-top: 8px;
+/* callout */
+.callout{
+  background:var(--pink-dim);border:2px solid rgba(252,160,182,.25);border-left:4px solid var(--pink);
+  border-radius:12px;padding:20px 24px;margin:24px 0;
+}
+.callout p{font-size:15px;font-weight:700;color:var(--text);line-height:1.6;font-style:italic}
+
+/* IMAGE GRID & FIXES */
+.img-grid{
+  display:grid;gap:16px;margin-top:28px;
+}
+.img-grid.one{grid-template-columns:1fr}
+.img-grid.two{grid-template-columns:1fr 1fr}
+
+.img-tile{
+  border-radius:var(--r);overflow:hidden;
+  border:2px solid var(--bg3);
+  background:var(--bg2);
+  cursor:pointer;
+  transition:transform .2s var(--ease-bounce), border-color .2s;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.img-tile:hover{transform:scale(1.015); border-color:var(--pink)}
+.img-tile img, .img-tile video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.img-ph{
+  aspect-ratio:16/9;
+  width:100%;
+  background:linear-gradient(135deg,var(--bg2),var(--bg3));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:700;color:var(--text-3);
 }
 
-.mobile-toggle {
-display: none;
-font-size: 28px;
-color: black;
-cursor: pointer;
-background: none;
-border: none;
-padding-bottom: 5px;
+/* result cards */
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.result-card{
+  border-radius:var(--r);padding:28px 24px;text-align:center;
+  border:2px solid transparent;border-bottom:4px solid transparent;
+  transition:transform .15s var(--ease-bounce);
+}
+.result-card:hover{transform:translateY(-4px)}
+.result-card:nth-child(1){background:linear-gradient(135deg,#fce8f3,#f5d0e8);border-color:rgba(212,119,168,.3);border-bottom-color:rgba(180,80,130,.4)}
+.result-card:nth-child(2){background:linear-gradient(135deg,#e8f0fc,#d0dff5);border-color:rgba(106,170,212,.3);border-bottom-color:rgba(70,130,180,.4)}
+.result-card:nth-child(3){background:linear-gradient(135deg,#f0ffe8,#d8f5d0);border-color:rgba(114,196,82,.3);border-bottom-color:rgba(80,160,50,.4)}
+.rc-num{font-size:40px;font-weight:900;color:#1f1f1f;line-height:1}
+.rc-label{font-size:13px;font-weight:800;color:rgba(0,0,0,.55);margin-top:6px}
+
+/* reflection */
+.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:24px}
+.refl-card{
+  background:var(--bg);border-radius:var(--r);
+  border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  padding:24px;
+}
+.refl-tag{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:8px;margin-bottom:10px;display:inline-block}
+.rt-learned{background:var(--pink-dim);color:var(--pink)}
+.rt-next{background:rgba(88,204,2,.12);color:var(--green)}
+.refl-card h4{font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px}
+.refl-card p{font-size:13px;line-height:1.7;color:var(--text-2)}
+
+/* nav between projects */
+.project-nav{
+  background:var(--bg2);border-top:2px solid var(--bg3);
+  padding:48px 80px;
+}
+.project-nav-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;justify-content:space-between;align-items:center;gap:24px;
+}
+.pnav-link{
+  display:flex;flex-direction:column;gap:4px;
+  padding:20px 24px;border-radius:var(--r);
+  background:var(--bg);border:2px solid var(--bg3);border-bottom:4px solid var(--bg3);
+  flex:1;max-width:280px;
+  transition:transform .15s var(--ease-bounce),border-color .2s;
+}
+.pnav-link:hover{transform:translateY(-4px);border-color:rgba(252,160,182,.4);border-bottom-color:var(--pink-shadow)}
+.pnav-dir{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:4px}
+.pnav-title{font-size:16px;font-weight:900;color:var(--text)}
+.pnav-cat{font-size:12px;color:var(--text-3)}
+.pnav-link.next{text-align:right}
+.pnav-back{
+  font-size:13px;font-weight:800;color:var(--pink);
+  display:flex;align-items:center;gap:6px;
+}
+.pnav-back:hover{text-decoration:underline}
+
+/* FOOTER */
+.footer{background:var(--bg2);border-top:2px solid var(--bg3);padding:32px 80px}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-logo{font-size:16px;font-weight:900;color:var(--text)}
+.footer-logo em{font-style:normal;color:var(--pink)}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.footer-links a{font-size:13px;font-weight:700;color:var(--text-3);transition:color .2s}
+.footer-links a:hover{color:var(--pink)}
+.footer-copy{font-size:12px;font-weight:700;color:var(--text-3)}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:24px}
+.lightbox.open{display:flex}
+.lightbox-img{max-width:92vw;max-height:88vh;object-fit:contain;border-radius:12px;box-shadow:0 24px 64px rgba(0,0,0,.7)}
+.lb-close{position:absolute;top:20px;right:24px;font-size:32px;color:#fff;cursor:pointer;font-weight:700;transition:color .2s}
+.lb-close:hover{color:var(--pink)}
+.lb-prev,.lb-next{position:absolute;top:50%;transform:translateY(-50%);font-size:32px;color:rgba(255,255,255,.6);cursor:pointer;padding:16px;transition:color .2s;user-select:none}
+.lb-prev{left:12px}.lb-next{right:12px}
+.lb-prev:hover,.lb-next:hover{color:var(--pink)}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  .overview{grid-template-columns:1fr;padding:60px 40px}
+  .stat-bar{padding:32px 40px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .cs-section{padding:60px 40px}
+  .cs-grid{grid-template-columns:1fr}
+  .cs-grid.thirds{grid-template-columns:1fr 1fr}
+  .feature-grid{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr 1fr}
+  .reflection-grid{grid-template-columns:1fr}
+  .project-nav{padding:48px 40px}
+  .footer{padding:24px 40px}
+}
+@media(max-width:680px){
+  .nav-links{display:none}.nav-burger{display:flex}
+  .nav-links.open{display:flex;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:var(--bg2);border-bottom:2px solid var(--bg3);padding:24px;gap:4px}
+  .nav-links.open a{font-size:17px;padding:10px 14px}
+  .case-hero{padding:90px 24px 50px}
+  .back-btn{top:64px;left:20px}
+  .stat-bar{padding:24px 20px}
+  .stat-bar-inner{grid-template-columns:1fr 1fr}
+  .overview{padding:48px 24px}
+  .cs-section{padding:48px 24px}
+  .cs-grid.thirds{grid-template-columns:1fr}
+  .result-grid{grid-template-columns:1fr}
+  .img-grid.two{grid-template-columns:1fr}
+  .project-nav{padding:40px 24px}
+  .project-nav-inner{flex-direction:column;align-items:stretch}
+  .pnav-link.next{text-align:left}
+  .footer{padding:24px}
+  .footer-inner{flex-direction:column;align-items:flex-start;gap:12px}
 }
 
-.navbar {
-position: sticky;
-top: 0;
-z-index: 1000;
+@media(max-width:680px){.stat-card{padding:16px 10px}.stat-num{font-size:clamp(20px,6.4vw,32px);overflow-wrap:anywhere}.stat-label{overflow-wrap:anywhere}}
+/* tap targets and small-screen comfort */
+.nav-links a.nav-cta:hover,.nav-links a.nav-cta:active{background:#fab3db;color:#1f1f1f}
+@media(max-width:900px){
+  .nav-logo{display:inline-block;padding:11px 0}
+  .bt-cta,.back-link,.mode-btn,.pnav-back{display:inline-flex;align-items:center;min-height:44px}
+  .nav-burger{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  footer a,.footer a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
 }
-
-.main-nav ul {
-list-style: none;
-display: flex;
-}
-
-.main-nav ul li {
-margin-left: 1.2rem;
-}
-
-.main-nav ul li a {
-color: black;
-text-decoration: none;
-font-weight: 600;
-font-size: 0.9rem;
-transition: color 0.3s ease;
-position: relative;
-padding: 8px;
-}
-
-.main-nav ul li a:hover {
-background-color: #121212;
-color:#fab3db;
-border-radius: 10px;
-}
-
-.notification {
-background-color: var(--pink-highlight);
-color: var(--text-color);
-font-size: 10px;
-padding: 2px 5px;
-border-radius: 50%;
-position: absolute;
-top: -5px;
-right: -10px;
-}
-
-.header-actions {
-display: flex;
-align-items: center;
-gap: 15px;
-}
-
-.btn {
-display: inline-block;
-padding: 12px 25px;
-border-radius: 20px;
-text-decoration: none;
-font-weight: bold;
-font-size: 15px;
-transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-.btn-primary {
-padding-top: 8px;
-background-color: black;
-color: #fab3db;
-border: none;
-box-shadow: #ba0e72;
-}
-
-.btn-primary:hover {
-transform: scale(1.02);
-/* background-color: #fab3db;
-color: black; */
-}
-
-    a.back-link {
-      display: inline-block;
-      margin: 2rem 0 1rem 2rem;
-      color: #fca0b6;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      text-align: left;
-    }
-
-    .cover h1 {
-      font-weight: 900;
-      font-size: clamp(2rem, 8vw, 3.5rem);
-      margin: 1rem 0;
-    }
-
-    .cover img {
-      width: 90%;
-      max-width: 1000px;
-      height: auto;
-      object-fit: cover;
-      border-radius: 1rem;
-      margin: 2rem auto;
-      box-shadow: 0 4px 12px rgba(250, 179, 219, 0.4);
-      display: block;
-    }
-
-    .case-study {
-      max-width: 1200px;
-      margin: auto;
-      padding: 40px 20px 60px;
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-    }
-
-    /* Project Intro Section */
-    .project-intro {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 40px;
-      padding: 20px;
-      text-align: left;
-    }
-
-    .intro-left {
-      flex: 1 1 55%;
-      min-width: 0;
-    }
-
-    .intro-left h1 {
-      font-size: clamp(1.8rem, 5vw, 2.5rem);
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-
-    .intro-left p {
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      line-height: 1.7;
-      margin-bottom: 20px;
-      color: #d0d0d0;
-    }
-
-    .cta-btn {
-      display: inline-block;
-      background-color: #fca0b6;
-      color: #121212;
-      font-weight: 600;
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 30px;
-      transition: all 0.3s ease;
-      font-size: clamp(0.9rem, 2vw, 1rem);
-    }
-
-    .cta-btn:hover {
-      background-color: #f88aa3;
-      transform: scale(1.05);
-    }
-
-    .intro-right {
-      flex: 1 1 40%;
-      border-left: 1px solid rgba(255, 255, 255, 0.3);
-      padding-left: 30px;
-      min-width: 0;
-    }
-
-    .intro-right h3 {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      font-weight: 700;
-      margin-bottom: 20px;
-      margin-top: 0;
-      text-transform: uppercase;
-      color: #fca0b6;
-    }
-
-    .intro-right ul {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 20px 0;
-    }
-
-    .intro-right li {
-      font-size: clamp(0.85rem, 2vw, 1rem);
-      margin-bottom: 12px;
-      color: #d0d0d0;
-      line-height: 1.6;
-    }
-
-    .tech-stack {
-      margin-top: 15px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .pill {
-      background: #fabcca;
-      color: black;
-      border: 1px solid #444;
-      padding: 6px 12px;
-      border-radius: 9999px;
-      font-size: clamp(0.75rem, 1.5vw, 0.85rem);
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      transition: all 0.2s ease-in-out;
-      white-space: nowrap;
-    }
-
-    .pill:hover {
-      background: #fca0b6;
-      color: #121212;
-      border-color: #fca0b6;
-    }
-
-    /* Section Styling */
-    .section {
-      display: flex;
-      gap: 40px;
-      align-items: flex-start;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      padding: 0 20px 50px;
-      text-align: left;
-    }
-
-    .section-heading {
-      flex: 0 0 35%;
-      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-      font-weight: 700;
-      color: #fca0b6;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .section-content {
-      flex: 1 1 65%;
-      font-size: clamp(0.9rem, 2vw, 1rem);
-      font-weight: 300;
-      color: #d0d0d0;
-      line-height: 1.7;
-    }
-
-    .section-content ul {
-      margin-top: 15px;
-      padding-left: 20px;
-    }
-
-    .section-content li {
-      margin-bottom: 10px;
-    }
-
-    strong {
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    /* Project Showcase */
-    .project-showcase {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 15px;
-      padding: 0 20px;
-    }
-
-    .project-showcase img {
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-      object-fit: cover;
-      cursor: pointer;
-      transition: transform 0.3s ease;
-    }
-
-    .project-showcase img:hover {
-      transform: scale(1.02);
-    }
-
-    .project-showcase img:nth-child(1),
-    .project-showcase img:nth-child(2) {
-      grid-column: span 3;
-    }
-
-    .project-showcase img:nth-child(3),
-    .project-showcase img:nth-child(4),
-    .project-showcase img:nth-child(5) {
-      grid-column: span 2;
-    }
-
-    /* Lightbox */
-    .lightbox {
-      display: none;
-      position: fixed;
-      z-index: 9999;
-      padding: 20px;
-      left: 0;
-      top: 0;
-      width: 100%;
-      height: 100%;
-      background-color: rgba(0, 0, 0, 0.95);
-      backdrop-filter: blur(6px);
-    }
-
-    .lightbox-content {
-      margin: auto;
-      display: block;
-      max-width: 90%;
-      max-height: 85vh;
-      object-fit: contain;
-      border-radius: 10px;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .lightbox .close {
-      position: absolute;
-      top: 20px;
-      left: 35px;
-      color: #fff;
-      font-size: 40px;
-      font-weight: bold;
-      cursor: pointer;
-      z-index: 10000;
-    }
-
-    .lightbox .prev,
-    .lightbox .next {
-      cursor: pointer;
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      padding: 16px;
-      color: #fff;
-      font-weight: bold;
-      font-size: 40px;
-      user-select: none;
-      transition: 0.3s;
-      z-index: 10000;
-    }
-
-    .lightbox .prev {
-      left: 20px;
-    }
-
-    .lightbox .next {
-      right: 20px;
-    }
-
-    .lightbox .prev:hover,
-    .lightbox .next:hover,
-    .lightbox .close:hover {
-      color: #fca0b6;
-    }
-
-    /* Footer */
-    .main-footer {
-      background-color: #fedeed;
-      padding: 2rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-      width: 100%;
-    }
-
-    .main-footer .container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 30px;
-    }
-
-    .main-footer .footer-left .logo a {
-      font-size: 24px;
-      font-weight: 200;
-      color: black;
-      text-decoration: none;
-      font-family: "Luckiest Guy", cursive;
-      display: block;
-      margin-bottom: 12px;
-    }
-
-    .footer-socials {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .footer-socials a {
-      color: black;
-      font-size: 22px;
-      transition: all 0.3s ease;
-    }
-
-    .footer-socials a:hover {
-      color: #fab3db;
-      transform: scale(1.2);
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      align-items: center;
-    }
-
-    .footer-nav a {
-      color: black;
-      text-decoration: none;
-      font-weight: 600;
-      padding: 8px 12px;
-      border-radius: 10px;
-      transition: all 0.3s ease;
-      font-size: 0.9rem;
-    }
-
-    .footer-nav a:hover {
-      background-color: #121212;
-      color: #fab3db;
-    }
-
-    @media (max-width: 1100px) {
-
-      .logo a {
-        font-size: 24px;
-      }
-
-      .header-actions .btn {
-        padding: 8px 16px;
-        font-size: 14px;
-      }
-    }
-
-    /* Tablet Styles */
-    @media (max-width: 1024px) {
-      .main-header .container {
-        padding: 0 15px;
-      }
-
-      .project-intro {
-        gap: 30px;
-      }
-
-      .intro-right {
-        padding-left: 20px;
-      }
-
-      .section {
-        gap: 30px;
-        padding: 0 15px 40px;
-      }
-
-      .section-heading {
-        flex: 0 0 40%;
-      }
-    }
-
-    /* Mobile Navigation */
-    @media (max-width: 1036px) {
-      .mobile-toggle {
-        display: block;
-        /* position: absolute; */
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 1002;
-      }
-
-      .main-nav {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 1001;
-      }
-
-      .main-nav ul {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      right: 0;
-      background-color: #fab3db;
-      flex-direction: column;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-
-      .main-nav ul.active {
-        display: flex;
-      }
-
-      .main-nav ul li {
-        margin: 0 0 10px 0;
-        width: 100%;
-      }
-
-      .main-nav ul li a {
-        display: block;
-        padding: 12px 16px;
-        font-size: 1rem;
-        color: black;
-      }
-
-      .main-nav ul li a:hover {
-        background-color: #121212;
-        color: #fab3db;
-      }
-
-      .header-actions .btn {
-        padding: 8px 16px;
-        font-size: 13px;
-      }
-
-      /* Project Intro becomes stacked */
-      .project-intro {
-        flex-direction: column;
-        padding: 20px 15px;
-      }
-
-      .intro-left,
-      .intro-right {
-        flex: 1 1 100%;
-      }
-
-      .intro-right {
-        border-left: none;
-        border-top: 1px solid rgba(255, 255, 255, 0.3);
-        padding-left: 0;
-        padding-top: 30px;
-        margin-top: 20px;
-      }
-
-      .intro-right h3 {
-        margin-top: 0;
-      }
-
-      /* Sections stack vertically */
-      .section {
-        flex-direction: column;
-        gap: 20px;
-        padding: 0 15px 40px;
-      }
-
-      .section-heading {
-        flex: 1 1 100%;
-      }
-
-      .section-content {
-        flex: 1 1 100%;
-      }
-
-      /* Project showcase adjusts */
-      .project-showcase {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-        padding: 0 15px;
-      }
-
-      .project-showcase img:nth-child(1),
-      .project-showcase img:nth-child(2) {
-        grid-column: span 2;
-      }
-
-      .project-showcase img:nth-child(3),
-      .project-showcase img:nth-child(4),
-      .project-showcase img:nth-child(5) {
-        grid-column: span 1;
-      }
-
-      /* Lightbox adjustments */
-      .lightbox .close {
-        top: 10px;
-        left: 15px;
-        font-size: 35px;
-      }
-
-      .lightbox .prev,
-      .lightbox .next {
-        font-size: 30px;
-        padding: 10px;
-      }
-
-      .lightbox .prev {
-        left: 10px;
-      }
-
-      .lightbox .next {
-        right: 10px;
-      }
-    }
-
-    @media (max-width: 992px) {
-      .mobile-toggle {
-        display: block;
-      }
-
-      .main-nav ul {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background-color: #fab3db;
-        flex-direction: column;
-        padding: 20px;
-        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      }
-
-      .main-nav ul.active {
-        display: flex;
-      }
-
-      .main-nav ul li {
-        margin: 10px 0;
-        margin-left: 0;
-      }
-
-      .main-nav ul li a {
-        display: block;
-        padding: 12px 16px;
-        font-size: 1rem;
-      } 
-    }
-    
-
-    /* Small Mobile Styles */
-    @media (max-width: 600px) {
-      .logo a {
-        font-size: 20px;
-      }
-
-      .header-actions .btn {
-        padding: 8px 14px;
-        font-size: 12px;
-      }
-
-      a.back-link {
-        margin-left: 1rem;
-        font-size: 0.9rem;
-      }
-
-      .cover h1 {
-        margin: 0.5rem 0;
-      }
-
-      .cover img {
-        width: 95%;
-        margin: 1.5rem auto;
-      }
-
-      .case-study {
-        padding: 30px 10px 50px;
-        gap: 40px;
-      }
-
-      .project-intro {
-        padding: 15px 10px;
-      }
-
-      .cta-btn {
-        padding: 12px 24px;
-        width: 100%;
-        text-align: center;
-      }
-
-      .section {
-        padding: 0 10px 30px;
-      }
-
-      .tech-stack {
-        gap: 6px;
-      }
-
-      .pill {
-        padding: 5px 10px;
-      }
-
-      .project-showcase {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 0 10px;
-      }
-
-      .project-showcase img:nth-child(1),
-      .project-showcase img:nth-child(2),
-      .project-showcase img:nth-child(3),
-      .project-showcase img:nth-child(4),
-      .project-showcase img:nth-child(5) {
-        grid-column: span 1;
-      }
-
-      /* Footer */
-      .main-footer .container {
-        flex-direction: column;
-        text-align: center;
-        align-items: center;
-        gap: 20px;
-      }
-
-      .footer-left {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .footer-socials {
-        justify-content: center;
-      }
-
-      .footer-nav {
-        justify-content: center;
-        gap: 10px;
-      }
-
-      .footer-nav a {
-        font-size: 0.85rem;
-        padding: 6px 10px;
-      }
-    }
-
-    @media (max-width: 400px) {
-      .lightbox .close {
-        font-size: 30px;
-        top: 5px;
-        left: 10px;
-      }
-
-      .lightbox .prev,
-      .lightbox .next {
-        font-size: 25px;
-        padding: 8px;
-      }
-    }
-  </style>
+</style>
 </head>
-
 <body>
-  <!-- Lightbox Modal -->
-  <div id="lightbox" class="lightbox">
-    <span class="close">&times;</span>
-    <img class="lightbox-content" id="lightbox-img" alt="Lightbox image">
-    <a class="prev">&#10094;</a>
-    <a class="next">&#10095;</a>
-  </div>
 
-  <header class="navbar main-header">
-    <div class="container">
-        <div class="logo glow">
-            <a href="../index.html">ARSHIA SANDHU</a>
-        </div>
-        <nav class="main-nav">
-            <ul>
-                <li><a href="../index.html">HOME</a></li>
-                <li><a href="../index.html#skills">SKILLS</a></li>
-                <li><a href="../index.html#experience">EXPERIENCE</a></li>
-                <li><a href="../index.html#certificates">CERTIFICATES</a></li>
-                <li><a href="../index.html#projects">PROJECTS</a></li>
-                <li><a href="../index.html#blogs">BLOG</a></li>
-            </ul>
-        </nav>
-        <div class="header-actions">
-            <a href="../index.html#contact" class="btn btn-primary">LET'S TALK</a>
-            <div class="mobile-toggle">&#9776;</div> 
-        </div>
+<a href="#main-content" class="skip-link">Skip to content</a>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image Lightbox">
+  <span class="lb-close" id="lbClose" aria-label="Close Lightbox">&times;</span>
+  <span class="lb-prev" id="lbPrev" aria-label="Previous Image">&#10094;</span>
+  <img class="lightbox-img" id="lbImg" src="" alt="">
+  <span class="lb-next" id="lbNext" aria-label="Next Image">&#10095;</span>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="../index.html" class="nav-logo">Arshia <em>Sandhu</em></a>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html#about">About</a>
+    <a href="../index.html#capabilities">Skills</a>
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#journey">Journey</a>
+    <a href="../index.html#contact" class="nav-cta">Say hello</a>
+  </div>
+  <button class="nav-burger" id="navBurger" aria-label="Toggle navigation menu"><span></span><span></span></button>
+</nav>
+
+<main id="main-content">
+  <!-- HERO BANNER -->
+  <section class="case-hero">
+    <a href="../index.html#work" class="back-btn">Back to Work</a>
+
+    <div class="case-tag rv">UI/UX Design · E-Commerce · Web Development</div>
+    <h1 class="case-title rv"><span>PENDORAAZ</span></h1>
+    <p class="case-subtitle rv">Bridging traditional sales with digital discovery: An elegant, catalog-style showcase for a small jewelry brand that increases online visibility.</p>
+
+    <div class="case-meta-row rv">
+      <span class="meta-pill">Client Project</span>
+      <span class="meta-pill">Catalog Showcase</span>
+      <span class="meta-pill">HTML · CSS · JavaScript</span>
+      <span class="meta-pill">Netlify · Instagram Integration</span>
     </div>
-</header>
 
-  <div style="text-align: left;">
-    <a href="../index.html" class="back-link">&larr; Back to Home</a>
-  </div>
+    <a href="https://pendoraaz.netlify.app" target="_blank" rel="noopener noreferrer" class="case-live-btn rv">
+      Visit Website →
+    </a>
 
-  <div class="cover">
-    <h1>PENDORAAZ</h1>
-    <img src="../images/Pendoraaz - Banner.png" alt="Pendoraaz - Project Cover">
-  </div>
-
-  <div class="case-study">
-    <section class="project-intro">
-      <div class="intro-left">
-        <h1>PENDORAAZ</h1>
-        <p>
-          Pendoraaz is a digital platform built for a small jewelry business to 
-          increase <strong>online visibility</strong> and attract new customers. 
-          The site was designed as a <strong>catalog-style showcase</strong>, 
-          reflecting the brand's elegance while staying aligned with their 
-          traditional sales methods.
-        </p>
-        <p>
-          The project focused on creating a visually minimal yet premium 
-          experience, integrating <strong>Instagram</strong> as the main catalog 
-          driver, and laying the groundwork for future e-commerce expansion.
-        </p>
-        <a href="https://pendoraaz.netlify.app" class="cta-btn" target="_blank">Visit Website &#8594;</a>
+    <div class="case-hero-img-wrapper rv">
+      <div class="case-hero-img">
+        <img src="../images/Pendoraaz - Banner.png"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+             alt="Pendoraaz: Banner Overview">
+        <div class="case-hero-img-ph" style="display:none">Pendoraaz: Banner Image</div>
       </div>
+    </div>
+  </section>
+
+  <!-- STAT BAR -->
+  <div class="stat-bar">
+    <div class="stat-bar-inner">
+      <div class="stat-card rv">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Catalog-Style Showcase</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">Auto</div>
+        <div class="stat-label">Instagram Syncing</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Manual Upload Overhead</div>
+      </div>
+      <div class="stat-card rv">
+        <div class="stat-num">Live</div>
+        <div class="stat-label">Deployed on Netlify</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="overview">
+    <div class="overview-left">
+      <p class="sec-label rv">Overview</p>
+      <h2 class="overview-headline rv">Elevating brand presence without forcing traditional e-commerce</h2>
+      <div class="overview-body rv">
+        <p>Pendoraaz is a digital platform created for a boutique jewelry business seeking to grow its online reach and attract new clients. Instead of immediately forcing a full e-commerce transition, the website was designed as an ultra-clean, catalog-style showcase that honors the brand's premium aesthetic while connecting smoothly to their existing sales workflow.</p>
+        <p>By blending a minimal, high-end visual design with an automated Instagram feed, the site gives customers an effortless way to discover new designs online while removing the burden of manual catalog maintenance for the business owner.</p>
+      </div>
+      <div class="callout rv">
+        <p>"A website shouldn't force a business to change how it sells; it should amplify what already works. Pendoraaz gives small-business elegance a digital home."</p>
+      </div>
+    </div>
     
-      <div class="intro-right">
-        <h3>📌 Project Highlights</h3>
-        <ul>
-          <li>Created a <strong>responsive jewelry showcase</strong> website with elegant UI</li>
-          <li>Integrated <strong>Instagram feed</strong> for automatic updates</li>
-          <li>Strengthened <strong>brand visibility</strong> beyond social media</li>
-          <li>Delivered <strong>scalable design</strong> for future e-commerce</li>
-          <li>Deployed on <strong>Netlify</strong> for fast & secure hosting</li>
-        </ul>
-        <div class="tech-stack">
-          <span class="pill">HTML</span>
-          <span class="pill">CSS</span>
-          <span class="pill">JavaScript</span>
-          <span class="pill">Netlify</span>
-          <span class="pill">Instagram Integration</span>
-        </div>
+    <!-- 3D TILT OVERVIEW CARD -->
+    <div class="overview-card rv" id="tiltCard">
+      <span class="oc-label">Project Details</span>
+      <div class="oc-row">
+        <span class="oc-key">Client</span>
+        <span class="oc-val">Pendoraaz Jewelry</span>
       </div>
-    </section>
-
-    <div class="section">
-      <div class="section-heading">⚡ The Challenge</div>
-      <div class="section-content">
-        <p>The business wanted a professional online presence without moving into e-commerce.</p>
-        <p>Key challenges included:</p>
-        <ul>
-          <li>No structured product database.</li>
-          <li>Needed automatic content updates instead of manual uploads.</li>
-          <li>Instagram was the main sales driver and had to be integrated.</li>
-        </ul>
+      <div class="oc-row">
+        <span class="oc-key">Role</span>
+        <span class="oc-val">UX Designer · Front-End Developer</span>
       </div>
-    </div>
-
-    <div class="section">
-      <div class="section-heading">🔍 Research & Insights</div>
-      <div class="section-content">
-        <p>We discovered that customers primarily discovered designs on Instagram.</p>
-        <p>The client needed a catalog-style website with:</p>
-        <ul>
-          <li>Direct Instagram integration for auto-updating products.</li>
-          <li>A minimal, elegant design to let jewelry stand out.</li>
-          <li>Responsive design for all devices.</li>
-        </ul>
+      <div class="oc-row">
+        <span class="oc-key">Core Deliverable</span>
+        <span class="oc-val">Digital Catalog &amp; Web Platform</span>
       </div>
-    </div>
-
-    <div class="section">
-      <div class="section-heading">🛠️ Process</div>
-      <div class="section-content">
-        <p><strong>Design:</strong> Minimal, elegant layout inspired by brand identity.</p>
-        <p><strong>Development:</strong> Built with HTML, CSS, and JS, deployed on Netlify, and integrated Instagram feed.</p>
-        <p><strong>Testing:</strong> Optimized for images, responsiveness, and multi-device performance.</p>
+      <div class="oc-row">
+        <span class="oc-key">Key Integration</span>
+        <span class="oc-val">Auto-Syncing Instagram Feed</span>
       </div>
-    </div>
-
-    <div class="section">
-      <div class="section-heading">✨ Solution</div>
-      <div class="section-content">
-        <p>The final product was a responsive jewelry catalog website that:</p>
-        <ul>
-          <li>Highlighted jewelry with a clean, professional look.</li>
-          <li>Auto-updated via Instagram integration.</li>
-          <li>Strengthened brand presence beyond social media.</li>
-        </ul>
+      <div class="oc-row">
+        <span class="oc-key">Status</span>
+        <span class="oc-val">✅ Live on Netlify</span>
       </div>
-    </div>
-
-    <div class="section">
-      <div class="section-heading">📈 Impact & Results</div>
-      <div class="section-content">
-        <p><strong>Positive client feedback</strong> emphasized the professional look. The site improved <strong>online visibility</strong>, attracted more customers, and established a foundation for future e-commerce.</p>
+      <div class="tech-pills">
+        <span class="tech-pill">HTML5</span>
+        <span class="tech-pill">CSS3</span>
+        <span class="tech-pill">JavaScript</span>
+        <span class="tech-pill">Netlify</span>
+        <span class="tech-pill">Instagram API</span>
+        <span class="tech-pill">Responsive Design</span>
       </div>
-    </div>
-
-    <div class="section">
-      <div class="section-heading">💭 Reflection</div>
-      <div class="section-content">
-        <p>This project helped me sharpen <strong>front-end development</strong> and <strong>deployment skills</strong>, learn social media integration, and gain valuable experience working with small business clients. It also reinforced the importance of designing for <strong>scalability</strong> and future growth.</p>
-      </div>
-    </div>
-
-    <div class="project-showcase">
-      <img src="../images/pendoraaz4.png" alt="Pendoraaz - Project Screenshot">
-      <img src="../images/pendoraaz2.png" alt="Pendoraaz - Project Screenshot">
-      <img src="../images/pendoraaz3.png" alt="Pendoraaz - Project Screenshot">
-      <img src="../images/pendoraaz1.png" alt="Pendoraaz - Project Screenshot">
-      <img src="../images/pendoraaz5.png" alt="Pendoraaz - Project Screenshot">
     </div>
   </div>
 
-  <footer class="main-footer">
-    <div class="container">
-      <div class="footer-left">
-        <div class="logo">
-          <a href="../index.html">ARSHIA SANDHU</a>
+  <!-- PROBLEM -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Problem</p>
+      <div class="cs-grid rv">
+        <div>
+          <h2 class="cs-headline">Social media was driving sales, but lacked professional permanence</h2>
+          <div class="cs-body">
+            <p>The business relied heavily on Instagram to show new jewelry designs and handle inquiries. While social media brought high engagement, it created major operational bottlenecks for long-term growth.</p>
+            <p>Without a dedicated website, potential buyers struggled to view full collections systematically, and the client lacked a professional digital hub outside of third-party social algorithms.</p>
+          </div>
         </div>
-        <div class="footer-socials">
-          <a href="mailto:arshiasandhu07@gmail.com" target="_blank" aria-label="Email"><i class="fas fa-envelope"></i></a>
-          <a href="tel:+15197601087" target="_blank" aria-label="Phone"><i class="fas fa-phone"></i></a>
-          <a href="https://www.linkedin.com/in/arshiasandhu/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-          <a href="https://github.com/arshiaaaa" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a href="https://www.behance.net/arshiasandhu" target="_blank" aria-label="Behance"><i class="fab fa-behance"></i></a>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv">
+            <div class="ic-icon">📦</div>
+            <div class="ic-title">No structured database</div>
+            <div class="ic-body">Products were buried across social feeds, making it difficult for buyers to browse by collection or search for specific items.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">⏳</div>
+            <div class="ic-title">High maintenance load</div>
+            <div class="ic-body">As a small team, managing dual uploads across both a website content management system and social media was unfeasible.</div>
+          </div>
+          <div class="insight-card rv">
+            <div class="ic-icon">📲</div>
+            <div class="ic-title">Fragmented sales channel</div>
+            <div class="ic-body">Instagram served as the main sales driver, so any web solution had to complement, rather than replace, that primary funnel.</div>
+          </div>
         </div>
-      </div>
-
-      <div class="footer-nav">
-        <a href="../index.html">HOME</a>
-        <a href="../index.html#skills">SKILLS</a>
-        <a href="../index.html#experience">EXPERIENCE</a>
-        <a href="../index.html#certificates">CERTIFICATES</a>
-        <a href="../index.html#projects">PROJECTS</a>
-        <a href="../index.html#blogs">BLOG</a>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    // // ========================================
-    // // MOBILE MENU TOGGLE
-    // // ========================================
-    // const mobileToggle = document.querySelector('.mobile-toggle');
-    // const navMenu = document.querySelector('.main-nav ul');
+  <!-- RESEARCH -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">Research &amp; Discovery</p>
+      <h2 class="cs-headline rv">Studying buyer habits &amp; small business workflows</h2>
+      <div class="cs-grid rv">
+        <div>
+          <div class="cs-body">
+            <p>Customer discovery showed that users loved discovering designs through visual social channels, but needed a refined, distraction-free environment when deciding on luxury and bespoke jewelry pieces.</p>
+            <p>Instead of building a heavy e-commerce cart that required complex inventory tracking, the optimal solution was a lightweight, auto-updating catalog experience.</p>
+          </div>
+          <div class="process-steps rv">
+            <div class="ps-row">
+              <div class="ps-num">01</div>
+              <div class="ps-content">
+                <h4>Customer behavior mapping</h4>
+                <p>Identified that buyers discovery starts on social media but requires a formal catalog for trust building and detailed viewing.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">02</div>
+              <div class="ps-content">
+                <h4>Operational audit</h4>
+                <p>Evaluated time constraints to ensure the web solution would require zero manual upload overhead for day-to-day operations.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">03</div>
+              <div class="ps-content">
+                <h4>Visual benchmarking</h4>
+                <p>Studied high-end luxury jewelry platforms to craft a minimalist aesthetic that lets craftsmanship take center stage.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#fce8f3,#f5d0e8);border-color:rgba(212,119,168,.3);border-bottom-color:rgba(180,80,130,.4)">
+            <div class="ic-icon">💡</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #1</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Automation is key for small businesses. If updating the website takes extra work, it will fall out of date. The social feed must feed the web.</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#e8f0fc,#d0dff5);border-color:rgba(106,170,212,.3);border-bottom-color:rgba(70,130,180,.4)">
+            <div class="ic-icon">✨</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #2</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Minimalism equals luxury. A spacious, distraction-free layout elevates perceived item value far more than crowded e-commerce banners.</div>
+          </div>
+          <div class="insight-card rv" style="background:linear-gradient(135deg,#f0ffe8,#d8f5d0);border-color:rgba(114,196,82,.3);border-bottom-color:rgba(80,160,50,.4)">
+            <div class="ic-icon">📈</div>
+            <div class="ic-title" style="color:#1f1f1f">Key Insight #3</div>
+            <div class="ic-body" style="color:rgba(0,0,0,.6)">Build for tomorrow. Designing a solid catalog infrastructure now creates a seamless transition path to full e-commerce later.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // if (mobileToggle && navMenu) {
-    //   // Toggle menu on button click
-    //   mobileToggle.addEventListener('click', (e) => {
-    //     e.stopPropagation();
-    //     navMenu.classList.toggle('active');
-        
-    //     // Change hamburger icon to X when menu is open
-    //     if (navMenu.classList.contains('active')) {
-    //       mobileToggle.innerHTML = '&times;';
-    //       mobileToggle.style.fontSize = '32px';
-    //     } else {
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     }
-    //   });
+  <!-- SOLUTIONS &amp; ARCHITECTURE -->
+  <section class="cs-section alt">
+    <div class="cs-inner">
+      <p class="sec-label rv">Solutions &amp; Architecture</p>
+      <h2 class="cs-headline rv">Four key decisions that elevated Pendoraaz online</h2>
+      <div class="cs-body cs-full rv">
+        <p>The final site serves as a bridge between social engagement and formal brand presence, delivering an elegant user interface optimized across all screen sizes.</p>
+      </div>
+      <div class="feature-grid rv">
+        <div class="feature-card">
+          <div class="fc-icon">💎</div>
+          <div class="fc-title">Minimalist Catalog UI</div>
+          <div class="fc-body">Designed a clean visual hierarchy with spacious typography and subtle rose/pink accents that keep focus directly on jewelry detailing.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">🔄</div>
+          <div class="fc-title">Automated Instagram Feed</div>
+          <div class="fc-body">Integrated a real-time Instagram feed to automatically display new arrivals without requiring manual website maintenance or database updates.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">📱</div>
+          <div class="fc-title">Mobile-First Responsiveness</div>
+          <div class="fc-body">Engineered an adaptable layout that delivers a smooth browsing experience on mobile devices where the majority of client traffic originates.</div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-icon">🚀</div>
+          <div class="fc-title">Fast &amp; Secure Hosting</div>
+          <div class="fc-body">Deployed on Netlify for high performance, continuous deployment, lightning-fast image delivery, and built-in SSL security.</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    //   // Close menu when clicking on any navigation link
-    //   const navLinks = navMenu.querySelectorAll('a');
-    //   navLinks.forEach(link => {
-    //     link.addEventListener('click', () => {
-    //       navMenu.classList.remove('active');
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     });
-    //   });
+  <!-- EXECUTION PROCESS -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">Execution Process</p>
+      <h2 class="cs-headline rv">From concept to live platform, in 3 phases</h2>
+      <div class="cs-grid rv">
+        <div>
+          <div class="process-steps">
+            <div class="ps-row">
+              <div class="ps-num">01</div>
+              <div class="ps-content">
+                <h4>Design &amp; Prototyping</h4>
+                <p>Crafted high-fidelity UI layouts inspired by boutique jewelry aesthetics, focusing on image typography, clean card structures, and soft color palettes.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">02</div>
+              <div class="ps-content">
+                <h4>Development &amp; Integration</h4>
+                <p>Built using semantic HTML5, CSS3, and modern JavaScript, incorporating an external feed API for automated social media catalog syncing.</p>
+              </div>
+            </div>
+            <div class="ps-row">
+              <div class="ps-num">03</div>
+              <div class="ps-content">
+                <h4>Optimization &amp; Deployment</h4>
+                <p>Optimized media delivery, conducted thorough multi-device testing, and deployed the live site directly via Netlify.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:16px">Design Principles Applied</h3>
+          <div class="check-list">
+            <div class="check-item">Visual-first layout: generous imagery and minimal clutter highlight product details</div>
+            <div class="check-item">Consistent brand palette: soft pinks and neutral darks reinforce luxury positioning</div>
+            <div class="check-item">Zero-friction navigation: straightforward browsing keeps user focus on the collection</div>
+            <div class="check-item">Effortless maintenance: auto-syncing reduces administrative overhead to zero</div>
+            <div class="check-item">Scalable architecture: structured cleanly to allow future e-commerce cart integration</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    //   // Close menu when clicking outside of navigation
-    //   document.addEventListener('click', (e) => {
-    //     if (!e.target.closest('.main-nav') && navMenu.classList.contains('active')) {
-    //       navMenu.classList.remove('active');
-    //       mobileToggle.innerHTML = '&#9776;';
-    //       mobileToggle.style.fontSize = '28px';
-    //     }
-    //   });
-    // }
+  <!-- SCREENSHOTS (1 Big -> 2 Row -> 1 Big Layout) -->
+  <section class="cs-section alt" id="prototype">
+    <div class="cs-inner">
+      <p class="sec-label rv">The Product</p>
+      <h2 class="cs-headline rv">Screens from the live platform</h2>
+      <p class="cs-body rv" style="margin-bottom:0">Click any image to view full size.</p>
 
-    // ========================================
-    // LIGHTBOX FUNCTIONALITY
-    // ========================================
-    const images = document.querySelectorAll('.project-showcase img');
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const closeBtn = document.querySelector('.lightbox .close');
-    const prevBtn = document.querySelector('.lightbox .prev');
-    const nextBtn = document.querySelector('.lightbox .next');
+      <!-- Row 1: 1 Big Image -->
+      <div class="img-grid one rv" style="margin-top:28px">
+        <div class="img-tile">
+          <img src="../images/pendoraaz4.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Pendoraaz: Main Showcase View">
+          <div class="img-ph" style="display:none">Pendoraaz: Main Showcase View</div>
+        </div>
+      </div>
 
-    let currentIndex = 0;
+      <!-- Row 2: 2 Images Side-by-Side -->
+      <div class="img-grid two rv" style="margin-top:16px">
+        <div class="img-tile">
+          <img src="../images/pendoraaz2.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Pendoraaz: Catalog Collection">
+          <div class="img-ph" style="display:none">Catalog Collection</div>
+        </div>
+        <div class="img-tile">
+          <img src="../images/pendoraaz3.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Pendoraaz: Detail View">
+          <div class="img-ph" style="display:none">Detail View</div>
+        </div>
+      </div>
 
-    // Open lightbox when clicking on an image
-    images.forEach((img, index) => {
-      img.addEventListener('click', () => {
-        lightbox.style.display = "block";
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        currentIndex = index;
-        document.body.style.overflow = "hidden"; // Prevent background scrolling
-      });
-    });
+      <!-- Row 3: 2 Images Side-by-Side -->
+      <div class="img-grid two rv" style="margin-top:16px">
+        <div class="img-tile">
+          <img src="../images/pendoraaz1.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Pendoraaz: Mobile Experience">
+          <div class="img-ph" style="display:none">Mobile Experience</div>
+        </div>
+        <div class="img-tile">
+          <img src="../images/pendoraaz5.png"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+               alt="Pendoraaz: Brand Grid">
+          <div class="img-ph" style="display:none">Brand Grid</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Close lightbox when clicking the close button
-    closeBtn.addEventListener('click', () => {
-      lightbox.style.display = "none";
-      document.body.style.overflow = "auto";
-    });
+  <!-- RESULTS -->
+  <section class="cs-section">
+    <div class="cs-inner">
+      <p class="sec-label rv">Impact &amp; Results</p>
+      <h2 class="cs-headline rv">What Pendoraaz delivered</h2>
+      <div class="cs-body cs-full rv">
+        <p>The new site established a professional online presence outside social media algorithms while significantly enhancing brand credibility and client outreach.</p>
+      </div>
+      <div class="result-grid">
+        <div class="result-card rv">
+          <div class="rc-num">📈</div>
+          <div class="rc-label">Increased online brand visibility beyond social media</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">⚡</div>
+          <div class="rc-label">Zero-maintenance catalog sync via Instagram API</div>
+        </div>
+        <div class="result-card rv">
+          <div class="rc-num">🛍️</div>
+          <div class="rc-label">Scalable foundation established for future e-commerce</div>
+        </div>
+      </div>
+      <div class="callout rv" style="margin-top:40px">
+        <p>"Positive client feedback emphasized the sleek look. The site improved online visibility, attracted new customers, and laid a solid foundation for future growth."</p>
+      </div>
+    </div>
+  </section>
 
-    // Close lightbox when clicking outside the image
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) {
-        lightbox.style.display = "none";
-        document.body.style.overflow = "auto";
-      }
-    });
+  <!-- REFLECTION -->
+  <section class="cs-section pink-light">
+    <div class="cs-inner">
+      <p class="sec-label rv" style="color:var(--pink-shadow)">Reflection</p>
+      <h2 class="cs-headline rv" style="color:#1f1f1f">What I learned. What I'd do differently.</h2>
+      <div class="reflection-grid rv">
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Designing for business realities</h4>
+          <p>The best technical solution is one the client can actually maintain. Choosing an auto-syncing catalog over a complex CMS saved time and kept the platform consistently fresh.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-learned">What I Learned</span>
+          <h4>Front-end precision</h4>
+          <p>Sharpened front-end development and deployment workflows, learning how to integrate social media APIs while preserving fast page loads and smooth responsive layouts.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">What I'd Do Next</span>
+          <h4>Full E-Commerce Checkout</h4>
+          <p>As the business grows, expanding the catalog with an integrated shopping cart, payment gateway, and inventory tracking system would fully unlock direct web sales.</p>
+        </div>
+        <div class="refl-card">
+          <span class="refl-tag rt-next">What I'd Do Next</span>
+          <h4>Interactive Inquiry Flow</h4>
+          <p>Add a 1-click bespoke consultation booking modal directly on featured pieces to capture high-intent leads even before full e-commerce is implemented.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Function to show image at specific index
-    function showImage(index) {
-      if (index >= images.length) {
-        currentIndex = 0;
-      } else if (index < 0) {
-        currentIndex = images.length - 1;
-      } else {
-        currentIndex = index;
-      }
-      lightboxImg.src = images[currentIndex].src;
-      lightboxImg.alt = images[currentIndex].alt;
-    }
+  <!-- PROJECT NAV -->
+  <div class="project-nav">
+    <div class="project-nav-inner">
+      <a href="krysper.html" class="pnav-link">
+        <span class="pnav-dir">← Previous</span>
+        <span class="pnav-title">Krysper</span>
+        <span class="pnav-cat">UX Design · FinTech · dApp</span>
+      </a>
+      <a href="../index.html#work" class="pnav-back">All Projects</a>
+      <a href="dbmlms.html" class="pnav-link next">
+        <span class="pnav-dir">Next →</span>
+        <span class="pnav-title">S&amp;OP Academy</span>
+        <span class="pnav-cat">Product Design · Enterprise · LMS</span>
+      </a>
+    </div>
+  </div>
+</main>
 
-    // Previous button
-    prevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex - 1);
-    });
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <span class="footer-logo">Arshia <em>Sandhu</em></span>
+    <div class="footer-links">
+      <a href="mailto:arshiasandhu7@outlook.com">Email</a>
+      <a href="https://linkedin.com/in/arshiasandhu" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/arshiaaaa" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://behance.net/arshiasandhu" target="_blank" rel="noopener noreferrer">Behance</a>
+    </div>
+    <span class="footer-copy">© 2026 Arshia Sandhu</span>
+  </div>
+</footer>
 
-    // Next button
-    nextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex + 1);
-    });
+<script>
+(function(){
+'use strict';
+const qs=s=>document.querySelector(s);
+const qsa=s=>[...document.querySelectorAll(s)];
 
-    // Keyboard navigation for lightbox
-    document.addEventListener('keydown', (e) => {
-      if (lightbox.style.display === "block") {
-        if (e.key === "ArrowRight") {
-          showImage(currentIndex + 1);
-        } else if (e.key === "ArrowLeft") {
-          showImage(currentIndex - 1);
-        } else if (e.key === "Escape") {
-          lightbox.style.display = "none";
-          document.body.style.overflow = "auto";
-        }
-      }
-    });
+/* progress bar */
+const bar=qs('#progressBar');
+function updateProgress(){const t=document.documentElement.scrollHeight-window.innerHeight;if(bar)bar.style.transform=`scaleX(${t>0?window.scrollY/t:0})`;}
 
-    // Mobile menu toggle functionality
-document.addEventListener('DOMContentLoaded', function() {
-    const mobileToggle = document.querySelector('.mobile-toggle');
-    const mainNav = document.querySelector('.main-nav ul');
-    const navLinks = document.querySelectorAll('.main-nav ul li a');
+/* nav scroll */
+const nav=qs('#nav');
+function updateNav(){if(!nav)return;nav.style.background=window.scrollY>40?'#232323':'#2b2b2b';}
 
-    // Toggle mobile menu
-    if (mobileToggle && mainNav) {
-        mobileToggle.addEventListener('click', function() {
-            mainNav.classList.toggle('active');
-            
-            // Change hamburger icon to X when open
-            if (mainNav.classList.contains('active')) {
-                mobileToggle.innerHTML = '&times;';
-                mobileToggle.style.fontSize = '32px';
-            } else {
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            }
-        });
+/* reveal */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),parseInt(e.target.style.transitionDelay)||0);obs.unobserve(e.target);}});
+},{threshold:0.1,rootMargin:'0px 0px -48px 0px'});
+qsa('.rv').forEach(el=>obs.observe(el));
 
-        // Close menu when clicking on a link
-        navLinks.forEach(link => {
-            link.addEventListener('click', function() {
-                mainNav.classList.remove('active');
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            });
-        });
+/* mobile nav */
+const burger=qs('#navBurger');const links=qs('#navLinks');
+if(burger&&links){
+  burger.addEventListener('click',()=>{const open=links.classList.toggle('open');const sp=burger.querySelectorAll('span');sp[0].style.transform=open?'translateY(6px) rotate(45deg)':'';sp[1].style.transform=open?'translateY(-6px) rotate(-45deg)':'';});
+  links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');burger.querySelectorAll('span').forEach(s=>s.style.transform='');}));
+}
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const isClickInsideNav = mainNav.contains(event.target);
-            const isClickOnToggle = mobileToggle.contains(event.target);
-            
-            if (!isClickInsideNav && !isClickOnToggle && mainNav.classList.contains('active')) {
-                mainNav.classList.remove('active');
-                mobileToggle.innerHTML = '&#9776;';
-                mobileToggle.style.fontSize = '28px';
-            }
-        });
-    }
-
-    // Smooth scrolling for anchor links
-    const anchorLinks = document.querySelectorAll('a[href^="#"]');
-    anchorLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                e.preventDefault();
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-
-    // Add resize listener to handle menu state on window resize
-    window.addEventListener('resize', function() {
-        if (window.innerWidth > 768) {
-            mainNav.classList.remove('active'); // ERROR if mainNav is null
-            if (mobileToggle) {
-                mobileToggle.innerHTML = '&#9776;'; // ERROR if mobileToggle is null
-                mobileToggle.style.fontSize = '28px';
-            }
-        }
-    });
-
-    // Initialize AOS (Animate On Scroll) if available
-    if (typeof AOS !== 'undefined') {
-        AOS.init({
-            duration: 800,
-            offset: 50,
-            once: true
-        });
-    }
-});
-    // ========================================
-    // SMOOTH SCROLLING FOR ANCHOR LINKS
-    // ========================================
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          e.preventDefault();
-          targetElement.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-          });
-        }
-      });
-    });
-  </script>
+/* 3D TILT EFFECT FOR OVERVIEW CARD */
+const card = qs('#tiltCard');
+if(card){
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    // Convert to -1 to +1 range
+    const xPercent = (x / rect.width - 0.5) * 2;
+    const yPercent = (y / rect.height - 0.5) * 2;
+    
+    // Tilt degree cap
+    const tiltX = yPercent * -8;
+    const tiltY = xPercent * 12;
+    
+    card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+    card.style.boxShadow = `${-tiltY * 1.5}px ${tiltX * 1.5}px 30px rgba(0,0,0,0.3)`;
+  });
   
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+    card.style.boxShadow = `none`;
+  });
+}
+
+/* lightbox */
+const tiles=qsa('.img-tile img');
+const lb=qs('#lightbox');
+const lbImg=qs('#lbImg');
+let lbIdx=0;
+const lbSrcs=[];
+tiles.forEach((img,i)=>{
+  if(img.src) lbSrcs.push({src:img.src,alt:img.alt});
+  img.addEventListener('click',()=>{lbIdx=i;openLb(i);});
+});
+function openLb(i){lbImg.src=lbSrcs[i]?.src||'';lbImg.alt=lbSrcs[i]?.alt||'';lb.classList.add('open');document.body.style.overflow='hidden';}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+qs('#lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+qs('#lbPrev').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx-1+lbSrcs.length)%lbSrcs.length;openLb(lbIdx);});
+qs('#lbNext').addEventListener('click',e=>{e.stopPropagation();lbIdx=(lbIdx+1)%lbSrcs.length;openLb(lbIdx);});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft'){lbIdx=(lbIdx-1+lbSrcs.length)%lbSrcs.length;openLb(lbIdx);}if(e.key==='ArrowRight'){lbIdx=(lbIdx+1)%lbSrcs.length;openLb(lbIdx);}});
+
+window.addEventListener('scroll',()=>{updateProgress();updateNav();},{passive:true});
+updateProgress();updateNav();
+})();
+</script>
 </body>
 </html>
