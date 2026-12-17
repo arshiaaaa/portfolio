@@ -311,7 +311,7 @@ footer.site{background:var(--bg2);border-top:2px solid var(--bg3);padding:28px 3
 
 /* controls */
 body.is-paged main{padding-top:14px}
-.book-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:22px;flex-wrap:wrap}
+.book-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:36px;flex-wrap:wrap}
 .flip{font-family:var(--font);font-size:16px;font-weight:800;color:#1f1f1f;background:var(--pink);border:0;border-bottom:4px solid var(--pink-shadow);border-radius:14px;padding:12px 24px;cursor:pointer;min-height:48px}
 .flip:hover{background:#fcc6e5}
 .flip:active{transform:translateY(2px);border-bottom-width:2px}
@@ -335,7 +335,10 @@ body.is-plain .crumb-hint{display:none}
 .book.plain .spread a{color:var(--pink)}
 .book.plain figure.ph .ph-box{background:var(--bg2);border-color:var(--bg4);color:var(--text-2)}
 .book.plain figure.ph figcaption{color:var(--text-2)}
-.book.plain .plate{max-width:none;margin:2.2em 0}
+.book.plain .plate{max-width:none;margin:2.2em 0;color:#1f1f1f}
+.book.plain .plate h2{color:#1f1f1f}
+.book.plain .plate a{color:var(--link)}
+.book.plain .ask a.btn{color:#1f1f1f}
 .book.plain .ask{max-width:none;margin:2.6em 0 0}
 .book.plain .page-inner{position:static}
 
@@ -356,7 +359,7 @@ body.is-plain .crumb-hint{display:none}
   .spread.paged .mini{font-size:12.5px}
   .spread.paged .compare{height:170px}
   .page-num{bottom:18px}
-  .book-controls{margin-top:14px;gap:12px}
+  .book-controls{margin-top:28px;gap:12px}
   .page-status{min-width:0;font-size:15px}
   .flip{padding:10px 16px}
   .crumb-hint{display:none}
@@ -407,7 +410,7 @@ body.is-plain .crumb-hint{display:none}
 }
 @media print{.page.cover-face{display:none !important}}
 @media(max-width:960px){
-  .book-controls{gap:8px 10px;margin-top:10px}
+  .book-controls{gap:8px 10px;margin-top:28px}
   .book-controls .flip{padding:8px 14px;min-height:44px;font-size:15px}
   .book-controls .mode-btn{min-height:44px;padding:0 14px;font-size:14px;order:3;flex:0 0 auto}
   .page-status{font-size:14px}

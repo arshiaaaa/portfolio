@@ -8,6 +8,17 @@
 <meta property="og:title" content="Arshia Sandhu | Designer + Developer">
 <meta property="og:description" content="I design + develop products that make complex things feel effortless. Based in Ontario, Canada.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://arshiaaaa.github.io/portfolio/">
+<meta property="og:site_name" content="Arshia Sandhu">
+<meta property="og:image" content="https://arshiaaaa.github.io/portfolio/images/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Arshia Sandhu, Designer + Developer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arshia Sandhu | Designer + Developer">
+<meta name="twitter:description" content="I design + develop products that make complex things feel effortless. Based in Ontario, Canada.">
+<meta name="twitter:image" content="https://arshiaaaa.github.io/portfolio/images/og-card.png">
+<link rel="canonical" href="https://arshiaaaa.github.io/portfolio/">
 <meta name="theme-color" content="#1f1f1f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231f1f1f'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23fab3db' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1240,11 +1251,27 @@ ul{list-style:none}
 .pop-xp{--x:50%;--r1:-6deg;--r0:-16deg;--b:58%}
 @media(prefers-reduced-motion:no-preference){
  .pop{transition:transform .5s cubic-bezier(.3,1.7,.5,1),opacity .12s}
- .hero-pill:hover .pop,.hero-pill:focus-within .pop{opacity:1;transform:translate(-50%,-14px) scale(1) rotate(var(--r1,0deg))}
- .hero-pill:hover .pop svg{animation:popSway 2.6s ease-in-out .5s infinite alternate}
- .hero-pill:hover .pop-coin .coin{animation:coinFlip 3.4s ease-in-out .5s infinite}
- .hero-pill:hover .pop-coin svg{animation:none}
- .hero-pill:hover .pop-tas .tas-sw{animation:tasSwing 1.4s ease-in-out .5s infinite alternate}
+ .hero-pill:hover .pop,.hero-pill:focus-within .pop,.hero-pill.is-open .pop{opacity:1;transform:translate(-50%,-14px) scale(1) rotate(var(--r1,0deg))}
+ .hero-pill:hover .pop svg,.hero-pill.is-open .pop svg{animation:popSway 2.6s ease-in-out .5s infinite alternate}
+ .hero-pill:hover .pop-coin .coin,.hero-pill.is-open .pop-coin .coin{animation:coinFlip 3.4s ease-in-out .5s infinite}
+ .hero-pill:hover .pop-coin svg,.hero-pill.is-open .pop-coin svg{animation:none}
+ .hero-pill:hover .pop-tas .tas-sw,.hero-pill.is-open .pop-tas .tas-sw{animation:tasSwing 1.4s ease-in-out .5s infinite alternate}
+}
+.hero-pills .hero-pill.is-open{top:-3px}
+.hero-pills{margin-top:34px}
+/* Phones and tablets: pills stack or wrap, so the coin, cap and XP badge pop out to the SIDE (cap left, coin and XP right) and never cover the pills above or below */
+@media(max-width:900px){
+ .hero-pills{margin-top:26px}
+ .hero-pills .pop-coin,.hero-pills .pop-tas,.hero-pills .pop-xp{bottom:auto;top:50%;transform-origin:50% 50%}
+ .hero-pills .pop-coin{--x:100%;transform:translate(-50%,-50%) scale(.55) rotate(var(--r0,0deg))}
+ .hero-pills .pop-tas{--x:0%;transform:translate(-50%,-50%) scale(.55) rotate(var(--r0,0deg))}
+ .hero-pills .pop-xp{--x:100%;transform:translate(-50%,-50%) scale(.55) rotate(var(--r0,0deg))}
+ .hero-pills .pop svg{transform-origin:50% 50%}
+}
+@media(max-width:900px) and (prefers-reduced-motion:no-preference){
+ .hero-pill:hover .pop-coin,.hero-pill:focus-within .pop-coin,.hero-pill.is-open .pop-coin{transform:translate(calc(-50% + 27px),-50%) scale(1) rotate(var(--r1,0deg))}
+ .hero-pill:hover .pop-tas,.hero-pill:focus-within .pop-tas,.hero-pill.is-open .pop-tas{transform:translate(calc(-50% - 36px),-50%) scale(1) rotate(var(--r1,0deg))}
+ .hero-pill:hover .pop-xp,.hero-pill:focus-within .pop-xp,.hero-pill.is-open .pop-xp{transform:translate(calc(-50% + 31px),-50%) scale(1) rotate(var(--r1,0deg))}
 }
 @keyframes coinFlip{0%,22%{transform:rotateY(0)}42%,72%{transform:rotateY(180deg)}92%,100%{transform:rotateY(360deg)}}
 @keyframes popSway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
@@ -1354,7 +1381,7 @@ ul{list-style:none}
       <div class="about-visual rv">
         <!-- Shown without JavaScript; the desk replaces it when about.js runs -->
         <div class="about-img about-static">
-          <img src="images/venn2.0.png" alt="Empathy, Logic, Craft">
+          <img src="images/venn2.0.png" alt="Empathy, Logic, Craft" loading="lazy" decoding="async">
           <div class="about-img-ph" style="display:none">Venn diagram</div>
         </div>
 
@@ -1468,7 +1495,7 @@ ul{list-style:none}
         <a class="pola" href="projects/balancedpaws.html" aria-labelledby="w1-t" aria-describedby="w1-d">
           <span class="pola-tape" aria-hidden="true"></span>
           <div class="pola-photo">
-            <img src="images/Balanced Paws - Banner.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <img src="images/Balanced Paws - Banner.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="pola-ph" style="display:none" aria-hidden="true">Balanced Paws</div>
           </div>
           <div class="pola-cap">
@@ -1484,7 +1511,7 @@ ul{list-style:none}
         <a class="pola" href="projects/krysper.html" aria-labelledby="w2-t" aria-describedby="w2-d">
           <span class="pola-tape" aria-hidden="true"></span>
           <div class="pola-photo">
-            <img src="images/Krysper - Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <img src="images/Krysper - Project Cover.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="pola-ph" style="display:none" aria-hidden="true">Krysper</div>
           </div>
           <div class="pola-cap">
@@ -1500,7 +1527,7 @@ ul{list-style:none}
         <a class="pola" href="projects/pendoraaz.html" aria-labelledby="w3-t" aria-describedby="w3-d">
           <span class="pola-tape" aria-hidden="true"></span>
           <div class="pola-photo">
-            <img src="images/Pendoraaz - Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <img src="images/Pendoraaz - Project Cover.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="pola-ph" style="display:none" aria-hidden="true">Pendoraaz</div>
           </div>
           <div class="pola-cap">
@@ -1516,7 +1543,7 @@ ul{list-style:none}
         <a class="pola" href="projects/dbmlms.html" aria-labelledby="w4-t" aria-describedby="w4-d">
           <span class="pola-tape" aria-hidden="true"></span>
           <div class="pola-photo">
-            <img src="images/S&OP Academy- Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <img src="images/S&OP Academy- Project Cover.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="pola-ph" style="display:none" aria-hidden="true">S&amp;OP Academy</div>
           </div>
           <div class="pola-cap">
@@ -1532,7 +1559,7 @@ ul{list-style:none}
         <a class="pola" href="projects/lynshia.html" aria-labelledby="w5-t" aria-describedby="w5-d">
           <span class="pola-tape" aria-hidden="true"></span>
           <div class="pola-photo">
-            <img src="images/Lynshia- Project Cover.png" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <img src="images/Lynshia- Project Cover.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="pola-ph" style="display:none" aria-hidden="true">Lynshia</div>
           </div>
           <div class="pola-cap">
@@ -1548,7 +1575,7 @@ ul{list-style:none}
         <a class="pola" href="projects/quantumsoul.html" aria-labelledby="w6-t" aria-describedby="w6-d">
           <span class="pola-tape" aria-hidden="true"></span>
           <div class="pola-photo">
-            <img src="images/Quantum Soul Healing- Project Cover.jpg" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <img src="images/Quantum Soul Healing- Project Cover.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="pola-ph" style="display:none" aria-hidden="true">Quantum Soul Healing</div>
           </div>
           <div class="pola-cap">
@@ -1563,7 +1590,7 @@ ul{list-style:none}
         <a class="pola" href="projects/speedyeyecare.html" aria-labelledby="w7-t" aria-describedby="w7-d">
           <span class="pola-tape" aria-hidden="true"></span>
           <div class="pola-photo">
-            <img src="images/Speedy Eye Care- Project Cover.jpg" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <img src="images/Speedy Eye Care- Project Cover.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="pola-ph" style="display:none" aria-hidden="true">Speedy Eye Care</div>
           </div>
           <div class="pola-cap">
@@ -1692,98 +1719,98 @@ ul{list-style:none}
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#b9d1a2;--mat:#f1f6ec;--on:#1f1f1f" data-img="images/claude-101.png" data-issuer="Anthropic" data-name="AI Fluency: Framework &amp; Foundations" data-date="Nov 2026" data-link="https://academy.claude.com/verify/fa0ea2911ea8f00f1b75921ce893c27d" data-h1="Learned Anthropic&#x27;s 4D framework for working with AI: Delegation, Description, Discernment and Diligence" data-h2="Practised deciding what to hand to AI and describing tasks so the output is useful" data-h3="Built habits for evaluating AI output critically and using AI ethically and transparently">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/claude-101.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🧭</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/claude-101.png" alt="Certificate: AI Fluency: Framework &amp; Foundations, Anthropic" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🧭</span></span></span>
             <span class="plaque"><span class="pl-date">Nov 2026</span><span class="pl-name">AI Fluency: Framework &amp; Foundations</span><span class="pl-issuer">Anthropic</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#e6d5b0;--mat:#faf6ec;--on:#1f1f1f" data-img="images/ai-fluency.png" data-issuer="Anthropic" data-name="Claude 101" data-date="Jun 2026" data-link="https://academy.claude.com/verify/dbaf2d8d6ade8e5cf886e8d12dab8e50" data-h1="Learned the fundamentals of prompting Claude clearly to get useful, accurate results" data-h2="Explored everyday ways to work with Claude, from writing and research to analysis" data-h3="Practised using AI responsibly, including checking outputs before relying on them">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/ai-fluency.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>✨</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/ai-fluency.png" alt="Certificate: Claude 101, Anthropic" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>✨</span></span></span>
             <span class="plaque"><span class="pl-date">Jun 2026</span><span class="pl-name">Claude 101</span><span class="pl-issuer">Anthropic</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#a1b5f7;--mat:#e8ecfd;--on:#1f1f1f" data-img="images/ea.png" data-issuer="Electronic Arts" data-name="Product Management Job Simulation" data-date="Apr 2026" data-link="https://drive.google.com/file/d/19VV48JyslIKMPciNnhM3Bh_V5ekMSW_Q/view?usp=sharing" data-h1="Selected appropriate KPIs for measuring and assessing strategic business problems for a mobile RPG game" data-h2="Demonstrated in-depth knowledge of key performance indicators within the video game industry" data-h3="Broke down feature tasks for creating a data-driven video game roadmap and presentation">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/ea.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎮</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/ea.png" alt="Certificate: Product Management Job Simulation, Electronic Arts" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎮</span></span></span>
             <span class="plaque"><span class="pl-date">Apr 2026</span><span class="pl-name">Product Management Simulation</span><span class="pl-issuer">Electronic Arts</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#a9cabc;--mat:#e8f0eb;--on:#1f1f1f" data-img="images/bcg.png" data-issuer="Boston Consulting Group" data-name="Strategic &amp; Experience Design" data-date="Feb 2026" data-link="https://drive.google.com/file/d/1YYRTKRP_6QWtX74v9cdNXuXbgMeunSg9/view?usp=sharing" data-h1="Researched and designed a new banking product concept for a hypothetical enterprise client" data-h2="Built research plans and primary research tools to synthesize target customer attitudes and needs" data-h3="Created comprehensive customer personas and concept charts to inform new product directions">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/bcg.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>💼</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/bcg.png" alt="Certificate: Strategic &amp; Experience Design, Boston Consulting Group" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>💼</span></span></span>
             <span class="plaque"><span class="pl-date">Feb 2026</span><span class="pl-name">Strategic &amp; Experience Design</span><span class="pl-issuer">BCG</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#b8efd5;--mat:#eefbf5;--on:#1f1f1f" data-img="images/skillshare.png" data-issuer="Skillshare" data-name="Figma UI UX Design Advanced" data-date="Feb 2026" data-link="https://drive.google.com/file/d/1kNEoRxMrR1zj8nj1PXZoVvWY1VAjI12r/view?usp=sharing" data-h1="Mastered advanced Figma workflows including auto-layout 5.0, variables, and component properties" data-h2="Constructed scalable, tokenized design systems for complex responsive web platforms" data-h3="Built high-fidelity interactive prototypes with advanced micro-interactions and dynamic states">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/skillshare.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎨</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/skillshare.png" alt="Certificate: Figma UI UX Design Advanced, Skillshare" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎨</span></span></span>
             <span class="plaque"><span class="pl-date">Feb 2026</span><span class="pl-name">Figma UI/UX Design Advanced</span><span class="pl-issuer">Skillshare</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#fcdf99;--mat:#fff3d8;--on:#1f1f1f" data-img="images/businessanalysis.png" data-issuer="SimpliLearn" data-name="Business Analysis Basics" data-date="Oct 2025" data-link="https://certificates.simplicdn.net/share/9187192_95240341760649637607.pdf" data-h1="Mastered core BA techniques including requirements gathering and stakeholder mapping" data-h2="Developed skills in process modelling and gap analysis for digital products" data-h3="Bridges product design decisions with measurable business objectives">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/businessanalysis.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>📊</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/businessanalysis.png" alt="Certificate: Business Analysis Basics, SimpliLearn" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>📊</span></span></span>
             <span class="plaque"><span class="pl-date">Oct 2025</span><span class="pl-name">Business Analysis Basics</span><span class="pl-issuer">SimpliLearn</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#fcd495;--mat:#fff5e6;--on:#1f1f1f" data-img="images/aws.png" data-issuer="Amazon Web Services" data-name="Solutions Architecture Job Simulation" data-date="Aug 2025" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/pmnMSL4QiQ9JCgE3W/kkE9HyeNcw6rwCRGw_pmnMSL4QiQ9JCgE3W_CL9tmsC3egkrsy2nX_1754638034806_completion_certificate.pdf" data-h1="Designed scalable cloud architecture solutions using AWS core services" data-h2="Proposed infrastructure for a real client scenario with cost and reliability trade-offs" data-h3="Strengthened technical vocabulary to better collaborate with engineering teams">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/aws.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>☁️</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/aws.png" alt="Certificate: Solutions Architecture Job Simulation, Amazon Web Services" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>☁️</span></span></span>
             <span class="plaque"><span class="pl-date">Aug 2025</span><span class="pl-name">Solutions Architecture Simulation</span><span class="pl-issuer">AWS</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#d89dff;--mat:#f6e8ff;--on:#1f1f1f" data-img="images/accenture-pd.png" data-issuer="Accenture North America" data-name="Product Design Job Simulation" data-date="May 2024" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/Accenture%20North%20America/NqLZqrXRDvfkqHRKG_Accenture%20North%20America_CL9tmsC3egkrsy2nX_1715906330106_completion_certificate.pdf" data-h1="Completed a real-world product design job simulation mirroring Accenture&#x27;s UX workflow" data-h2="Delivered user research synthesis, wireframes, and a prototype for a client brief" data-h3="Developed fluency in enterprise-scale design thinking and stakeholder communication">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/accenture-pd.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎓</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/accenture-pd.png" alt="Certificate: Product Design Job Simulation, Accenture North America" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎓</span></span></span>
             <span class="plaque"><span class="pl-date">May 2024</span><span class="pl-name">Product Design Job Simulation</span><span class="pl-issuer">Accenture</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#ffe494;--mat:#fff7df;--on:#1f1f1f" data-img="images/careai.png" data-issuer="Care-AI · University of Guelph" data-name="Artificial Intelligence" data-date="Jan 2024" data-link="https://drive.google.com/file/d/1DnxfkNnK-5CrEdAEpyI8pOIV9MzkL3yb/view?usp=share_link" data-h1="Explored AI fundamentals including machine learning, ethics, and responsible deployment" data-h2="Applied AI lens to healthcare technology use cases in a clinical context" data-h3="Informs my approach to designing AI-adjacent products with user trust at the centre">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/careai.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🤖</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/careai.png" alt="Certificate: Artificial Intelligence, Care-AI · University of Guelph" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🤖</span></span></span>
             <span class="plaque"><span class="pl-date">Jan 2024</span><span class="pl-name">Artificial Intelligence</span><span class="pl-issuer">Care-AI · UoGuelph</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#e89aa8;--mat:#fae7e9;--on:#1f1f1f" data-img="images/lululemon.png" data-issuer="Lululemon" data-name="Omnichannel Marketing" data-date="Sep 2023" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/lululemon/rafBBMLTjispqak7Z_lululemon_CL9tmsC3egkrsy2nX_1693949653454_completion_certificate.pdf" data-h1="Learned omnichannel strategy bridging physical retail and digital customer journeys" data-h2="Applied content and growth marketing principles to brand cohesion" data-h3="Deepened understanding of user touchpoints across the full customer lifecycle">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/lululemon.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🏃</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/lululemon.png" alt="Certificate: Omnichannel Marketing, Lululemon" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🏃</span></span></span>
             <span class="plaque"><span class="pl-date">Sep 2023</span><span class="pl-name">Omnichannel Marketing</span><span class="pl-issuer">Lululemon</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#a9d4ee;--mat:#ebf5fb;--on:#1f1f1f" data-img="images/osg.png" data-issuer="OSG" data-name="AODA Accessibility Compliance" data-date="Aug 2023" data-link="https://drive.google.com/file/d/1EbtOJkby3uOwxAKqkYUtpp0F4XzQek3Z/view?usp=sharing" data-h1="Trained on Ontario&#x27;s AODA standards and WCAG 2.1 accessibility guidelines" data-h2="Applied compliance knowledge directly to enterprise redesign projects" data-h3="Equipped to audit and remediate digital products for inclusive access">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/osg.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>📋</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/osg.png" alt="Certificate: AODA Accessibility Compliance, OSG" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>📋</span></span></span>
             <span class="plaque"><span class="pl-date">Aug 2023</span><span class="pl-name">AODA Accessibility Compliance</span><span class="pl-issuer">OSG</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#eda0d5;--mat:#fbeaf5;--on:#1f1f1f" data-img="images/accenture-ux.png" data-issuer="Accenture / FutureLearn" data-name="User Experience Design" data-date="Jan 2023" data-link="https://drive.google.com/file/d/18zx8vWIwUSemDPymOJRb09psc1Ifa6qW/view?usp=sharing" data-h1="Completed structured UX coursework covering accessibility, usability, and inclusive design" data-h2="Applied design thinking methodology through hands-on user research exercises" data-h3="Earned credential through FutureLearn in partnership with Accenture">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/accenture-ux.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎓</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/accenture-ux.png" alt="Certificate: User Experience Design, Accenture / FutureLearn" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🎓</span></span></span>
             <span class="plaque"><span class="pl-date">Jan 2023</span><span class="pl-name">User Experience Design</span><span class="pl-issuer">Accenture</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#f794a0;--mat:#fde6e8;--on:#1f1f1f" data-img="images/mastercard.png" data-issuer="Mastercard" data-name="Cybersecurity Virtual Experience" data-date="Apr 2022" data-link="https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/mastercard/vcKAB5yYAgvemepGQ_Mastercard_CL9tmsC3egkrsy2nX_1651203599678_completion_certificate.pdf" data-h1="Completed Mastercard&#x27;s cybersecurity analyst simulation via Forage" data-h2="Identified phishing threats and designed security awareness training material" data-h3="Built foundational security literacy applicable to product and data design decisions">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/mastercard.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>💳</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/mastercard.png" alt="Certificate: Cybersecurity Virtual Experience, Mastercard" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>💳</span></span></span>
             <span class="plaque"><span class="pl-date">Apr 2022</span><span class="pl-name">Cybersecurity Virtual Experience</span><span class="pl-issuer">Mastercard</span></span></span>
           </button>
         </li>
         <li class="wall-item">
           <button type="button" class="frame" aria-haspopup="dialog" style="--accent:#b9dabb;--mat:#eef6ef;--on:#1f1f1f" data-img="images/google.png" data-issuer="Google" data-name="Digital Marketing" data-date="May 2021" data-link="https://skillshop.exceedlms.com/student/award/LMcmZLJinjY3GpiScjXJsKKW" data-h1="Completed Google&#x27;s Digital Marketing certification covering SEO, SEM, and analytics" data-h2="Built campaigns and interpreted data to optimise conversion funnels" data-h3="Directly supports growth-oriented design decisions and metric-driven UX strategy">
             <span class="hook" aria-hidden="true"><svg class="wire" viewBox="0 0 100 34" preserveAspectRatio="none" focusable="false"><path d="M50 0 L0 34 M50 0 L100 34"/></svg></span>
-            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/google.png" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🔍</span></span></span>
+            <span class="frame-body"><span class="frame-outer"><span class="frame-mat"><img src="images/google.png" alt="Certificate: Digital Marketing, Google" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="frame-ph" aria-hidden="true" hidden>🔍</span></span></span>
             <span class="plaque"><span class="pl-date">May 2021</span><span class="pl-name">Digital Marketing</span><span class="pl-issuer">Google</span></span></span>
           </button>
         </li>
@@ -2143,6 +2170,14 @@ ul{list-style:none}
 (function(){var v=document.querySelector('.hero-video');if(!v)return;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}
 v.addEventListener('error',function(){},true);})();
+</script>
+<script>
+/* Tap a hero pill (phones/tablets) to pop its object; tap again, tap elsewhere, or wait to close */
+(function(){var pills=document.querySelectorAll('.hero-pills .hero-pill');if(!pills.length)return;var timer;
+function closeAll(){pills.forEach(function(p){p.classList.remove('is-open')});}
+pills.forEach(function(p){p.addEventListener('click',function(e){e.stopPropagation();var was=p.classList.contains('is-open');closeAll();clearTimeout(timer);
+ if(!was){p.classList.add('is-open');timer=setTimeout(closeAll,3500);}});});
+document.addEventListener('click',function(){closeAll();});})();
 </script>
 <script>
 (function(){var svg=document.getElementById('gpSvg'),list=document.getElementById('gpList');if(!svg||!list)return;
