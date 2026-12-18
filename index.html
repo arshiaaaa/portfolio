@@ -1262,14 +1262,13 @@ ul{list-style:none}
 /* Phones and tablets: pills stack or wrap, so the coin, cap and XP badge pop out to the SIDE (cap left, coin and XP right) and never cover the pills above or below */
 @media(max-width:900px){
  .hero-pills{margin-top:26px}
- .hero-pills .pop-coin,.hero-pills .pop-tas,.hero-pills .pop-xp{bottom:auto;top:50%;transform-origin:50% 50%}
- .hero-pills .pop-coin{--x:100%;transform:translate(-50%,-50%) scale(.55) rotate(var(--r0,0deg))}
+ .hero-pills .pop-coin{--x:93%}
+ .hero-pills .pop-tas,.hero-pills .pop-xp{bottom:auto;top:50%;transform-origin:50% 50%}
  .hero-pills .pop-tas{--x:0%;transform:translate(-50%,-50%) scale(.55) rotate(var(--r0,0deg))}
  .hero-pills .pop-xp{--x:100%;transform:translate(-50%,-50%) scale(.55) rotate(var(--r0,0deg))}
  .hero-pills .pop svg{transform-origin:50% 50%}
 }
 @media(max-width:900px) and (prefers-reduced-motion:no-preference){
- .hero-pill:hover .pop-coin,.hero-pill:focus-within .pop-coin,.hero-pill.is-open .pop-coin{transform:translate(calc(-50% + 27px),-50%) scale(1) rotate(var(--r1,0deg))}
  .hero-pill:hover .pop-tas,.hero-pill:focus-within .pop-tas,.hero-pill.is-open .pop-tas{transform:translate(calc(-50% - 36px),-50%) scale(1) rotate(var(--r1,0deg))}
  .hero-pill:hover .pop-xp,.hero-pill:focus-within .pop-xp,.hero-pill.is-open .pop-xp{transform:translate(calc(-50% + 31px),-50%) scale(1) rotate(var(--r1,0deg))}
 }

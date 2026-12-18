@@ -147,14 +147,14 @@
 
 @media(min-width:641px){
   .ob-cert{left:32.7%;top:4%}.ob-nb{left:6.5%;top:9%}.ob-plant{left:81.5%;top:11%}
-  .ob-bottle{left:8.5%;top:58%}.ob-lap{left:31.5%;top:50%}.ob-cup{left:73.5%;top:56%}
+  .ob-bottle{left:8.5%;top:54%}.ob-lap{left:31.5%;top:50%}.ob-cup{left:73.5%;top:56%}
   .ob-bot{left:5.5%;top:77%}.ob-pencil{left:75.5%;bottom:5%}
 }
 @media(max-width:1100px){.about-visual{--bleed:48px}}
 @media(max-width:900px){.about-visual{--bleed:32px}.about-grid{gap:var(--s6,40px)}}
-@media(max-width:640px){.desk{aspect-ratio:1/1.2;width:100%}
-  /* phone: the same objects, a slightly taller desk, with the bottle in the new strip at the bottom */
-  .ob-cert{top:5%}.ob-nb{top:5.8%}.ob-lap{top:39.2%}.ob-cup{top:45.8%}.ob-plant{top:49.2%}.ob-bot{top:65.8%}.ob-pencil{bottom:6.7%}
+@media(max-width:640px){.desk{aspect-ratio:1/1.9;width:100%;--q:.632cqh}
+  /* phone: a taller desk so every object has its own space and nothing covers anything else (the bottle and pencil sit in the bottom rows) */
+  .ob-cert{left:6%;top:15%}.ob-nb{left:60%;top:15.5%}.ob-lap{left:6%;top:45.3%}.ob-cup{left:73%;top:46.3%}.ob-plant{left:74%;top:64.2%}.ob-bot{left:44%;top:73.7%}.ob-bottle{left:8%;top:77.9%}.ob-pencil{left:10%;top:89.5%;bottom:auto}
   .ab-js .desk-hint{width:100%}}
 @media(max-width:600px){.about-visual{--bleed:20px}}
 @media(prefers-reduced-motion:reduce){
@@ -164,7 +164,7 @@
 @media print{.desk,.desk-hint{display:none !important}.about-static{display:block !important}}
 
 /* ── water bottle (lying on its side, seen from above) ── */
-.ob-bottle{width:calc(20 * var(--q));--r:-9deg;left:8.5%;top:58%}
+.ob-bottle{width:calc(20 * var(--q));--r:-9deg;left:8.5%;top:54%}
 .bottle{position:relative;display:flex;align-items:center;aspect-ratio:3.2/1;filter:drop-shadow(0 calc(.8 * var(--q)) calc(1 * var(--q)) rgba(0,0,0,.35))}
 .bt-body{position:relative;overflow:hidden;flex:1;align-self:stretch;border-radius:calc(2.2 * var(--q)) calc(1.2 * var(--q)) calc(1.2 * var(--q)) calc(2.2 * var(--q));
   background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(206,238,252,.9) 40%,rgba(160,214,245,.95));border:calc(.35 * var(--q)) solid rgba(255,255,255,.75)}
@@ -177,7 +177,8 @@
 .ob-bottle .ob-tag{left:30%;bottom:calc(-3.8 * var(--q))}
 @media(forced-colors:active){.bt-body{border:2px solid CanvasText}}
 
-@media(max-width:640px){.ob-bottle{left:30%;top:85%}}
+@media(max-width:640px){.ob-bottle{left:8%;top:77.9%}}
+
 
 /* depth cues for the slanted view: farther objects a touch smaller, nearer ones a touch bigger, and a lift shadow */
 .ob{filter:drop-shadow(0 calc(1.1 * var(--q)) calc(.9 * var(--q)) rgba(70,40,10,.32))}
