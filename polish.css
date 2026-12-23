@@ -1,0 +1,51 @@
+/* polish.css: loaded last. Accessibility and layout polish on top of the existing styles. */
+
+/* Softer greys that still pass 4.5:1 on the dark backgrounds */
+:root{--text-2:rgba(255,255,255,.74);--text-3:rgba(255,255,255,.6)}
+
+/* Skip link: hidden until a keyboard user tabs to it */
+.skip-link{position:fixed;top:12px;left:16px;z-index:10000;padding:12px 20px;border-radius:999px;background:#fab3db;color:#1f1f1f;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.skip-link:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;box-shadow:none}
+.skip-link:focus{outline:3px solid #fff;outline-offset:2px}
+main:focus{outline:none}
+
+/* Contact: balanced headline (keeps the heart with the last word) and readable social chips */
+.contact-headline{text-wrap:balance}
+.contact-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 12px;margin-top:28px}
+.contact-links .cl{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font-size:15px;font-weight:800;color:#3a2a3f;background:rgba(255,255,255,.62);border:2px solid rgba(58,42,63,.12);box-shadow:0 3px 0 rgba(58,42,63,.12);transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.contact-links .cl:hover,.contact-links .cl:focus-visible{background:#fff;color:#b8328a;transform:translateY(-2px);box-shadow:0 5px 0 rgba(58,42,63,.14)}
+
+/* The skills strip pauses while you hover it */
+.marquee-section:hover .marquee-track{animation-play-state:paused}
+
+/* Pause motion control */
+.motion-toggle{position:fixed;left:16px;bottom:16px;z-index:900;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;border:2px solid rgba(250,179,219,.55);background:rgba(31,31,31,.86);color:#fff;font:800 13px/1 'Nunito',system-ui,sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.motion-toggle:hover{transform:translateY(-2px);border-color:#fab3db}
+.motion-toggle:focus-visible{outline:3px solid #fab3db;outline-offset:3px}
+.motion-toggle .mt-ic{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fab3db;color:#1f1f1f;font-size:10px}
+@media(prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+@media(max-width:600px){.motion-toggle{left:12px;bottom:12px;padding:0 14px 0 10px}}
+@media print{.motion-toggle,.skip-link{display:none!important}}
+
+/* When motion is paused: everything settles into its final, still state */
+html.motion-off *,html.motion-off *::before,html.motion-off *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+html.motion-off .marquee-track{animation:none!important}
+
+/* Projects: two per row on phones */
+@media(max-width:700px){
+  .dv-shelf{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:40px 14px!important}
+}
+
+/* Blog shelf: bigger books on wide screens so the shelf fills its section */
+@media(min-width:1360px){.books-wrap{max-width:1320px}.book-cover{width:164px;height:236px}}
+
+/* About: the desk bleeds past its column on the right, so pull the grid in by the same amount to keep the whole block centred */
+@media(min-width:901px){.about-grid{margin-right:calc(48px * .55)}}
+@media(min-width:1101px){.about-grid{margin-right:calc(80px * .55)}}
+
+
+/* hero background */
+.hero{background:#101010}
+
+/* About on tablets: same idea, the desk bleeds 32px*.55 past its column here too */
+@media(min-width:641px) and (max-width:900px){.about-grid{margin-right:calc(32px * .55)}}

@@ -1,0 +1,103 @@
+/* Exploded UI layers: a playable CSS 3D hero toy. Drag to tilt, tap to explode. */
+.hero-stage{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,64px);flex-wrap:wrap;width:100%;max-width:1060px;margin:0 auto var(--s2,16px)}
+.hero-stage .hero-photo{margin:0}
+
+.xl{--fit:1;--rx:14deg;--ry:-16deg;--rz:0deg;--gap:5px;--sc:1;--ty:0px;--tx:0px;width:min(360px,100%);display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;z-index:2;opacity:0;animation:fadeUp .8s .35s var(--ease-out,ease) forwards}
+.xl.is-out{--gap:44px;--sc:.74;--ty:62px;--tx:-34px}
+.xl-stage{position:relative;width:100%;height:calc(380px * var(--fit));cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;border-radius:24px}
+.xl-stage.drag{cursor:grabbing}
+.xl-stage:focus-visible{outline:3px solid #fab3db;outline-offset:4px}
+.xl-fit{position:absolute;left:50%;top:0;width:360px;height:380px;margin-left:-180px;transform:scale(var(--fit));transform-origin:50% 0;perspective:1100px;perspective-origin:50% 42%}
+.xl-fit::before{content:'';position:absolute;left:50%;top:52%;width:300px;height:300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(212,169,254,.22),rgba(181,236,255,.08) 55%,transparent 70%);pointer-events:none}
+.xl-rig{position:absolute;left:30px;top:96px;width:300px;height:200px;transform-style:preserve-3d;transform:translate(var(--tx),var(--ty)) scale(var(--sc)) rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));transition:transform .95s cubic-bezier(.2,1.2,.35,1)}
+.xl.drag-on .xl-rig{transition:none}
+.xl-lw{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--n) * var(--gap)));transition:transform .95s cubic-bezier(.2,1.2,.35,1) calc(var(--n) * 45ms)}
+.xl-layer{position:absolute;inset:0;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.65);box-shadow:0 16px 26px -10px rgba(0,0,0,.55);transition:opacity .35s ease,filter .35s ease}
+.xl-layer>*{position:absolute}
+.xl.has-sel .xl-lw:not(.sel) .xl-layer{opacity:.3;filter:saturate(.6)}
+.xl.has-sel .xl-lw.sel{transform:translateZ(calc(var(--n) * var(--gap) + 22px))}
+@media(prefers-reduced-motion:no-preference){.xl-rig{animation:xlFloat 6s ease-in-out infinite}}
+@keyframes xlFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+
+/* labels billboard toward the viewer */
+.xl-tag{position:absolute;left:calc(100% + 6px);top:50%;margin-top:-13px;padding:5px 12px;border-radius:99px;font:800 12px/1 'Nunito',system-ui,sans-serif;white-space:nowrap;color:#1f1f1f;background:var(--tg,#fab3db);opacity:0;pointer-events:none;transition:opacity .4s ease .25s;transform:translateZ(60px) rotateZ(calc(var(--rz) * -1)) rotateY(calc(var(--ry) * -1)) rotateX(calc(var(--rx) * -1));transform-origin:0 50%;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.xl.is-out .xl-tag{opacity:1}
+
+/* 1 Research */
+.xl-l1{background:linear-gradient(160deg,#fff8c9,#ffeaa0)}
+.xl-l1 .s{width:58px;height:58px;border-radius:6px;box-shadow:0 5px 8px rgba(0,0,0,.16)}
+.xl-l1 .s::before,.xl-l1 .s::after{content:'';position:absolute;left:9px;right:9px;height:4px;border-radius:3px;background:rgba(0,0,0,.2)}
+.xl-l1 .s::before{top:14px}.xl-l1 .s::after{top:25px;right:20px}
+.xl-l1 .s1{left:16px;top:16px;background:#fab3db;transform:rotate(-5deg)}
+.xl-l1 .s2{left:84px;top:24px;background:#b5ecff;transform:rotate(4deg)}
+.xl-l1 .s3{left:150px;top:14px;background:#caf291;transform:rotate(-3deg)}
+.xl-l1 .persona{left:222px;top:18px;width:64px;height:68px;border-radius:12px;background:#fff;box-shadow:0 5px 8px rgba(0,0,0,.14)}
+.xl-l1 .persona b{position:absolute;left:50%;top:8px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#d4a9fe}
+.xl-l1 .persona u{position:absolute;left:10px;right:10px;height:5px;border-radius:3px;background:#d9d2c0}
+.xl-l1 .persona u:nth-of-type(1){top:42px}.xl-l1 .persona u:nth-of-type(2){top:52px;right:22px}
+.xl-l1 .quote{left:16px;top:96px;width:150px;height:46px;border-radius:14px 14px 14px 3px;background:#fff;box-shadow:0 5px 8px rgba(0,0,0,.12)}
+.xl-l1 .quote u{position:absolute;left:12px;height:5px;border-radius:3px;background:#d9d2c0}
+.xl-l1 .quote u:nth-of-type(1){top:14px;right:16px}.xl-l1 .quote u:nth-of-type(2){top:27px;right:50px}
+.xl-l1 .bars{left:184px;top:100px;width:100px;height:44px;display:flex;align-items:flex-end;gap:7px}
+.xl-l1 .bars i{flex:1;border-radius:4px 4px 0 0;background:#f0b8d8}
+.xl-l1 .bars i:nth-child(1){height:40%}.xl-l1 .bars i:nth-child(2){height:75%;background:#b5ecff}.xl-l1 .bars i:nth-child(3){height:55%;background:#caf291}.xl-l1 .bars i:nth-child(4){height:100%;background:#d4a9fe}
+.xl-l1 .dots{left:16px;bottom:14px;display:flex;gap:7px}
+.xl-l1 .dots i{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.14)}
+.xl-l1 .dots i:nth-child(2n){background:#fab3db}.xl-l1 .dots i:nth-child(3n){background:#d4a9fe}
+
+/* 2 Wireframe */
+.xl-l2{background:linear-gradient(160deg,#e4f7ff,#c7ecff);background-image:linear-gradient(160deg,#e4f7ff,#c7ecff),linear-gradient(rgba(70,130,170,.13) 1px,transparent 1px);background-size:auto,100% 16px;background-blend-mode:normal}
+.xl-l2 .hd{left:14px;right:14px;top:14px;height:20px;border:2px dashed #6aa4c4;border-radius:6px}
+.xl-l2 .hd::before{content:'';position:absolute;left:8px;top:5px;width:30px;height:6px;border-radius:3px;background:#6aa4c4}
+.xl-l2 .img{left:14px;top:44px;width:118px;height:84px;border:2px dashed #6aa4c4;border-radius:8px;background:linear-gradient(to top right,transparent calc(50% - 1px),#6aa4c4 50%,transparent calc(50% + 1px)),linear-gradient(to top left,transparent calc(50% - 1px),#6aa4c4 50%,transparent calc(50% + 1px))}
+.xl-l2 .tx{left:146px;height:8px;border-radius:4px;background:#8fbad3}
+.xl-l2 .tx1{top:48px;width:110px}.xl-l2 .tx2{top:64px;width:132px}.xl-l2 .tx3{top:80px;width:96px}
+.xl-l2 .btn{left:146px;top:102px;width:76px;height:26px;border:2px dashed #6aa4c4;border-radius:13px}
+.xl-l2 .row{left:14px;right:14px;bottom:14px;height:44px;display:flex;gap:10px}
+.xl-l2 .row i{flex:1;border:2px dashed #6aa4c4;border-radius:8px}
+.xl-l2 .pin{width:20px;height:20px;border-radius:50%;background:#1f1f1f;color:#fff;font:800 11px/20px 'Nunito',system-ui,sans-serif;text-align:center}
+.xl-l2 .pin1{left:112px;top:36px}.xl-l2 .pin2{left:212px;top:96px}
+
+/* 3 Code */
+.xl-l3{background:linear-gradient(160deg,#25222f,#17151d);border-color:rgba(255,255,255,.35)}
+.xl-l3 .tabs{left:0;right:0;top:0;height:28px;background:rgba(255,255,255,.06);display:flex;align-items:center;gap:6px;padding:0 12px}
+.xl-l3 .tabs i{width:9px;height:9px;border-radius:50%;background:#fab3db}.xl-l3 .tabs i:nth-child(2){background:#fff3a0}.xl-l3 .tabs i:nth-child(3){background:#caf291}
+.xl-l3 .tabs span{margin-left:10px;font:700 10px/1 ui-monospace,Menlo,monospace;color:rgba(255,255,255,.55)}
+.xl-l3 .ln{left:34px;height:7px;border-radius:4px;background:var(--c,#b5ecff);opacity:.9}
+.xl-l3 .num{left:12px;top:40px;display:flex;flex-direction:column;gap:11px;font:700 8px/7px ui-monospace,Menlo,monospace;color:rgba(255,255,255,.28)}
+.xl-l3 .glyph{right:14px;bottom:8px;font:900 30px/1 ui-monospace,Menlo,monospace;color:rgba(250,179,219,.9)}
+.xl-l3 .cur{left:96px;top:150px;width:6px;height:12px;background:#fab3db;border-radius:1px}
+@media(prefers-reduced-motion:no-preference){.xl-l3 .cur{animation:xlBlink 1.1s steps(2) infinite}}
+@keyframes xlBlink{50%{opacity:0}}
+
+/* 4 UI */
+.xl-l4{background:linear-gradient(160deg,#fff4fa,#efe4ff)}
+.xl-l4 .nv{left:14px;right:14px;top:12px;height:20px;display:flex;align-items:center;gap:6px}
+.xl-l4 .nv b{width:16px;height:16px;border-radius:50%;background:#fab3db;margin-right:auto}
+.xl-l4 .nv i{width:26px;height:8px;border-radius:4px;background:#d6c9ec}.xl-l4 .nv em{width:40px;height:16px;border-radius:8px;background:#fab3db;box-shadow:0 2px 0 #d98ab9}
+.xl-l4 .h1{left:18px;top:50px;width:150px;height:13px;border-radius:7px;background:#2a2230}
+.xl-l4 .h2{left:18px;top:70px;width:112px;height:13px;border-radius:7px;background:#2a2230}
+.xl-l4 .p1{left:18px;top:94px;width:140px;height:6px;border-radius:3px;background:#b9aed0}
+.xl-l4 .p2{left:18px;top:106px;width:104px;height:6px;border-radius:3px;background:#b9aed0}
+.xl-l4 .cta{left:18px;top:128px;width:84px;height:26px;border-radius:13px;background:#fab3db;box-shadow:0 3px 0 #d98ab9}
+.xl-l4 .cta::after{content:'';position:absolute;left:18px;right:18px;top:10px;height:6px;border-radius:3px;background:#5a2a45;opacity:.75}
+.xl-l4 .art{right:16px;top:44px;width:112px;height:110px;border-radius:50% 46% 54% 50%;background:conic-gradient(from 200deg,#d4a9fe,#b5ecff,#caf291,#fff3a0,#fab3db,#d4a9fe);box-shadow:0 8px 16px rgba(160,110,200,.35)}
+.xl-l4 .art::after{content:'';position:absolute;inset:18px;border-radius:50%;background:rgba(255,255,255,.55)}
+.xl-l4 .card{left:14px;right:14px;bottom:12px;height:30px;border-radius:12px;background:#fff;box-shadow:0 4px 10px rgba(120,80,160,.18);display:flex;align-items:center;gap:8px;padding:0 10px}
+.xl-l4 .card b{width:18px;height:18px;border-radius:50%;background:#caf291}
+.xl-l4 .card u{flex:1;height:6px;border-radius:3px;background:#d6c9ec}.xl-l4 .card u+u{flex:.5}
+
+/* controls */
+.xl-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.xl-toggle,.xl-chip{font:800 13px/1 'Nunito',system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;cursor:pointer;border:2px solid transparent;transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.xl-toggle{background:#fab3db;color:#1f1f1f;box-shadow:0 3px 0 #d98ab9}
+.xl-toggle:hover{transform:translateY(-2px)}
+.xl-chip{background:rgba(255,255,255,.07);color:#fff;border-color:rgba(255,255,255,.22);display:inline-flex;align-items:center;gap:7px;padding:0 13px}
+.xl-chip i{width:10px;height:10px;border-radius:50%;background:var(--tg)}
+.xl-chip:hover{border-color:var(--tg)}
+.xl-chip[aria-pressed=true]{background:var(--tg);color:#1f1f1f;border-color:var(--tg)}
+.xl-chip[aria-pressed=true] i{background:#1f1f1f}
+.xl-toggle:focus-visible,.xl-chip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.xl-cap{margin:0;min-height:2.6em;max-width:330px;text-align:center;font-size:14px;line-height:1.45;color:var(--text-2,rgba(255,255,255,.74))}
+@media(max-width:900px){.hero-stage{gap:28px}}
+@media print{.xl{display:none}}

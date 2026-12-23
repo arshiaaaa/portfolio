@@ -1,0 +1,28 @@
+/* Sticker field: hero toy. Stickers are drawn and moved by stickers.js.
+   Wide screens: stickers float in the side gutters. Narrower screens: the hero gets side padding
+   and one column of stickers sits in each side. Nothing ever sits on the video or the text. */
+   .hero-stage{position:relative;width:100%;display:flex;justify-content:center}
+   .hero-stage .hero-photo{margin:0 auto var(--s2,16px)}
+   .sp{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:3}
+   .sp-i{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform;opacity:0;transition:opacity .35s ease}
+   .sp-i.on{opacity:1}
+   .sp-i.drag{cursor:grabbing;z-index:5}
+   .sp-i svg{display:block;width:100%;height:100%;overflow:visible;filter:url(#spf);pointer-events:none}
+   .sp-tip{position:absolute;left:0;top:0;z-index:6;width:max-content;max-width:220px;padding:6px 12px;border-radius:16px;background:#fab3db;color:#1f1b2e;font:800 12px/1.25 'Nunito',system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .2s ease;will-change:transform}
+   .sp-tip.on{opacity:1}
+   @media(max-width:1279px){
+     .hero{padding-left:clamp(58px,8vw,84px);padding-right:clamp(58px,8vw,84px)}
+   }
+   /* a slightly smaller centre column on phones, so the stickers can be bigger */
+   @media(max-width:600px){
+     .hero-headline{font-size:clamp(22px,6.1vw,34px)}
+     .hero-eyebrow{font-size:13px}
+     .hero-role{font-size:13.5px;line-height:1.55}
+     .hero-pill{font-size:12px;padding:6px 14px}
+     .btn-primary,.btn-secondary{font-size:14px;padding:10px 20px}
+   }
+   @media(min-width:1280px){
+     .sp{left:calc(50% - min(96vw,1500px) / 2);width:min(96vw,1500px)}
+     .sp-i{cursor:grab}
+   }
+   @media print{.sp{display:none}}
